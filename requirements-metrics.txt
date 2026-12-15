@@ -1,0 +1,1 @@
+-r gaussian-splat-studio/scripts/metrics.txt

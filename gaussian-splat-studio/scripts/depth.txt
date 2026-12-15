@@ -1,0 +1,7 @@
+-r requirements.txt
+# Slow Pillow processor, CPU inference and SafeTensors. No Torchvision required.
+transformers==4.57.3
+safetensors==0.7.0
+huggingface-hub==0.36.2
+tokenizers==0.22.2
+certifi==2026.11.20

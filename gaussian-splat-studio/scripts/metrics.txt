@@ -1,0 +1,4 @@
+-r requirements.txt
+torchvision==0.17.2 ; sys_platform == "darwin" and platform_machine == "x86_64"
+torchvision==0.24.1 ; sys_platform != "darwin" or platform_machine != "x86_64"
+lpips==0.1.4
