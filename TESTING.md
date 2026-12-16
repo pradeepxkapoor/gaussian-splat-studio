@@ -23,6 +23,16 @@ The [release measurements](BENCHMARKS.md) describe the real-image checks separat
 
 **What still needs inspection.** Review a motion sheet at full size. Verify that the right object moves, that contact points stay put and that inferred fill and moving edges are convincing. Watch a loop across the seam. Decoding every frame checks the file and timing. It cannot judge artistic intent.
 
+## v6 release checks
+
+The packaged checkout passed all ten stages on Windows x64 with Python 3.10.22, 3.11.18 and 3.12.14. The 3.11 run included OpenCL parity. The six unit suites ran 68 tests per interpreter. Additional stages checked the camera math, the launcher, the recorded measurements and a complete small fit and export. An extra regression test in the unit suites exports to a path longer than 300 characters and reopens the cached movie. Another verifies that changing only Git line endings preserves the engine identifier.
+
+We also extracted only the skill folder and used its `new` command to generate a Python starter. It built 14,317 Gaussians. We directed the resulting rig with the Afterglow example, decoded a 24-frame, 288-pixel movie and previewed a second project from an archive. This used an existing Python environment.
+
+The image and animation comparisons use the [protocol and limitations](BENCHMARKS.md) described separately. Native Linux and macOS runs are still unverified.
+
+To check package availability, install `packaging==25.0` and run [the metadata test](tests/wheels.py) with `python -B tests/wheels.py`. It checks [PyPI](https://pypi.org/) and the [PyTorch CPU index](https://download.pytorch.org/whl/cpu/torch/). We found matching wheels for 15 direct dependencies across all 12 combinations in the platform table, including the optional PyOpenCL binding. Hardware and driver support need a separate check with `studio.py devices`.
+
 ## Earlier renderer and portability checks
 
 The following record covers prior training, renderer and agent tests on Windows x64. Those checks used CPU. Local installation and model downloads need network access unless staged offline.
@@ -48,14 +58,14 @@ python -B gaussian-splat-studio/scripts/studio.py check
 python -B tests/smoke.py
 ```
 
-For a model test, install `requirements-depth.txt` and use `python -B tests/smoke.py --download-depth`. The first run fetches about 99 MB. The default test uses an artificial depth ramp solely to exercise fitting and file handling. The workflow selects the real model for both Mac runners on a push. Its manual switch enables that path on all four platforms.
+For a model test, install `requirements-depth.txt` and use `python -B tests/smoke.py --download-depth`. The first run fetches about 99 MB. The default test uses an artificial depth ramp solely to exercise fitting and file handling.
 
-- **Workflow and video.** The workflow passed actionlint 1.7.12. Its two Python test commands ran locally with the workflow's thread limits on 3.11, including the model option. The [smoke test](tests/smoke.py) uses a path containing spaces and a non-ASCII character. It generated 13,526 splats, encoded 16 H.264 frames at 160 × 120 and 8 fps, decoded the whole orbit and ran six optimization steps. The raw phase endpoints matched. The decoded seam changed by 16.63 byte levels against an interior peak of 16.97. A separate interrupted encode kept the previous movie and receipt unchanged. Explicit FFmpeg selection, automatic wheel discovery and PATH fallback passed.
-- **Dependency coverage.** Run `python -m pip install packaging==25.0` and `python -B tests/wheels.py` to repeat the [metadata check](tests/wheels.py). All 14 direct runtime and add-on pins had compatible, non-yanked wheels on the 12 platform and Python combinations, with matching Linux CPU wheels for PyTorch and Torchvision on all three Python versions. The check uses [PyPI](https://pypi.org/) release metadata and the [PyTorch CPU index](https://download.pytorch.org/whl/cpu/torch/). It cannot validate dynamic loading on a different OS. I separately verified the SHA-256 digests of both Mac imageio-ffmpeg 0.6.0 wheels. Each contained an executable Mach-O FFmpeg 7.1 with the matching arm64 or x86_64 header and a libx264 build marker.
+- **Video.** The commands above ran locally with Python 3.11, including the model option. The [smoke test](tests/smoke.py) uses a path containing spaces and a non-ASCII character. It generated 13,526 splats, encoded 16 H.264 frames at 160 × 120 and 8 fps, decoded the whole orbit and ran six optimization steps. The raw phase endpoints matched. The decoded seam changed by 16.63 byte levels against an interior peak of 16.97. A separate interrupted encode kept the previous movie and receipt unchanged. Explicit FFmpeg selection, automatic wheel discovery and PATH fallback passed.
+- **Earlier dependency checks.** I verified the SHA-256 digests of both Mac imageio-ffmpeg 0.6.0 wheels. Each contained an executable Mach-O FFmpeg 7.1 with the matching arm64 or x86_64 header and a libx264 build marker.
 - **Depth and scoring.** PyTorch 2.9.1 with NumPy 2.2.6 ran the public SafeTensors model on all three Windows Python versions. A separate Windows environment used the Intel Mac versions of PyTorch (2.2.2) and NumPy (1.26.4), with Numba's workqueue threading backend. It passed the same renderer, video, fit and model checks. The maximum difference in a normalized 160 × 160 depth prediction was 0.00000158. The base and compatibility pairs both gave 0.01148 LPIPS on the seven held-out planet views. Depth inference passed with and without Torchvision. The initial download hit a certificate-chain error. The revised fetcher combines operating-system trust roots with the certifi bundle, keeps TLS validation enabled and checks pinned hashes before loading. No MPS performance or numerical equivalence measurement is claimed.
 - **Isolation.** The Python 3.10 and 3.11 interpreters were [standalone builds](https://github.com/astral-sh/python-build-standalone/releases) verified against official release digests. Each test used a project-local virtual environment. The unusually deep checkout needed an installation harness to normalize long Windows paths while pip wrote wheel records. The render and test commands used the unmodified interpreters and the distributed scripts. Five local environments passed `pip check`. A Windows spawn test also confirmed that importing the starter in a child process does not start another build. There is no process pool or font dependency.
 
-## Independent agent tests
+## Earlier procedural agent tests
 
 ![Two independent builds from clean project folders](docs/agent.png)
 

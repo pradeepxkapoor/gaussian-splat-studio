@@ -15,6 +15,29 @@ def native(path):
     return path
 
 
+def cli_paths(args):
+    """Leave ordinary arguments alone. Allow room for nested Windows projects."""
+    if os.name != "nt":
+        return
+
+    def expand(value):
+        # Preserve the lexical path. In particular, do not follow symlinks
+        # before the caller checks an output or validates a project boundary.
+        absolute = Path(os.path.abspath(value))
+        if len(absolute.drive) == 2 and len(str(absolute)) > 140:
+            return Path("//?/" + absolute.as_posix())
+        return value
+
+    for key, value in vars(args).items():
+        if isinstance(value, Path) and key != "script":
+            setattr(args, key, expand(value))
+    if getattr(args, "depth", None) and args.depth != "download":
+        args.depth = str(expand(args.depth))
+    for i, item in enumerate(getattr(args, "mask", None) or []):
+        tag, sep, file = item.partition("=")
+        args.mask[i] = tag + sep + str(expand(file)) if sep else str(expand(item))
+
+
 def configure():
     """Call before importing native libraries. No device or global OS configuration."""
     count = int(os.environ.get("GS_THREADS", "4"))
@@ -62,7 +85,7 @@ def encoder():
         bins = list((Path(imageio_ffmpeg.__file__).parent / "binaries").glob("ffmpeg-*.exe"))
         if len(bins) == 1 and len(str(bins[0])) >= 250:
             global _staging
-            _staging = tempfile.TemporaryDirectory(dir=Path.cwd(), prefix=".gs-")
+            _staging = tempfile.TemporaryDirectory(prefix=".gs-")
             path = Path(_staging.name) / "encode.exe"
             if len(str(path)) >= 250:
                 raise ValueError("Use a shorter working directory for the video encoder")

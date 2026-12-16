@@ -9,6 +9,7 @@ import os
 import sys
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / "gaussian-splat-studio"
@@ -24,6 +25,7 @@ import quality
 import raster
 import shot
 import studio
+import workflow
 from direction import Field, Frame, Scene, join
 from splats import DC, Camera, Cloud, pixels, render
 
@@ -210,6 +212,59 @@ class Studio(unittest.TestCase):
         self.assertFalse(np.array_equal(fallback.frame(0.25), fallback.frame(0)))
         locked = shot.Shot(scene, builder, lock=True)
         np.testing.assert_array_equal(locked.frame(0.25), locked.frame(0))
+
+    def test_source_line_endings_do_not_change_cache_key(self):
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "workflow.py"
+            with patch.object(workflow, "__file__", str(path)):
+                path.write_bytes(b"a = 1\n")
+                key = workflow.engine_version()
+                path.write_bytes(b"a = 1\r\n")
+                self.assertEqual(key, workflow.engine_version())
+                path.write_bytes(b"a = 2\r\n")
+                self.assertNotEqual(key, workflow.engine_version())
+
+    def test_deep_project_and_video_paths(self):
+        # A nested checkout can already use up most of Windows MAX_PATH.
+        # The caller supplies ordinary paths, including a named mask.
+        with TemporaryDirectory() as tmp:
+            first = Path(tmp) / ("Nested project Café " * 8).rstrip()
+            root = first / ("Output folder " * 11).rstrip()
+            long_root = runtime.native(root)
+            try:
+                long_root.mkdir(parents=True)
+                shutil.copyfile(self.d / "mask.png", long_root / "target.png")
+                args = studio.cli(
+                    [
+                        "create",
+                        str(self.d / "image.png"),
+                        str(root / "moving part"),
+                        "--mask",
+                        "disc=" + str(root / "target.png"),
+                        "--select",
+                        "1:glow",
+                        "--vision",
+                        "off",
+                        "--analysis-size",
+                        "128",
+                        "--size",
+                        "128",
+                        "--arc",
+                        "0",
+                        "--seconds",
+                        "1",
+                        "--fps",
+                        "12",
+                    ]
+                )
+                runtime.cli_paths(args)
+                result = args.action(args)
+                self.assertEqual(result["verified"]["frames"], 12)
+                self.assertTrue(Path(result["movie"]).is_file())
+                self.assertTrue(args.action(args)["cached_export"])
+            finally:
+                if runtime.native(first).exists():
+                    shutil.rmtree(runtime.native(first))
 
     def test_direct_files_and_replay(self):
         folder = self.d / "my preview"

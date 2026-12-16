@@ -191,11 +191,6 @@ def main():
     from runtime import native
 
     target = native(dest)
-    if target.drive != dest.drive:
-        # Keep FFmpeg staging on the same drive using the same Windows namespace.
-        work = Path(os.environ.get("GS_WORKDIR", ".")).resolve()
-        if len(work.drive) == 2:
-            os.environ["GS_WORKDIR"] = str(Path("//?/" + work.as_posix()))
     command = "splat" if a.splat or a.program else "create"
     result = studio(exe, command, native(a.image), target, *modes)
     if a.program:

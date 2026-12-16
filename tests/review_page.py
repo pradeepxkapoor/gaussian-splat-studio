@@ -18,7 +18,7 @@ import numpy as np  # noqa: E402
 
 class LocalReview(unittest.TestCase):
     def setUp(self):
-        temp = tempfile.TemporaryDirectory(dir=os.environ.get("GS_WORKDIR", "."), prefix=".qa-")
+        temp = tempfile.TemporaryDirectory(dir=os.environ.get("GS_WORKDIR"), prefix=".qa-")
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name).resolve()
         self.saved = self.root / "pending.json"

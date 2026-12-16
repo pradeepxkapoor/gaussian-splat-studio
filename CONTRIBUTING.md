@@ -24,7 +24,7 @@ The first uses made-up object descriptions. The second takes an included still t
 | Write a new motion program | Test the [frame API](gaussian-splat-studio/references/direct.md) on an unrelated scene. Check attachment, visibility and repeatability at arbitrary times. |
 | Try an OpenCL GPU | Run [the parity tests](TESTING.md#still-image-workflow) and report the driver, thread count, image size, timings and discrepancies. |
 
-The [existing image comparisons](TESTING.md#still-image-workflow) used a small set of familiar illustrations. New scenes are especially valuable. Write down what should happen **before** looking at the result. Report the failures too. A file that decodes correctly may still move the wrong thing.
+The [v6 comparisons](BENCHMARKS.md) cover 24 generated images in six related groups. Unrelated photos and illustrations are especially valuable. Write down what should happen **before** looking at the result. Report the failures too. A file that decodes correctly may still move the wrong thing.
 
 ## Experiment with background repair
 

@@ -11,7 +11,7 @@ from pathlib import Path
 import os
 import sys
 
-from runtime import configure, encoder
+from runtime import cli_paths, configure, encoder
 
 configure()
 if __name__ == "__main__" and sys.argv[1:] == ["doctor"]:
@@ -508,6 +508,7 @@ def cli(argv=None):
 
 def main():
     a = cli()
+    cli_paths(a)
     torch.set_num_threads(min(int(os.getenv("GS_THREADS", "4")), torch.get_num_threads()))
     torch.set_num_interop_threads(1)
     if hasattr(a, "action"):

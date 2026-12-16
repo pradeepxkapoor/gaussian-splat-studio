@@ -172,9 +172,16 @@ def encode(path, frame, seconds=4.0, fps=24, crf=16, check=True, *, qp=None):
     if os.name == "nt" and len(str(stage)) > 220:
         # CreateProcess and older Windows native tools have shorter path limits than Python.
         # Keep atomic replacement by staging on the destination drive.
-        for short in (Path(os.environ.get("GS_WORKDIR", ".")).resolve(), Path.cwd()):
+        def drive(folder):
+            return folder.drive.casefold().removeprefix("\\\\?\\")
+
+        for short in (
+            Path(os.environ.get("GS_WORKDIR", ".")).resolve(),
+            Path.cwd(),
+            Path(tempfile.gettempdir()),
+        ):
             if (
-                short.drive.casefold() == stage.drive.casefold()
+                drive(short) == drive(stage)
                 and len(str(short)) <= 220
                 and short.is_dir()
             ):

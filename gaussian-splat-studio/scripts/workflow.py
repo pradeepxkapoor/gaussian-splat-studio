@@ -183,9 +183,13 @@ def engine_version():
     root = Path(__file__).resolve().parent
     from repair import weights
 
-    return fingerprint(
-        {**{p.name: digest(p) for p in root.glob("*.py")}, "repair.npz": digest(weights())}
-    )
+    # Git may check out equivalent sources with LF or CRLF. Match Python's
+    # universal newlines so an identical checkout can reuse the same take.
+    sources = {
+        p.name: hashlib.sha256(p.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+        for p in root.glob("*.py")
+    }
+    return fingerprint({**sources, "repair.npz": digest(weights())})
 
 
 def mask_signature(spec):

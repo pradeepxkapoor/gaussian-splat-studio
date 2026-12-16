@@ -23,7 +23,7 @@ TARGETS = {
 
 
 def pins():
-    for filename in ("requirements.txt", "depth.txt", "metrics.txt"):
+    for filename in ("requirements.txt", "depth.txt", "metrics.txt", "gpu.txt"):
         for line in (SCRIPTS / filename).read_text(encoding="utf8").splitlines():
             if line.strip() and not line.startswith(("#", "-r ")):
                 yield Requirement(line)

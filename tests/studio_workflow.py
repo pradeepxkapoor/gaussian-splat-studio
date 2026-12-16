@@ -37,7 +37,7 @@ SOURCE = None
 
 
 def temporary():
-    return tempfile.TemporaryDirectory(dir=os.environ.get("GS_WORKDIR", "."), prefix=".t-")
+    return tempfile.TemporaryDirectory(dir=os.environ.get("GS_WORKDIR"), prefix=".t-")
 
 
 def parts():
