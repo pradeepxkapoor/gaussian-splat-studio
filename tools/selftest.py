@@ -8,7 +8,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def main():
-    with tempfile.TemporaryDirectory(prefix=".gs-", dir=ROOT) as work:
+    # Cleanup also needs a short path, independent of a deeply nested checkout.
+    with tempfile.TemporaryDirectory(prefix="gs-") as work:
         checks = [
             ["gaussian-splat-studio/scripts/studio.py", "check"],
             ["start.py", "--current", "--out", str(Path(work) / "first shot")],
