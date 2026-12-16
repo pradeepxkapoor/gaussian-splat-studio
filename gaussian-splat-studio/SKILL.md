@@ -1,51 +1,28 @@
 ---
 name: gaussian-splat-studio
-description: Build, animate and verify editable 3D Gaussian splats on CPU. Use for turning still images into seamless loops with moving parts or parallax, Gaussian PLY, procedural animation, calibrated RGB or RGB-D reconstruction and novel-view tests.
+description: Reconstruct, train, inspect and animate editable 3D Gaussian splats from still images, calibrated RGB or RGB-D views and procedural geometry. Use for Gaussian PLY, novel views, moving parts, custom 3D motion, camera choreography and checked video exports.
 ---
 
 # Gaussian Splat Studio
 
-Use the Python environment with the skill's dependencies. Resolve `scripts/studio.py` relative to this file and use its absolute path when working elsewhere. Keep inputs and results in the user's project.
+Resolve `scripts/studio.py` relative to this file. Use the Studio environment and keep projects in the user's workspace. For a first run see [setup](references/workflow.md#setup). Use `doctor` and `models` to check local dependencies. Vision downloads are opt-in.
 
-For a creative brief, [direct the animation](#direct-the-animation). If asked only to run a prepared job or export an approved take, keep its settings and motion intact.
+## Build the scene
 
-## Run a prepared job
+- **Start with splats** · Run `python scripts/studio.py splat "still.png" "shot"` for an editable scene, still proof and numbered regions. Add `--vision required` with installed weights, or supply `--depth` and `--mask`. This leaves the timing, action and camera up to you. Reuse the same project for custom programs.
 
-**Prepared tool** — If `studio_run` is available and the user asks to run its prepared job, call `studio_run` exactly once with `{}`. Use the tool receipt for output paths. Stop on `review` or `error`. Never claim a render from a model reply alone. See [the optional tool](references/tool.md).
-
-**Prepared folder** — When asked to run an existing job as configured, pass that folder directly. For a job in the current directory run
-
-```sh
-python scripts/studio.py run
-```
-
-The folder supplies one image, optional `request.txt` with movement directions, or `studio.json` with exact paths, action and settings. No model-generated command or rewritten prompt is needed. A job defaults to making a movie. Use `--task analyze` for analysis only.
+- **Built-in animation** · For named parts, use local vision or supplied masks. Put the original directions in a UTF-8 file and run `python scripts/studio.py create "still.png" "shot" --intent-file "request.txt"`. Use `--auto` for an open brief, `--arc 0` to lock the camera and `--camera-only` for parallax alone. A prepared folder can be passed to `run`. Preserve approved settings on a replay.
+- **Uncertain selections** · Read the JSON. On `review`, inspect the choices, use the [review tools](references/workflow.md#answer-a-review) or supply better masks. Keep every requested action. Disclose unresolved parts and camera-only fallback.
+- **Training, procedural scenes, stills or PLY** · See [other starting points](references/classic.md), [inputs](references/inputs.md) and [fitting and evaluation](references/method.md). A single image supplies estimated depth and hidden surfaces.
 
 ## Direct the animation
 
-Use this prompt when creating or improving motion.
-
-> Imagine the strongest shot you could make before looking at presets. What must stay fixed? What should catch the eye? For each requested movement, choose its path, timing and cause. Where does it accelerate, hesitate or settle? What follows with a delay? Add secondary motion only if it serves the brief.
+> Imagine the strongest shot for this brief. What carries the action, what stays fixed, and how should weight, timing and follow-through feel? Keep the user's style, camera and duration. Choose the best method for each part. You can replace the motion completely, build geometry, combine approaches or write your own simulator.
 >
-> Decide what to delegate for each part. Use your own judgment wherever you can improve the result. Combine methods freely or skip automatic motion entirely. Preserve the user's camera, timing and style.
->
-> Judge the result against the brief. Would the subject's action still be clear with the camera held still? Do attachments hold? Does the speed carry smoothly through the loop join? If the motion feels generic or wrong, try a targeted change in a separate take and keep the stronger result.
+> Watch the result. Check pivots, contact, occlusion and the loop join at speed. If something looks wrong, try a different take and keep the stronger one.
 
-Studio can handle the whole request, or just supply the splats. [Choose parts](references/workflow.md#review-and-revise) and edit a copy of the [recipe](references/workflow.md#recipes) for precise pivots, relationships and timing. For motion beyond the presets, reuse the scene and camera with [custom rigs or frame functions](references/motion.md#extend-the-motion). Keep custom code with the project and [verify the loop](references/motion.md#close-the-loop). Watch at speed when possible and say what you could not visually check.
+Use `--device gpu` on forward renders when `devices` reports a compatible OpenCL GPU and the user wants acceleration. Use the [custom frame API](references/direct.md) when you want full control over geometry, motion, lighting and cameras. A trusted Python program can use a scene directly or start from the built-in pose. Sample the motion with `python scripts/studio.py direct "shot" "draft" --program "move.py" --preview`. For simpler changes see [recipes](references/workflow.md#recipes) and [rigs](references/motion.md). The renderer is also available independently.
 
-## Animate a still
+## Deliver
 
-Use the actual image and project paths. Keep every movement instruction intact. For example, if `request.txt` contains the original instructions, run
-
-```sh
-python scripts/studio.py create "photo.png" "runs/shot" --intent-file "request.txt"
-```
-
-For a short movement request use `--intent "Pulse the left lamp and sway the tree."` instead of the file. Use `--auto` only for an open-ended animation. Set `--arc 0` for a fixed camera. Reserve `--camera-only` for parallax alone. A single loop duration and frame rate can stay in the request, or use `--seconds 6 --fps 24`.
-
-1. **First use** — Run `python scripts/studio.py doctor` and `python scripts/studio.py models`. See [setup](references/workflow.md#setup) for local inference and missing packages. Downloads require an explicit option. Keep the image local.
-2. **Check** — Read the JSON result. When available, inspect `parts`, `preview` and `seam_sheet`. Compare each action with the request. Check pivots, occlusion edges and areas revealed by movement. Report camera-only fallback.
-3. **Resolve uncertainty** — On `review`, give the person `review_page` if present. Otherwise use `python adapters/review.py RUN --review-id ID` for an open review, or inspect `unresolved`, `regions.png` and `candidates.txt`. Ask only about the missing choices. Keep the image and review page local. For one missing action, use `resolve "runs/shot" "5:glow"`. Keep the other actions and timing. Use `--finish` for an approved movie or `export "runs/shot" --verify` after preview. Never silently omit a movement. See [corrections](references/workflow.md#answer-a-review).
-4. **Deliver** — Return the checked MP4 and the editable project, including the selected take folder. State any remaining warnings. From one image the depth and hidden surfaces are estimates. A PLY stores one pose.
-
-For a still render, PLY, calibrated views, training or procedural geometry use [other starting points](references/classic.md). See [camera conventions](references/inputs.md), [rigs](references/motion.md) and [evaluation](references/method.md).
+Check the decoded movie, preview, affected parts and seam. A successful encode cannot confirm that the right object moved. State warnings and any visual checks you could not perform. Return the requested results, editable project and custom source. A Gaussian PLY records one pose. Keep the camera, rig and layers alongside it.

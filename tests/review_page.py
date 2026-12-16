@@ -2,10 +2,8 @@
 
 import base64
 import io
-import json
 import os
 from pathlib import Path
-import subprocess
 import sys
 import tempfile
 import unittest
@@ -13,18 +11,14 @@ from unittest.mock import patch
 
 HOME = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HOME / "gaussian-splat-studio" / "adapters"))
-sys.path.insert(0, str(HOME / "opencode"))
 import review  # noqa: E402
-import loop  # noqa: E402
 from PIL import Image  # noqa: E402
 import numpy as np  # noqa: E402
 
 
 class LocalReview(unittest.TestCase):
     def setUp(self):
-        temp = tempfile.TemporaryDirectory(
-            dir=os.environ.get("GS_WORKDIR", "."), prefix=".qa-"
-        )
+        temp = tempfile.TemporaryDirectory(dir=os.environ.get("GS_WORKDIR", "."), prefix=".qa-")
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name).resolve()
         self.saved = self.root / "pending.json"
@@ -42,9 +36,7 @@ class LocalReview(unittest.TestCase):
         Image.new("RGB", (21, 13), (50, 110, 70)).save(self.root / "source.png")
         groups = [
             dict(request="existing", options=[dict(id=1, motion="glow")]),
-            dict(
-                request="question", uncertain=True, options=[dict(id=2, motion="sway")]
-            ),
+            dict(request="question", uncertain=True, options=[dict(id=2, motion="sway")]),
             dict(request="lock camera", skip=True),
             dict(request="missing", review=True),
         ]
@@ -111,36 +103,6 @@ class LocalReview(unittest.TestCase):
         for name in ("don't", "q\u2019n", "$args", "part&job", "x\ny"):
             self.assertIsNone(review.local_prefix(self.root / name))
         self.assertIsNone(review.payload(self.root, copy_command=False)["prefix"])
-
-    def test_launcher_keeps_pending_on_failure(self):
-        record = dict(review_id=self.token, status="review", project=str(self.root))
-        before = dict(record)
-        with patch.object(
-            subprocess, "run", return_value=subprocess.CompletedProcess([], 1, b"")
-        ):
-            loop.review_page(record)
-        self.assertEqual(record, before)
-        self.assertNotIn("movie", record)
-
-    def test_launcher_checks_output_and_passes_id(self):
-        record = dict(review_id=self.token, status="review", project=str(self.root))
-
-        def command(path):
-            return subprocess.CompletedProcess(
-                [], 0, json.dumps(dict(review_page=str(path))).encode()
-            )
-
-        with patch.object(subprocess, "run") as run:
-            run.return_value = command(self.saved)
-            with self.assertRaises(ValueError):
-                loop.review_page(record)
-            path = review.build(self.root, self.token)
-            run.return_value = command(path)
-            loop.review_page(record)
-            self.assertEqual(Path(record["review_page"]).resolve(), path)
-            self.assertEqual(run.call_args[0][0][-2:], ["--review-id", self.token])
-            self.assertIn("review_page", record)
-            self.assertNotIn("movie", record)
 
 
 if __name__ == "__main__":

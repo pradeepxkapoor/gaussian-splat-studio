@@ -53,6 +53,7 @@ def remember(root, evidence, recipe, groups, args):
     # The old approved plan and current take are intentionally untouched.
     state = dict(
         version=1,
+        device=getattr(args, "device", "cpu"),
         task=args.command,
         recipe=recipe,
         config={k: getattr(args, k, DEFAULTS[k]) for k in DISPLAY},
@@ -185,7 +186,9 @@ def resolve(args):
     if not isinstance(cfg, dict) or set(cfg) != set(DISPLAY):
         raise ValueError("Invalid saved preview options")
     next_task = "plan" if state["task"] in ("analyze", "plan") else "preview"
-    new = argparse.Namespace(command=next_task, project=root, no_search=True, **cfg)
+    new = argparse.Namespace(
+        command=next_task, project=root, no_search=True, device=state.get("device", "cpu"), **cfg
+    )
     workflow.studio_config(new, recipe)
     if state.get("crf") is not None:
         planning.number(state["crf"], 0, 51, "crf", True)
@@ -206,6 +209,7 @@ def resolve(args):
             command="export",
             project=root,
             take=result["take"],
+            device=new.device,
             verify=True,
             fps=None,
             seconds=None,

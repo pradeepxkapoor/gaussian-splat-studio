@@ -3,9 +3,6 @@
 .studio-env/
 venv/
 .agents/
-.opencode/
-opencode/local/
-*.gguf
 .gs-cache/
 .gs-*/
 __pycache__/
@@ -24,8 +21,6 @@ loop-*/
 request.txt
 studio.json
 review-*.html
-opencode.json
-opencode.jsonc
 input.png
 input.jpg
 input.jpeg
@@ -50,6 +45,7 @@ models/
 !gaussian-splat-studio/scripts/repair.npz
 *.mp4
 !docs/sunseed.mp4
+!docs/afterglow.mp4
 *.mov
 *.avi
 *.webm

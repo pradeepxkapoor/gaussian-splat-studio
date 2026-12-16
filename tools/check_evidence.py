@@ -1,153 +1,145 @@
-"""Recount archived results with the Python standard library. No inference or downloads."""
+"""Check release records and recompute summaries without any source art or service access."""
 
-import argparse
-import hashlib
+from collections import Counter
+from hashlib import sha256
 import json
+import math
 from pathlib import Path
 import re
-from statistics import mean
+from statistics import mean, median
+
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "docs" / "evidence"
-HEX = re.compile("[0-9a-f]{64}")
-SIZES = ("0.5B", "1.5B")
-OUTPUTS = ("scene.ply", "video", "motion.json", "camera.json", "rig.npz", "layers.npz")
+FOLDER = ROOT / "docs" / "evidence"
 
 
-def require(ok, description):
-    if not ok:
-        raise ValueError("Invalid evidence for " + description)
+def check(condition, error):
+    if not condition:
+        raise ValueError(error)
 
 
-def read(name):
-    return json.loads((DATA / name).read_bytes())
+def same(a, b):
+    return math.isclose(a, b, rel_tol=1.0e-8, abs_tol=1.0e-7)
 
 
-def tokens(run):
-    numbers = run["tokens"]
-    require(set(numbers) == {"input", "cached_read", "output"}, "token fields")
-    require(all(type(n) is int and n >= 0 for n in numbers.values()), "token counts")
-    return sum(numbers.values())
+def load(key):
+    raw = (FOLDER / (key + ".json")).read_text("utf8")
+    check(
+        not re.search(r"([A-Za-z]:\\\\|/Users/|/home/|https?://)", raw),
+        "Private location or URL in evidence",
+    )
+    return json.loads(raw)
 
 
-def plan(records):
-    for wording in ("original", "alternate"):
-        rows = [r for r in records if r["wording"] == wording]
-        require(len(rows) == len({c["case"] for c in rows}) == 7, "case count")
-        asked = sum(len(set(c["reference"])) for c in rows)
-        require(asked == 17, "reference count")
-        print(f"\nPlanning, {wording} wording ({len(rows)} requests)")
-        for size in SIZES:
-            totals = {}
-            for task in ("raw", "delegate", "tool"):
-                if task == "tool" and wording != "original":
-                    continue
-                total = generated = hits = exact = 0
-                for c in rows:
-                    chosen = [
-                        r for r in c["runs"] if r["model"] == size and r["task"] == task
-                    ]
-                    require(len(chosen) == 1, f"{size} {task} case {c['case']}")
-                    run = chosen[0]
-                    total += tokens(run)
-                    generated += run["tokens"]["output"]
-                    if task != "tool":
-                        target, predicted = set(c["reference"]), set(run["selected"])
-                        hits += len(target & predicted)
-                        exact += int(target == predicted)
-                totals[task] = total
-                detail = (
-                    "full tool exchange"
-                    if task == "tool"
-                    else f"{hits}/{asked} hits, {exact}/7 exact plans"
-                )
-                print(
-                    f"{size} {task:<8} {total:,} tokens ({generated} output), {detail}"
-                )
-            print(
-                f"{size} planning token reduction {1 - totals['delegate'] / totals['raw']:.2%}"
+def digest(value):
+    check(re.fullmatch("[a-f0-9]{64}", value), "Invalid SHA-256")
+    return value
+
+
+def validate():
+    repair = load("repair")
+    shots = load("shots")
+    speed = load("speed")
+    blob = (ROOT / "gaussian-splat-studio" / "scripts" / "repair.npz").read_bytes()
+    check(
+        sha256(blob).hexdigest() == repair["training"]["sha256"], "Bundled repair weight mismatch"
+    )
+    check(
+        digest(repair["reference_sha256"]) != repair["training"]["sha256"], "Identical checkpoints"
+    )
+    rows = repair["rows"]
+    check(len(rows) == len(shots["rows"]) == 24, "Expected 24 paired scenes")
+    check(len({digest(row["source_sha256"]) for row in rows}) == 24, "Duplicate test input")
+    check([r["mask_id"] for r in rows] == list(range(101, 125)), "Unexpected evaluation seeds")
+    pixels = sum(row["pixels"] for row in rows)
+    check(repair["test"]["pixels"] == pixels, "Masked pixel count differs")
+    mae = {}
+    for key in ("nearest", "mean", "reference", "candidate"):
+        values = [row["scores"][key]["mae"] for row in rows]
+        check(all(0 <= x <= 255 for x in values), "Invalid repair error")
+        mae[key] = mean(values)
+        check(same(mae[key], repair["test"]["mae"][key]), "Repair mean differs")
+    wins = sum(
+        row["scores"]["candidate"]["mae"] < row["scores"]["reference"]["mae"] for row in rows
+    )
+    delta = 100 * (1.0 - mae["candidate"] / mae["reference"])
+    check(wins == 23 and round(delta, 1) == 12.2, "Update the published repair comparison")
+    counts = Counter(r["family"] for r in rows)
+    check(len(counts) == 6 and set(counts.values()) == {4}, "Missing subject group or variation")
+
+    programs = {}
+    for group in shots["programs"]:
+        key = (group["author"], group["family"])
+        check(key not in programs, "Duplicate motion program entry")
+        selected = [digest(p["program_sha256"]) for p in group["passes"] if p["used"]]
+        check(len(selected) == 1, "Each group needs one selected program")
+        programs[key] = selected[0]
+    check(len(set(programs.values())) == 12, "Expected 12 reusable programs")
+    frames = 0
+    movies = set()
+    flags = Counter()
+    for index, (row, shot) in enumerate(zip(rows, shots["rows"], strict=True), start=1):
+        check(index == row["id"] == shot["id"], "Scene IDs differ")
+        check(
+            row["source_sha256"] == shot["source_sha256"] and row["family"] == shot["family"],
+            "Scene mismatch",
+        )
+        digest(shot["shared_ply_sha256"])
+        digest(shot["base_ply_sha256"])
+        for author in ("studio", "codex", "opus"):
+            result = shot[author]
+            movies.add(digest(result["file_sha256"]))
+            check(result["frames"] == 90 and result["fps"] == 30, "Unexpected frame count")
+            check(result["same_adjacent"] == 0, "Duplicate adjacent frames")
+            check(0 <= result["wrap"] <= 1.5 * result["interior_peak"] + 0.0001, "Check seam")
+            check(
+                (result["width"], result["height"])
+                == (shot["studio"]["width"], shot["studio"]["height"]),
+                "Size mismatch",
             )
-
-
-def review(record, check_code):
-    rows = record["scenes"]
-    require(
-        len(rows) == len({r["input_sha256"] for r in rows}) == 12, "distinct inputs"
+            if author != "studio":
+                check(
+                    result["program_sha256"] == programs[author, row["family"]],
+                    "Inconsistent per-group program",
+                )
+                check(result["motion"]["moving_pixels"] > 0, "No sampled movement")
+            flags[author] += bool(result["warnings"])
+            frames += result["frames"]
+    check(frames == 6480 and len(movies) == 72, "Expected 72 different decoded movies")
+    timings = {}
+    check(len(speed["rows"]) == 12, "Expected two resolutions for six poses")
+    for size in [512, 1440]:
+        group = [r for r in speed["rows"] if max(r["width"], r["height"]) == size]
+        check({r["id"] for r in group} == {1, 5, 9, 13, 17, 21}, "Missing speed sample")
+        for r in group:
+            check(
+                r["ply_sha256"] == shots["rows"][r["id"] - 1]["shared_ply_sha256"],
+                "Different timed PLY",
+            )
+            for key, t in r["samples_ms"].items():
+                check(
+                    len(t) == speed["repeats"]
+                    and min(t) > 0
+                    and same(median(t), r["median_ms"][key]),
+                    "Timing median differs",
+                )
+            check(r["gpu_vs_cpu"]["maximum"] < 0.001, "Review CPU / GPU difference")
+        timings[size] = {
+            k: round(median(r["median_ms"][k] for r in group), 2) for k in ("fitting", "cpu", "gpu")
+        }
+    return dict(
+        average_masked_mae=mae,
+        improved=wins,
+        average_error_reduction_pct=round(delta, 2),
+        masked_pixels=pixels,
+        base_psnr=round(mean(q["base"]["source_psnr"] for q in shots["rows"]), 3),
+        base_ssim=round(mean(q["base"]["source_ssim"] for q in shots["rows"]), 5),
+        movies=len(movies),
+        frames=frames,
+        movies_with_warnings=flags,
+        median_frame_ms=timings,
     )
-    require({r["id"] for r in rows} == set(range(1, 13)), "scene IDs")
-    if check_code:
-        for key, digest in record["code"].items():
-            path = (ROOT / key).resolve()
-            require(path.is_relative_to(ROOT), "source path")
-            data = path.read_bytes()
-            if path.suffix in (".py", ".ts"):
-                data = data.replace(b"\r\n", b"\n")
-            require(hashlib.sha256(data).hexdigest() == digest, key)
-        print(
-            f"\nMatched {len(record['code'])} implementation files to the experiment."
-        )
-    print("\nMiniature renders")
-    matched = {k: 0 for k in OUTPUTS}
-    for c in rows:
-        require(HEX.fullmatch(c["input_sha256"]), "input digest")
-        runs = c["runs"]
-        require([r["model"] for r in runs] == [*SIZES, "direct"], "run labels")
-        require(all(r["calls"] == 1 for r in runs[:2]), "prepared tool counts")
-        for k in OUTPUTS:
-            hashes = {r["hashes"][k] for r in runs}
-            require(all(HEX.fullmatch(h) for h in hashes), k)
-            matched[k] += int(len(hashes) == 1)
-    for k, count in matched.items():
-        print(f"{k}   {count}/{len(rows)} three-way SHA-256 matches")
-    for i, size in enumerate(SIZES):
-        runs = [c["runs"][i] for c in rows]
-        generated = [r["tokens"]["output"] for r in runs]
-        print(
-            f"{size}   {sum(tokens(r) for r in runs):,} tokens, "
-            f"{sum(generated)} output ({mean(generated):.1f} per job)"
-        )
-    for request in dict.fromkeys(c["request"] for c in rows):
-        group = [c for c in rows if c["request"] == request]
-        print(
-            f"{sum(c['visual_pass'] for c in group)}/{len(group)} visual passes   {request}"
-        )
-    print(f"Visual passes   {sum(c['visual_pass'] for c in rows)}/{len(rows)}")
-    require(
-        all(n == len(rows) for n in matched.values()), "published three-way matches"
-    )
-
-
-def invocations(records, calls):
-    by_id = {row["id"]: row for row in records["scenes"]}
-    require([s["id"] for s in calls["scenes"]] == [7, 11], "two repeated calls")
-    total = calls["codex_two_job_prep_and_helper_output"]
-    print("\nOutput on the invocation step (Qwen 0.5B, Qwen 1.5B, Codex)")
-    for example in calls["scenes"]:
-        row = by_id[example["id"]]
-        step = example["call_output"]
-        require(
-            example["codex_repeat_hashes"] == row["runs"][2]["hashes"], "repeat hashes"
-        )
-        for run in row["runs"][:2]:
-            size = run["model"]
-            after = example["qwen_after_call_output"][size]
-            require(step[size] + after == run["tokens"]["output"], "output counts")
-        total += step["codex"]
-        print(
-            f"Image {row['id']:02d}   {step['0.5B']}, {step['1.5B']}, {step['codex']}"
-        )
-    print(f"Codex including the separate two-job setup step   {total:,} output tokens")
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "--check-code",
-        action="store_true",
-        help="Also check source fingerprints against this release checkout.",
-    )
-    args = parser.parse_args()
-    plan(read("planning.json"))
-    records = read("miniatures.json")
-    review(records, args.check_code)
-    invocations(records, read("invocations.json"))
+    print(json.dumps(validate(), indent=2, allow_nan=False))

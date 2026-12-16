@@ -1,0 +1,1914 @@
+{
+  "version": 6,
+  "engine": "baec10f40905",
+  "fps": 30,
+  "seconds": 3.0,
+  "shutter": 0.38,
+  "samples": 1,
+  "locked_camera": true,
+  "model": "claude-opus-5-5",
+  "rows": [
+    {
+      "id": 1,
+      "family": "wheel",
+      "source_sha256": "accef21fdac04e41adce6f606c38cf338082d84e30b51b8ac780c84f877f6139",
+      "shared_ply_sha256": "4d6e0cb0f836531f963300161b031e82b430543baf853f3d31acd2f58ab820c1",
+      "base": {
+        "source_psnr": 38.82263627693507,
+        "source_ssim": 0.9927560091018677,
+        "points": 262144
+      },
+      "base_ply_sha256": "7698235701a9937b8d6523c91d5da54a623e06baf680c51f459214af387deaae",
+      "shared_points": 394255,
+      "studio": {
+        "frames": 90,
+        "width": 512,
+        "height": 512,
+        "fps": 30.0,
+        "wrap": 5.466318766276042,
+        "interior_peak": 6.465527852376302,
+        "same_adjacent": 0,
+        "file_sha256": "dbff28e0420e9ae8170fd16ba9ce3d08f7531cfeff41d9d5110742fb624c4b5b",
+        "warnings": [
+          "Large hidden area. Inspect the inferred fill"
+        ]
+      },
+      "codex": {
+        "frames": 90,
+        "width": 512,
+        "height": 512,
+        "fps": 30.0,
+        "wrap": 1.8304201761881511,
+        "interior_peak": 2.5072237650553384,
+        "same_adjacent": 0,
+        "file_sha256": "ff709d7c75f39b774ac27d39a194dac8b7a5bf74ebbcd0e5247a4a98c5d9a012",
+        "program_sha256": "4d23a4324475ba433d16d0726abd8e2ee60bff63967fc6ae9432c7949c2ba5bc",
+        "points": [
+          441412,
+          441412
+        ],
+        "motion": {
+          "phases": 6,
+          "moving_pixels": 54672,
+          "motion_fraction": 0.208557,
+          "moving_inside": 48969,
+          "moving_outside_margin": 2087,
+          "min_bright_area_ratio": 1.2729
+        },
+        "warnings": []
+      },
+      "opus": {
+        "frames": 90,
+        "width": 512,
+        "height": 512,
+        "fps": 30.0,
+        "wrap": 1.2883631388346355,
+        "interior_peak": 1.1572672526041667,
+        "same_adjacent": 0,
+        "file_sha256": "5a67381e3f3a14e3feb72c727bee065c8bc5326b355a2f94ef67c95b320819e0",
+        "program_sha256": "882cc84db2e1d6581ebd1ad16960e5ac1c1b238749ca1d8b1bda5c757a32a51d",
+        "points": [
+          338050,
+          338050
+        ],
+        "motion": {
+          "phases": 6,
+          "moving_pixels": 52160,
+          "motion_fraction": 0.198975,
+          "moving_inside": 44664,
+          "moving_outside_margin": 3426,
+          "min_bright_area_ratio": 0.6624
+        },
+        "warnings": [
+          "Bright area shrinks substantially. Check occlusion, cropping and lighting."
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "family": "wheel",
+      "source_sha256": "87b62e6a47faff9e82ee64239585d77fd2339af2ad94e8c3eca01400e1c12d0c",
+      "shared_ply_sha256": "fb6c8e2bdf3fbee0e724149f022accd66e4cdadbc3dec8c81d7a8700dd583810",
+      "base": {
+        "source_psnr": 39.36919997538409,
+        "source_ssim": 0.9924052357673645,
+        "points": 262144
+      },
+      "base_ply_sha256": "c1b17475f6b67a3c1823782724f9129df597e1b05162542fba3df47da5cf7281",
+      "shared_points": 269132,
+      "studio": {
+        "frames": 90,
+        "width": 512,
+        "height": 512,
+        "fps": 30.0,
+        "wrap": 0.4612897237141927,
+        "interior_peak": 0.4307518005371094,
+        "same_adjacent": 0,
+        "file_sha256": "befb1e1754909dbb99ae3f843d9c6329ae9b1c255c4d8aef637ea8e241365b59",
+        "warnings": [
+          "Part 4 was trimmed using rotational symmetry. Check the axle."
+        ]
+      },
+      "codex": {
+        "frames": 90,
+        "width": 512,
+        "height": 512,
+        "fps": 30.0,
+        "wrap": 2.4477462768554688,
+        "interior_peak": 3.3994967142740884,
+        "same_adjacent": 0,
+        "file_sha256": "82021738c0158862fdf562036e529f01c762cc47e0327a2556816c6cb9c3716c",
+        "program_sha256": "4d23a4324475ba433d16d0726abd8e2ee60bff63967fc6ae9432c7949c2ba5bc",
+        "points": [
+          445086,
+          445086
+        ],
+        "motion": {
+          "phases": 6,
+          "moving_pixels": 59413,
+          "motion_fraction": 0.226643,
+          "moving_inside": 2060,
+          "moving_outside_margin": 54427,
+          "min_bright_area_ratio": 1.4975
+        },
+        "warnings": []
+      },
+      "opus": {
+        "frames": 90,
+        "width": 512,
+        "height": 512,
+        "fps": 30.0,
+        "wrap": 1.5245768229166667,
+        "interior_peak": 1.3951021830240886,
+        "same_adjacent": 0,
+        "file_sha256": "96e2f3d6e6f9576df884cbc9d5389a4de7e8b373ee1214e4af1d7782a6b81a58",
+        "program_sha256": "882cc84db2e1d6581ebd1ad16960e5ac1c1b238749ca1d8b1bda5c757a32a51d",
+        "points": [
+          364780,
+          364780
+        ],
+        "motion": {
+          "phases": 6,
+          "moving_pixels": 46606,
+          "motion_fraction": 0.177788,
+          "moving_inside": 2006,
+          "moving_outside_margin": 41515,
+          "min_bright_area_ratio": 1.504
+        },
+        "warnings": []
+      }
+    },
+    {
+      "id": 3,
+      "family": "wheel",
+      "source_sha256": "c696899cc3494db19f3706c579ae941a71068fb057c95cc526e3089d45c92e57",
+      "shared_ply_sha256": "b78b217f9aa01ebd924614f193cbae5cd8de7afc00e67c04b5051efd0ff5fdba",
+      "base": {
+        "source_psnr": 39.073261470098345,
+        "source_ssim": 0.9930040836334229,
+        "points": 262144
+      },
+      "base_ply_sha256": "4d353407ad9d10f6b3a8cab3b1527859ad5fb10746be29546b0b43d2b803775a",
+      "shared_points": 368809,
+      "studio": {
+        "frames": 90,
+        "width": 512,
+        "height": 512,
+        "fps": 30.0,
+        "wrap": 3.989313761393229,
+        "interior_peak": 4.485280354817708,
+        "same_adjacent": 0,
+        "file_sha256": "983ae37ddad0d4f0a3eb17ca5fbb0b72b28d59962b2e7d9e1f69e49147338d41",
+        "warnings": [
+          "Large hidden area. Inspect the inferred fill"
+        ]
+      },
+      "codex": {
+        "frames": 90,
+        "width": 512,
+        "height": 512,
+        "fps": 30.0,
+        "wrap": 1.985394795735677,
+        "interior_peak": 2.7192675272623696,
+        "same_adjacent": 0,
+        "file_sha256": "52673602d7ec6731d46e08aedd2b084298c5f63d567ff5f97550f0bbe6499317",
+        "program_sha256": "4d23a4324475ba433d16d0726abd8e2ee60bff63967fc6ae9432c7949c2ba5bc",
+        "points": [
+          441412,
+          441412
+        ],
+        "motion": {
+          "phases": 6,
+          "moving_pixels": 57560,
+          "motion_fraction": 0.219574,
+          "moving_inside": 36970,
+          "moving_outside_margin": 13779,
+          "min_bright_area_ratio": 1.3408
+        },
+        "warnings": []
+      },
+      "opus": {
+        "frames": 90,
+        "width": 512,
+        "height": 512,
+        "fps": 30.0,
+        "wrap": 1.7232996622721355,
+        "interior_peak": 1.6059710184733074,
+        "same_adjacent": 0,
+        "file_sha256": "7cc79bd234220cab5dfd2c32c83bdd4cd844f53c7b6106df8ecca707d8a1fc74",
+        "program_sha256": "882cc84db2e1d6581ebd1ad16960e5ac1c1b238749ca1d8b1bda5c757a32a51d",
+        "points": [
+          358995,
+          358995
+        ],
+        "motion": {
+          "phases": 6,
+          "moving_pixels": 46595,
+          "motion_fraction": 0.177746,
+          "moving_inside": 25566,
+          "moving_outside_margin": 16534,
+          "min_bright_area_ratio": 1.2113
+        },
+        "warnings": []
+      }
+    },
+    {
+      "id": 4,
+      "family": "wheel",
+      "source_sha256": "9fe3cad6a0ae7fff0a7251b86edc390593b7b9fdb84171ebae141e759ccf15fb",
+      "shared_ply_sha256": "058407d19144f959c8ac5db26897e6b333900890dce653dd045f0e3277d3f5dd",
+      "base": {
+        "source_psnr": 38.91426306367158,
+        "source_ssim": 0.9935058951377869,
+        "points": 262144
+      },
+      "base_ply_sha256": "b3b0a8f057397de8ecbdbfba305a9c9d3b75c63bd29b1c86d4bc7eed09aafc72",
+      "shared_points": 408323,
+      "studio": {
+        "frames": 90,
+        "width": 512,
+        "height": 512,
+        "fps": 30.0,
+        "wrap": 7.039157867431641,
+        "interior_peak": 8.851937611897787,
+        "same_adjacent": 0,
+        "file_sha256": "9f27a8d72e8e19fae68e4e7419d64e8be513cfcbd061f11fc8fdd36cf27e01e8",
+        "warnings": [
+          "Large hidden area. Inspect the inferred fill"
+        ]
+      },
+      "codex": {
+        "frames": 90,
+        "width": 512,
+        "height": 512,
+        "fps": 30.0,
+        "wrap": 2.6778691609700522,
+        "interior_peak": 3.7512690226236978,
+        "same_adjacent": 0,
+        "file_sha256": "71f0d21516a50bf28e2b0625f78b03d8d18cad952dfaa0498277840e9fcfa6a9",
+        "program_sha256": "4d23a4324475ba433d16d0726abd8e2ee60bff63967fc6ae9432c7949c2ba5bc",
+        "points": [
+          444912,
+          444912
+        ],
+        "motion": {
+          "phases": 6,
+          "moving_pixels": 64470,
+          "motion_fraction": 0.245934,
+          "moving_inside": 55245,
+          "moving_outside_margin": 4291,
+          "min_bright_area_ratio": 1.602
+        },
+        "warnings": []
+      },
+      "opus": {
+        "frames": 90,
+        "width": 512,
+        "height": 512,
+        "fps": 30.0,
+        "wrap": 1.7702280680338542,
+        "interior_peak": 1.6665445963541667,
+        "same_adjacent": 0,
+        "file_sha256": "76ea3eaeadc67485ed4b4994853d0b89859f3b64e9dd3b52b44435f4385b9416",
+        "program_sha256": "882cc84db2e1d6581ebd1ad16960e5ac1c1b238749ca1d8b1bda5c757a32a51d",
+        "points": [
+          334825,
+          334825
+        ],
+        "motion": {
+          "phases": 6,
+          "moving_pixels": 45713,
+          "motion_fraction": 0.174381,
+          "moving_inside": 42407,
+          "moving_outside_margin": 865,
+          "min_bright_area_ratio": 0.7907
+        },
+        "warnings": []
+      }
+    },
+    {
+      "id": 5,
+      "family": "train",
+      "source_sha256": "2d54dd6219bca2d5cb0e04392d93fc25dc8b01c46f46d8886125fe2c3f5743f0",
+      "shared_ply_sha256": "844035a206d21b199e1ddeb094df4c7058f84154704da509aed42c6274312798",
+      "base": {
+        "source_psnr": 41.2078475231085,
+        "source_ssim": 0.995441734790802,
+        "points": 262144
+      },
+      "base_ply_sha256": "26227f06d6f1dfe55ee3ac6b58ea50a9d95c97de6d2e2a3be957cfa2c26df86c",
+      "shared_points": 276734,
+      "studio": {
+        "frames": 90,
+        "width": 512,
+        "height": 512,
+        "fps": 30.0,
+        "wrap": 0.2685407002766927,
+        "interior_peak": 0.22054163614908853,
+        "same_adjacent": 0,
+        "file_sha256": "49e116143f1dd7ba4327516513a3c1b30a983d490e66aabf27b563ca5396cb0f",
+        "warnings": []
+      },
+      "codex": {
+        "frames": 90,
+        "width": 512,
+        "height": 512,
+        "fps": 30.0,
+        "wrap": 0.36761728922526044,
+        "interior_peak": 0.3078155517578125,
+        "same_adjacent": 0,
+        "file_sha256": "f7a296bf7c0b56e507bb6cee52d016ff61755bf63c341f631b12cc04c53229ed",
+        "program_sha256": "f11f14a8e41e314235e6c3f25857aa51f27024a86af7a7deae31000d3d03fc56",
+        "points": [
+          283496,
+          283496
+        ],
+        "motion": {
+          "phases": 6,
+          "moving_pixels": 19233,
+          "motion_fraction": 0.073368,
+          "moving_inside": 14416,
+          "moving_outside_margin": 708,
+          "min_bright_area_ratio": 1.0446
+        },
+        "warnings": []
+      },
+      "opus": {
+        "frames": 90,
+        "width": 512,
+        "height": 512,
+        "fps": 30.0,
+        "wrap": 0.29877344767252606,
+        "interior_peak": 0.28276952107747394,
+        "same_adjacent": 0,
+        "file_sha256": "9cf2e7abad17461a06466adc302deac24a36fc7527431634d56005081f35b3cb",
+        "program_sha256": "01807cd8e037525d36957482b2d22d2bb6c066103c45284ccb1b240d6c7cafba",
+        "points": [
+          531448,
+          532655
+        ],
+        "motion": {
+          "phases": 6,
+          "moving_pixels": 21669,
+          "motion_fraction": 0.082661,
+          "moving_inside": 10544,
+          "moving_outside_margin": 6343,
+          "min_bright_area_ratio": 1.1924
+        },
+        "warnings": []
+      }
+    },
+    {
+      "id": 6,
+      "family": "train",
+      "source_sha256": "398245b21aa7a56949f4d3ab40b4e80ad96e9ef85dc9c4dcaea20def7aac0c18",
+      "shared_ply_sha256": "69727da85de4d117015624f152b8d4f5fc26d5ba162bba3fefa75fc4ab6f6b1f",
+      "base": {
+        "source_psnr": 40.90194341394735,
+        "source_ssim": 0.9953889846801758,
+        "points": 262144
+      },
+      "base_ply_sha256": "e94c792b76feeb01f5b437d343212aa52a3b426bd605b42e6358bbb7f1eb6fb7",
+      "shared_points": 281684,
+      "studio": {
+        "frames": 90,
+        "width": 512,
+        "height": 512,
+        "fps": 30.0,
+        "wrap": 0.4336051940917969,
+        "interior_peak": 0.3417650858561198,
+        "same_adjacent": 0,
+        "file_sha256": "93bd1445443615a079243178426ab749cf828c4ccf6797aca07da02ec8aceb02",
+        "warnings": []
+      },
+      "codex": {
+        "frames": 90,
+        "width": 512,
+        "height": 512,
+        "fps": 30.0,
+        "wrap": 0.5872281392415365,
+        "interior_peak": 0.544439951578776,
+        "same_adjacent": 0,
+        "file_sha256": "c821c392a120c1d6f44470ddf2064be829ee09bae0e9455db3823db8c03fca72",
+        "program_sha256": "f11f14a8e41e314235e6c3f25857aa51f27024a86af7a7deae31000d3d03fc56",
+        "points": [
+          288446,
+          288446
+        ],
+        "motion": {
+          "phases": 6,
+          "moving_pixels": 25601,
+          "motion_fraction": 0.09766,
+          "moving_inside": 19440,
+          "moving_outside_margin": 1386,
+          "min_bright_area_ratio": 1.0521
+        },
+        "warnings": []
+      },
+      "opus": {
+        "frames": 90,
+        "width": 512,
+        "height": 512,
+        "fps": 30.0,
+        "wrap": 0.42116673787434894,
+        "interior_peak": 0.6221898396809896,
+        "same_adjacent": 0,
+        "file_sha256": "8f26964a63f0087119b54dfb4659e368adda1cb576743de26e4c0a05888163b9",
+        "program_sha256": "01807cd8e037525d36957482b2d22d2bb6c066103c45284ccb1b240d6c7cafba",
+        "points": [
+          531505,
+          532710
+        ],
+        "motion": {
+          "phases": 6,
+          "moving_pixels": 32501,
+          "motion_fraction": 0.123981,
+          "moving_inside": 14591,
+          "moving_outside_margin": 12902,
+          "min_bright_area_ratio": 1.1239
+        },
+        "warnings": []
+      }
+    },
+    {
+      "id": 7,
+      "family": "train",
+      "source_sha256": "6d772e804447e2be045ab8863d2b24e8a7d7825c6892109a8b4b1b1fa7b77a62",
+      "shared_ply_sha256": "59ee8695b6e78322d55e9cbf31d16e470045ff616dc8d59ab57f528a0de4dc43",
+      "base": {
+        "source_psnr": 39.15520166693004,
+        "source_ssim": 0.9937103986740112,
+        "points": 262144
+      },
+      "base_ply_sha256": "cdfadf9712e0433860492b081eb484f07f0d6b8ef7e0b59810305acb2ce5dd3b",
+      "shared_points": 271632,
+      "studio": {
+        "frames": 90,
+        "width": 512,
+        "height": 512,
+        "fps": 30.0,
+        "wrap": 0.10558700561523438,
+        "interior_peak": 0.07384618123372395,
+        "same_adjacent": 0,
+        "file_sha256": "8f3f7185a74bef1aa7bfadb848f037f196442c24606f3e37a49b46a309452a7f",
+        "warnings": []
+      },
+      "codex": {
+        "frames": 90,
+        "width": 512,
+        "height": 512,
+        "fps": 30.0,
+        "wrap": 0.19664764404296875,
+        "interior_peak": 0.1555201212565104,
+        "same_adjacent": 0,
+        "file_sha256": "1b7df34d01834233f611a58e99b84946f19cac17789ce889a869030bdd477f1f",
+        "program_sha256": "f11f14a8e41e314235e6c3f25857aa51f27024a86af7a7deae31000d3d03fc56",
+        "points": [
+          278394,
+          278394
+        ],
+        "motion": {
+          "phases": 6,
+          "moving_pixels": 11546,
+          "motion_fraction": 0.044044,
+          "moving_inside": 9303,
+          "moving_outside_margin": 85,
+          "min_bright_area_ratio": 0.9948
+        },
+        "warnings": []
+      },
+      "opus": {
+        "frames": 90,
+        "width": 512,
+        "height": 512,
+        "fps": 30.0,
+        "wrap": 0.22992451985677084,
+        "interior_peak": 0.20670318603515625,
+        "same_adjacent": 0,
+        "file_sha256": "de6642cf8b58b612f1682e4119c238433e1ccf5e245936ca63c79e7cc33e13e5",
+        "program_sha256": "01807cd8e037525d36957482b2d22d2bb6c066103c45284ccb1b240d6c7cafba",
+        "points": [
+          532156,
+          533362
+        ],
+        "motion": {
+          "phases": 6,
+          "moving_pixels": 14353,
+          "motion_fraction": 0.054752,
+          "moving_inside": 5250,
+          "moving_outside_margin": 6150,
+          "min_bright_area_ratio": 1.1336
+        },
+        "warnings": []
+      }
+    },
+    {
+      "id": 8,
+      "family": "train",
+      "source_sha256": "98ccee3ed59c66b4c9102060710bcbfb111df3cc0b6c969866ed8db60b59c755",
+      "shared_ply_sha256": "3eb9d441beb8238a93f415a558494b435d16cab8980322cf9fa01566e4ffc25a",
+      "base": {
+        "source_psnr": 40.54997194026583,
+        "source_ssim": 0.9947676062583923,
+        "points": 262144
+      },
+      "base_ply_sha256": "cd203dd2d33eaac6b0f3346f9c9cc647b9013b694c07daa0ed88fa5db3b485f2",
+      "shared_points": 279065,
+      "studio": {
+        "frames": 90,
+        "width": 512,
+        "height": 512,
+        "fps": 30.0,
+        "wrap": 0.27862294514973956,
+        "interior_peak": 0.21360905965169272,
+        "same_adjacent": 0,
+        "file_sha256": "81ddc6bbee35460cd0c0deff0f91c4e3aba16480e857ca3f593615200a1f9543",
+        "warnings": []
+      },
+      "codex": {
+        "frames": 90,
+        "width": 512,
+        "height": 512,
+        "fps": 30.0,
+        "wrap": 0.39929835001627606,
+        "interior_peak": 0.349334716796875,
+        "same_adjacent": 0,
+        "file_sha256": "51d831832f8301100d707551c440f6140afa1e6bd4e9f38d41a8452ee504b487",
+        "program_sha256": "f11f14a8e41e314235e6c3f25857aa51f27024a86af7a7deae31000d3d03fc56",
+        "points": [
+          285827,
+          285827
+        ],
+        "motion": {
+          "phases": 6,
+          "moving_pixels": 21028,
+          "motion_fraction": 0.080215,
+          "moving_inside": 16688,
+          "moving_outside_margin": 698,
+          "min_bright_area_ratio": 1.0229
+        },
+        "warnings": []
+      },
+      "opus": {
+        "frames": 90,
+        "width": 512,
+        "height": 512,
+        "fps": 30.0,
+        "wrap": 0.48601404825846356,
+        "interior_peak": 0.4886627197265625,
+        "same_adjacent": 0,
+        "file_sha256": "e78202aa6d6855ef27f282cd647b881f4e59286d8cd0dcaf88e9a97d8e0a342b",
+        "program_sha256": "01807cd8e037525d36957482b2d22d2bb6c066103c45284ccb1b240d6c7cafba",
+        "points": [
+          531289,
+          532496
+        ],
+        "motion": {
+          "phases": 6,
+          "moving_pixels": 35530,
+          "motion_fraction": 0.135536,
+          "moving_inside": 13570,
+          "moving_outside_margin": 17248,
+          "min_bright_area_ratio": 1.3034
+        },
+        "warnings": []
+      }
+    },
+    {
+      "id": 9,
+      "family": "falls",
+      "source_sha256": "8bd028ff55a891d6ac625c46a1cedeb20fb1f494138d5b15702390aa51711f9c",
+      "shared_ply_sha256": "a5d43c4a6c09c0e594335c39e7a6b5d59b901069bccb4423936a3034325a0f61",
+      "base": {
+        "source_psnr": 42.89811461550884,
+        "source_ssim": 0.9954081177711487,
+        "points": 262144
+      },
+      "base_ply_sha256": "414a063810aceab2e1dd2dde90c40dc04be1236b784e2cc639148123aa60593c",
+      "shared_points": 266279,
+      "studio": {
+        "frames": 90,
+        "width": 512,
+        "height": 512,
+        "fps": 30.0,
+        "wrap": 0.05052057902018229,
+        "interior_peak": 0.038319905598958336,
+        "same_adjacent": 0,
+        "file_sha256": "5c51a36d3037a479d1a920b7345db3c6523e9de8fb238cc775abddab88454bc3",
+        "warnings": []
+      },
+      "codex": {
+        "frames": 90,
+        "width": 512,
+        "height": 512,
+        "fps": 30.0,
+        "wrap": 0.14911015828450522,
+        "interior_peak": 0.1226806640625,
+        "same_adjacent": 0,
+        "file_sha256": "84f3b6da0104e4bac9df42e44816678d3765a70e84d531245741b1bdadc22727",
+        "program_sha256": "9a76d50a369489a43e25564c8a3179dae10d54c5c51c098e96b1a45fac762e2f",
+        "points": [
+          275699,
+          275699
+        ],
+        "motion": {
+          "phases": 6,
+          "moving_pixels": 5233,
+          "motion_fraction": 0.019962,
+          "moving_inside": 4005,
+          "moving_outside_margin": 412,
+          "min_bright_area_ratio": 1.1082
+        },
+        "warnings": []
+      },
+      "opus": {
+        "frames": 90,
+        "width": 512,
+        "height": 512,
+        "fps": 30.0,
+        "wrap": 0.3788096110026042,
+        "interior_peak": 0.3904685974121094,
+        "same_adjacent": 0,
+        "file_sha256": "b13eb7fcd8cc1c3d997880193a065063162f3d94eba5e90eee96fc953927a004",
+        "program_sha256": "c4af1892040d3ffebd48e39f5214799ea7527ea0d72509f44bcb87f6c7266068",
+        "points": [
+          277647,
+          277647
+        ],
+        "motion": {
+          "phases": 6,
+          "moving_pixels": 4899,
+          "motion_fraction": 0.018688,
+          "moving_inside": 2825,
+          "moving_outside_margin": 814,
+          "min_bright_area_ratio": 1.1109
+        },
+        "warnings": []
+      }
+    },
+    {
+      "id": 10,
+      "family": "falls",
+      "source_sha256": "02c66743bb1d207203ba5bac76f6a1bdc74c0532c1daf0f16c486d44c90d4f87",
+      "shared_ply_sha256": "4033c4a831c65661c8d077685484c0246d44bedd52d713945b4f21f89ca5f992",
+      "base": {
+        "source_psnr": 40.845567304374825,
+        "source_ssim": 0.993976354598999,
+        "points": 262144
+      },
+      "base_ply_sha256": "6023aa8990671fb1348b0b63f13dc29c1153018d0086ab6fe7b02074ec13f3f1",
+      "shared_points": 265963,
+      "studio": {
+        "frames": 90,
+        "width": 512,
+        "height": 512,
+        "fps": 30.0,
+        "wrap": 0.10966746012369792,
+        "interior_peak": 0.07426198323567708,
+        "same_adjacent": 0,
+        "file_sha256": "b28d355b7e007866ed86c68a4c7436c2a9ec3ac3c087f243ba152e126b2d7870",
+        "warnings": []
+      },
+      "codex": {
+        "frames": 90,
+        "width": 512,
+        "height": 512,
+        "fps": 30.0,
+        "wrap": 0.17798487345377603,
+        "interior_peak": 0.15545781453450522,
+        "same_adjacent": 0,
+        "file_sha256": "ed6998de2f926707ac8b2855372515091cb8927b0b2f4840d25ef24861202862",
+        "program_sha256": "9a76d50a369489a43e25564c8a3179dae10d54c5c51c098e96b1a45fac762e2f",
+        "points": [
+          275383,
+          275383
+        ],
+        "motion": {
+          "phases": 6,
+          "moving_pixels": 5387,
+          "motion_fraction": 0.02055,
+          "moving_inside": 3662,
+          "moving_outside_margin": 837,
+          "min_bright_area_ratio": 1.2246
+        },
+        "warnings": []
+      },
+      "opus": {
+        "frames": 90,
+        "width": 512,
+        "height": 512,
+        "fps": 30.0,
+        "wrap": 0.28133519490559894,
+        "interior_peak": 0.23098373413085938,
+        "same_adjacent": 0,
+        "file_sha256": "886a0874250a16cc1e86a0d5266a6943a7f70c16a7e26af332c992bbdeffdbf5",
+        "program_sha256": "c4af1892040d3ffebd48e39f5214799ea7527ea0d72509f44bcb87f6c7266068",
+        "points": [
+          271348,
+          271348
+        ],
+        "motion": {
+          "phases": 6,
+          "moving_pixels": 6278,
+          "motion_fraction": 0.023949,
+          "moving_inside": 2786,
+          "moving_outside_margin": 2146,
+          "min_bright_area_ratio": 1.2914
+        },
+        "warnings": []
+      }
+    },
+    {
+      "id": 11,
+      "family": "falls",
+      "source_sha256": "420348034d24a9af41bb6c925cea61f630a330beb960824827700c475041e420",
+      "shared_ply_sha256": "07882aba7cceb84fa6c6abfe1f2d25fbca65fedd7c032ad1ae4ffab88d97dec7",
+      "base": {
+        "source_psnr": 38.702466356066346,
+        "source_ssim": 0.9918836355209351,
+        "points": 262144
+      },
+      "base_ply_sha256": "c2fd9ce63e67391a755a307b2377a3f9f723f2d4767ff8aeb0adeb9de2aef18f",
+      "shared_points": 270733,
+      "studio": {
+        "frames": 90,
+        "width": 512,
+        "height": 512,
+        "fps": 30.0,
+        "wrap": 0.18185806274414062,
+        "interior_peak": 0.1458562215169271,
+        "same_adjacent": 0,
+        "file_sha256": "9c62994c692251664cd38e76ecfc23c06cd2c64431125efb5e66970cfed55edc",
+        "warnings": []
+      },
+      "codex": {
+        "frames": 90,
+        "width": 512,
+        "height": 512,
+        "fps": 30.0,
+        "wrap": 0.42681884765625,
+        "interior_peak": 0.3623619079589844,
+        "same_adjacent": 0,
+        "file_sha256": "c6e732ed3cd85b6f6491211f515fa0f593dfac9d13401df9d5fb7bfcef0c232b",
+        "program_sha256": "9a76d50a369489a43e25564c8a3179dae10d54c5c51c098e96b1a45fac762e2f",
+        "points": [
+          280153,
+          280153
+        ],
+        "motion": {
+          "phases": 6,
+          "moving_pixels": 13119,
+          "motion_fraction": 0.050045,
+          "moving_inside": 8478,
+          "moving_outside_margin": 3267,
+          "min_bright_area_ratio": 1.1122
+        },
+        "warnings": []
+      },
+      "opus": {
+        "frames": 90,
+        "width": 512,
+        "height": 512,
+        "fps": 30.0,
+        "wrap": 0.5312309265136719,
+        "interior_peak": 0.501580556233724,
+        "same_adjacent": 0,
+        "file_sha256": "3d7e463fa348e4ef611af807b7bf7b8f917e7109293f1e4f96e50821b2d4d23c",
+        "program_sha256": "c4af1892040d3ffebd48e39f5214799ea7527ea0d72509f44bcb87f6c7266068",
+        "points": [
+          277546,
+          277546
+        ],
+        "motion": {
+          "phases": 6,
+          "moving_pixels": 10987,
+          "motion_fraction": 0.041912,
+          "moving_inside": 6016,
+          "moving_outside_margin": 2974,
+          "min_bright_area_ratio": 1.1936
+        },
+        "warnings": []
+      }
+    },
+    {
+      "id": 12,
+      "family": "falls",
+      "source_sha256": "0792babda642432337c369a250459cf2c2dd3525aec734db1c924e0196ae458f",
+      "shared_ply_sha256": "c1ee08365b1da5602396d8dae291b8c6a7e875c3630a310b4174d0417fc58034",
+      "base": {
+        "source_psnr": 39.725727509238766,
+        "source_ssim": 0.9932290315628052,
+        "points": 262144
+      },
+      "base_ply_sha256": "db93cf0b3dfafc1cdf1d78ee874b0f2e7d0bbc6d7cd0a08c55d23ef75dd66794",
+      "shared_points": 265970,
+      "studio": {
+        "frames": 90,
+        "width": 512,
+        "height": 512,
+        "fps": 30.0,
+        "wrap": 0.0962994893391927,
+        "interior_peak": 0.07934188842773438,
+        "same_adjacent": 0,
+        "file_sha256": "f07554433da5a22e3d2e4b9066dd2ef2b329a7b26e33c80bd9ab563f871dcea6",
+        "warnings": []
+      },
+      "codex": {
+        "frames": 90,
+        "width": 512,
+        "height": 512,
+        "fps": 30.0,
+        "wrap": 0.19205474853515625,
+        "interior_peak": 0.16742579142252603,
+        "same_adjacent": 0,
+        "file_sha256": "531515e2f1a813d477d1cdf3dfb009f73fb96c15f24fdf5aa982a5cd082046ac",
+        "program_sha256": "9a76d50a369489a43e25564c8a3179dae10d54c5c51c098e96b1a45fac762e2f",
+        "points": [
+          275390,
+          275390
+        ],
+        "motion": {
+          "phases": 6,
+          "moving_pixels": 5659,
+          "motion_fraction": 0.021587,
+          "moving_inside": 3690,
+          "moving_outside_margin": 984,
+          "min_bright_area_ratio": 1.1853
+        },
+        "warnings": []
+      },
+      "opus": {
+        "frames": 90,
+        "width": 512,
+        "height": 512,
+        "fps": 30.0,
+        "wrap": 0.4354743957519531,
+        "interior_peak": 0.43226369222005206,
+        "same_adjacent": 0,
+        "file_sha256": "f1cebe0aa2d9d5b7408da441b1a80a0282642bf6a7bd99258c5dac7e0a7eac06",
+        "program_sha256": "c4af1892040d3ffebd48e39f5214799ea7527ea0d72509f44bcb87f6c7266068",
+        "points": [
+          277209,
+          277209
+        ],
+        "motion": {
+          "phases": 6,
+          "moving_pixels": 5946,
+          "motion_fraction": 0.022682,
+          "moving_inside": 2651,
+          "moving_outside_margin": 1772,
+          "min_bright_area_ratio": 1.23
+        },
+        "warnings": []
+      }
+    },
+    {
+      "id": 13,
+      "family": "car",
+      "source_sha256": "66d19f8f24a563ce475c73a10fa669590cb523b77d65bf0dd3888996f883bdc1",
+      "shared_ply_sha256": "bb4caeda4a40b88eb717e4ec3f6cd1f0116c78577c70da1e167a8fab9b21cd0c",
+      "base": {
+        "source_psnr": 40.38589026049727,
+        "source_ssim": 0.9944829344749451,
+        "points": 197632
+      },
+      "base_ply_sha256": "0de620cb1fdf54caefbc1247cdc479dad85ed559cfcd546df19e36d2443b7ba1",
+      "shared_points": 204946,
+      "studio": {
+        "frames": 90,
+        "width": 512,
+        "height": 386,
+        "fps": 30.0,
+        "wrap": 0.34628501457253885,
+        "interior_peak": 0.2810627833549223,
+        "same_adjacent": 0,
+        "file_sha256": "d4d5895b90f02545d4120947bc38edd9ad13217b7b95d404c12c12177a28c4a5",
+        "warnings": [
+          "Part 1 was trimmed using rotational symmetry. Check the axle.",
+          "Part 2 was trimmed using rotational symmetry. Check the axle."
+        ]
+      },
+      "codex": {
+        "frames": 90,
+        "width": 512,
+        "height": 386,
+        "fps": 30.0,
+        "wrap": 0.14135025367012088,
+        "interior_peak": 0.2173231055699482,
+        "same_adjacent": 0,
+        "file_sha256": "915fae79234a83329192544e46bb03d38952c411418e62e68366c6eb255a9baa",
+        "program_sha256": "2f34619435dd4886527a7a46d92bbaf1150bfef069a7e5893c1bb128f35b0a68",
+        "points": [
+          206796,
+          206796
+        ],
+        "motion": {
+          "phases": 6,
+          "moving_pixels": 3934,
+          "motion_fraction": 0.019906,
+          "moving_inside": 3397,
+          "moving_outside_margin": 0,
+          "min_bright_area_ratio": 0.9941
+        },
+        "warnings": []
+      },
+      "opus": {
+        "frames": 90,
+        "width": 512,
+        "height": 386,
+        "fps": 30.0,
+        "wrap": 0.26197174546632124,
+        "interior_peak": 0.246700939119171,
+        "same_adjacent": 0,
+        "file_sha256": "8f0756589f74f109bae0ee4a5c9b36f9ed8c900ac660736266196e82987add3f",
+        "program_sha256": "171af192981a6454a96853e21e66021003b495ddd95abc20092dc9c132e129ad",
+        "points": [
+          210575,
+          210575
+        ],
+        "motion": {
+          "phases": 6,
+          "moving_pixels": 2746,
+          "motion_fraction": 0.013895,
+          "moving_inside": 2746,
+          "moving_outside_margin": 0,
+          "min_bright_area_ratio": 0.999
+        },
+        "warnings": []
+      }
+    },
+    {
+      "id": 14,
+      "family": "car",
+      "source_sha256": "eb58900c388ac3efb6b8a465446c829c7e6a9214a89032d9adcb51b572169db3",
+      "shared_ply_sha256": "786e69436c8513e7e7bf513a539342f57098b07a9ce668e1f4e43534cce1b71c",
+      "base": {
+        "source_psnr": 40.55444959726871,
+        "source_ssim": 0.9946345090866089,
+        "points": 197632
+      },
+      "base_ply_sha256": "777b1c3d2563aea68fe31884b6d77dbb1a3736c50123e4c0468966c3a99c3417",
+      "shared_points": 204774,
+      "studio": {
+        "frames": 90,
+        "width": 512,
+        "height": 386,
+        "fps": 30.0,
+        "wrap": 0.28848398370034545,
+        "interior_peak": 0.23381166342832468,
+        "same_adjacent": 0,
+        "file_sha256": "f615bbfda4bac7ca7a450c5994aa8a5a3d6313ca6ed1d2386a63c53a7ba11341",
+        "warnings": [
+          "Part 2 was trimmed using rotational symmetry. Check the axle.",
+          "Part 1 was trimmed using rotational symmetry. Check the axle."
+        ]
+      },
+      "codex": {
+        "frames": 90,
+        "width": 512,
+        "height": 386,
+        "fps": 30.0,
+        "wrap": 0.11580783139032816,
+        "interior_peak": 0.18065056940846286,
+        "same_adjacent": 0,
+        "file_sha256": "e50fc116c157c6ed4e034d37ca028036456be6550c2cf973805872d146918be7",
+        "program_sha256": "2f34619435dd4886527a7a46d92bbaf1150bfef069a7e5893c1bb128f35b0a68",
+        "points": [
+          206591,
+          206591
+        ],
+        "motion": {
+          "phases": 6,
+          "moving_pixels": 3799,
+          "motion_fraction": 0.019223,
+          "moving_inside": 3314,
+          "moving_outside_margin": 0,
+          "min_bright_area_ratio": 0.9833
+        },
+        "warnings": []
+      },
+      "opus": {
+        "frames": 90,
+        "width": 512,
+        "height": 386,
+        "fps": 30.0,
+        "wrap": 0.3427363314982729,
+        "interior_peak": 0.3226518647452504,
+        "same_adjacent": 0,
+        "file_sha256": "bcaacad471ee8fe49719217547c7e93d3d50da8064ce169ea3808416da158203",
+        "program_sha256": "171af192981a6454a96853e21e66021003b495ddd95abc20092dc9c132e129ad",
+        "points": [
+          210338,
+          210338
+        ],
+        "motion": {
+          "phases": 6,
+          "moving_pixels": 2412,
+          "motion_fraction": 0.012205,
+          "moving_inside": 2412,
+          "moving_outside_margin": 0,
+          "min_bright_area_ratio": 0.9984
+        },
+        "warnings": []
+      }
+    },
+    {
+      "id": 15,
+      "family": "car",
+      "source_sha256": "f265987cfd8c3bf2bfc4fad8a0e0473fd58d1b298b35c75263df951479408a87",
+      "shared_ply_sha256": "c492650db3843ee3839d2c53db31e324560db0f303c9ead2af3af83fd8830ed9",
+      "base": {
+        "source_psnr": 38.472546358380924,
+        "source_ssim": 0.9936937689781189,
+        "points": 197632
+      },
+      "base_ply_sha256": "161b21de93eb2d7580cd8d867dc72b7cddb895f64e1c582dbcfde5ffb4a5024d",
+      "shared_points": 205402,
+      "studio": {
+        "frames": 90,
+        "width": 512,
+        "height": 386,
+        "fps": 30.0,
+        "wrap": 0.2887083063471503,
+        "interior_peak": 0.2353228896804836,
+        "same_adjacent": 0,
+        "file_sha256": "c141f64165cc1f149b27a0bd7474c4c6706d08f6031871f3205afe02c9ad8a3d",
+        "warnings": [
+          "Part 2 was trimmed using rotational symmetry. Check the axle.",
+          "Part 1 was trimmed using rotational symmetry. Check the axle."
+        ]
+      },
+      "codex": {
+        "frames": 90,
+        "width": 512,
+        "height": 386,
+        "fps": 30.0,
+        "wrap": 0.13105165155440415,
+        "interior_peak": 0.2212057426597582,
+        "same_adjacent": 0,
+        "file_sha256": "4b481dd1d78f109915aab74c919808aa3f7260bead7b11081709e3f56d8082e6",
+        "program_sha256": "2f34619435dd4886527a7a46d92bbaf1150bfef069a7e5893c1bb128f35b0a68",
+        "points": [
+          207539,
+          207539
+        ],
+        "motion": {
+          "phases": 6,
+          "moving_pixels": 4343,
+          "motion_fraction": 0.021975,
+          "moving_inside": 3616,
+          "moving_outside_margin": 0,
+          "min_bright_area_ratio": 0.9933
+        },
+        "warnings": []
+      },
+      "opus": {
+        "frames": 90,
+        "width": 512,
+        "height": 386,
+        "fps": 30.0,
+        "wrap": 0.35949981109671847,
+        "interior_peak": 0.3470068949697755,
+        "same_adjacent": 0,
+        "file_sha256": "0dddf8585b7b1da82e64aff7d29ca133a13849319b3f10b3174f06ee14b70015",
+        "program_sha256": "171af192981a6454a96853e21e66021003b495ddd95abc20092dc9c132e129ad",
+        "points": [
+          211355,
+          211355
+        ],
+        "motion": {
+          "phases": 6,
+          "moving_pixels": 2694,
+          "motion_fraction": 0.013631,
+          "moving_inside": 2694,
+          "moving_outside_margin": 0,
+          "min_bright_area_ratio": 0.9966
+        },
+        "warnings": []
+      }
+    },
+    {
+      "id": 16,
+      "family": "car",
+      "source_sha256": "45915312fb9e939f287e2104e46546d79391cd8fedb2c20f67b09c2f9fcd8eec",
+      "shared_ply_sha256": "df496d58a0bb796106261182c2d61ec3b08b75dc632839d1220fd57997ea929f",
+      "base": {
+        "source_psnr": 41.21286848197233,
+        "source_ssim": 0.9958631992340088,
+        "points": 197632
+      },
+      "base_ply_sha256": "dba26ba890dd2381fff8d0fd769daf8870a1560cc84a47b8a70e07e3527aa6a6",
+      "shared_points": 205700,
+      "studio": {
+        "frames": 90,
+        "width": 512,
+        "height": 386,
+        "fps": 30.0,
+        "wrap": 0.29340896211139894,
+        "interior_peak": 0.23857809801381694,
+        "same_adjacent": 0,
+        "file_sha256": "363f81b7b9e195011e54c3d1b9a2eb08a4d5397ab2a62cab2d96f70070cdf79b",
+        "warnings": [
+          "Part 2 was trimmed using rotational symmetry. Check the axle.",
+          "Part 1 was trimmed using rotational symmetry. Check the axle."
+        ]
+      },
+      "codex": {
+        "frames": 90,
+        "width": 512,
+        "height": 386,
+        "fps": 30.0,
+        "wrap": 0.12521082955526772,
+        "interior_peak": 0.19471374406303973,
+        "same_adjacent": 0,
+        "file_sha256": "f52c4a3a9cbefe1240660f711e1a974e9887f8d91c9a982636c130468f12d687",
+        "program_sha256": "2f34619435dd4886527a7a46d92bbaf1150bfef069a7e5893c1bb128f35b0a68",
+        "points": [
+          208076,
+          208076
+        ],
+        "motion": {
+          "phases": 6,
+          "moving_pixels": 3616,
+          "motion_fraction": 0.018297,
+          "moving_inside": 3529,
+          "moving_outside_margin": 0,
+          "min_bright_area_ratio": 0.9922
+        },
+        "warnings": []
+      },
+      "opus": {
+        "frames": 90,
+        "width": 512,
+        "height": 386,
+        "fps": 30.0,
+        "wrap": 0.33790917800086356,
+        "interior_peak": 0.31479551219775476,
+        "same_adjacent": 0,
+        "file_sha256": "017dcb99db3e4e40c167f6fda7e8aeb80c26882e089e2b9c47503de300f4b257",
+        "program_sha256": "171af192981a6454a96853e21e66021003b495ddd95abc20092dc9c132e129ad",
+        "points": [
+          211885,
+          211885
+        ],
+        "motion": {
+          "phases": 6,
+          "moving_pixels": 2777,
+          "motion_fraction": 0.014051,
+          "moving_inside": 2777,
+          "moving_outside_margin": 0,
+          "min_bright_area_ratio": 0.9984
+        },
+        "warnings": []
+      }
+    },
+    {
+      "id": 17,
+      "family": "jelly",
+      "source_sha256": "1a19819fc3ab2782e8acce63e9853a951abfdcee95e118d614f7a80a655e37fc",
+      "shared_ply_sha256": "13d43a86b19a302ac81bdcd0d4b35eccd9ae297fe3e62152f49fafff27a5c0da",
+      "base": {
+        "source_psnr": 38.653028766480745,
+        "source_ssim": 0.988361120223999,
+        "points": 209920
+      },
+      "base_ply_sha256": "4332cf0a48922c0e9d5f54c876d47ed36d0e5d25d92ffbf5f18c097c3b50560e",
+      "shared_points": 232559,
+      "studio": {
+        "frames": 90,
+        "width": 410,
+        "height": 512,
+        "fps": 30.0,
+        "wrap": 1.4491552337398375,
+        "interior_peak": 1.3518737296747967,
+        "same_adjacent": 0,
+        "file_sha256": "900a771cede0794e7ebfaf5289bb4cdc80854d5757d1e7e7644ff50a40ab8586",
+        "warnings": []
+      },
+      "codex": {
+        "frames": 90,
+        "width": 410,
+        "height": 512,
+        "fps": 30.0,
+        "wrap": 4.78012099847561,
+        "interior_peak": 5.848904344512195,
+        "same_adjacent": 0,
+        "file_sha256": "d550abc5a363b6cdfefc85d04bc9854d70daf15f8e1e97b002f267f29d6c6c77",
+        "program_sha256": "d5c28ff9b345ebe48bc651c87c8e14f0c88e1e3f324afb131a03234279303863",
+        "points": [
+          305111,
+          305111
+        ],
+        "motion": {
+          "phases": 6,
+          "moving_pixels": 128057,
+          "motion_fraction": 0.610028,
+          "moving_inside": 10390,
+          "moving_outside_margin": 112208,
+          "min_bright_area_ratio": 0.936
+        },
+        "warnings": []
+      },
+      "opus": {
+        "frames": 90,
+        "width": 410,
+        "height": 512,
+        "fps": 30.0,
+        "wrap": 2.3735200711382114,
+        "interior_peak": 2.6672430767276425,
+        "same_adjacent": 0,
+        "file_sha256": "3177bb9e8b08bdddcc126ee5af26c2741a3fc41b63cf1c5437f85970db83d4dd",
+        "program_sha256": "58639244527babf657027927c2333c49b16766602ba333b5dd255cb8ef2683c7",
+        "points": [
+          321421,
+          321421
+        ],
+        "motion": {
+          "phases": 6,
+          "moving_pixels": 111561,
+          "motion_fraction": 0.531445,
+          "moving_inside": 10327,
+          "moving_outside_margin": 96305,
+          "min_bright_area_ratio": 1.0472
+        },
+        "warnings": []
+      }
+    },
+    {
+      "id": 18,
+      "family": "jelly",
+      "source_sha256": "28742f53b18531adee4607b67e288f9d6fd9c2b334428603c50287be2900f772",
+      "shared_ply_sha256": "c702c92b5f1be061b0d6a23413fa9c504d825a87f276e906b6d6f4f26cfd0067",
+      "base": {
+        "source_psnr": 37.871220577968366,
+        "source_ssim": 0.9826934933662415,
+        "points": 209920
+      },
+      "base_ply_sha256": "45d3dcb95c1f20627260a8cdfa73685cadd03af46984fd7f246ad5868c2a9c7d",
+      "shared_points": 219992,
+      "studio": {
+        "frames": 90,
+        "width": 410,
+        "height": 512,
+        "fps": 30.0,
+        "wrap": 0.6488979928861789,
+        "interior_peak": 0.5989662728658537,
+        "same_adjacent": 0,
+        "file_sha256": "20ec68e73c3574ff891c7e3f6ff95de72b1b36dff7f10a93f61a443e647fbe34",
+        "warnings": []
+      },
+      "codex": {
+        "frames": 90,
+        "width": 410,
+        "height": 512,
+        "fps": 30.0,
+        "wrap": 4.506562817581301,
+        "interior_peak": 5.246401803861788,
+        "same_adjacent": 0,
+        "file_sha256": "79f6452d666fb53e6014dfcdd749b19b525615df4870037a158967b8c4eb1457",
+        "program_sha256": "d5c28ff9b345ebe48bc651c87c8e14f0c88e1e3f324afb131a03234279303863",
+        "points": [
+          294660,
+          294660
+        ],
+        "motion": {
+          "phases": 6,
+          "moving_pixels": 128471,
+          "motion_fraction": 0.612,
+          "moving_inside": 4296,
+          "moving_outside_margin": 120293,
+          "min_bright_area_ratio": 0.9565
+        },
+        "warnings": []
+      },
+      "opus": {
+        "frames": 90,
+        "width": 410,
+        "height": 512,
+        "fps": 30.0,
+        "wrap": 2.898123094512195,
+        "interior_peak": 3.5091177591463416,
+        "same_adjacent": 0,
+        "file_sha256": "aa78665ed3a47c85de3496874798747f3035947eec710cb907ad23fe6b55b45d",
+        "program_sha256": "58639244527babf657027927c2333c49b16766602ba333b5dd255cb8ef2683c7",
+        "points": [
+          315927,
+          315927
+        ],
+        "motion": {
+          "phases": 6,
+          "moving_pixels": 117055,
+          "motion_fraction": 0.557617,
+          "moving_inside": 4242,
+          "moving_outside_margin": 109286,
+          "min_bright_area_ratio": 1.0075
+        },
+        "warnings": []
+      }
+    },
+    {
+      "id": 19,
+      "family": "jelly",
+      "source_sha256": "a20308996860d239e7b19e2c43e582f5ecffa954a5eef1539fdd15affe7a1430",
+      "shared_ply_sha256": "309e80a1edddcf0ca47f18c626b6413c79e960052e9d0dc5fb95372f2a752aff",
+      "base": {
+        "source_psnr": 34.74450343403446,
+        "source_ssim": 0.9792577624320984,
+        "points": 209920
+      },
+      "base_ply_sha256": "64256edacfb2966478f620150966384d46c6fec9a3ae2eb9a66b60a7eae8c4c5",
+      "shared_points": 301450,
+      "studio": {
+        "frames": 90,
+        "width": 410,
+        "height": 512,
+        "fps": 30.0,
+        "wrap": 6.509660823170732,
+        "interior_peak": 6.297957952235772,
+        "same_adjacent": 0,
+        "file_sha256": "dea6ad3c6e199b10362ef1d91cf4d1f13d7ccab195b81c0ed513c7a42755dbda",
+        "warnings": [
+          "Large hidden area. Inspect the inferred fill"
+        ]
+      },
+      "codex": {
+        "frames": 90,
+        "width": 410,
+        "height": 512,
+        "fps": 30.0,
+        "wrap": 4.283677909044715,
+        "interior_peak": 5.423842416158537,
+        "same_adjacent": 0,
+        "file_sha256": "2b8bedfe602cc97c8cae15de319fc43c73685f4fae14cbd2cc5cb4635e05d05e",
+        "program_sha256": "d5c28ff9b345ebe48bc651c87c8e14f0c88e1e3f324afb131a03234279303863",
+        "points": [
+          281880,
+          281880
+        ],
+        "motion": {
+          "phases": 6,
+          "moving_pixels": 108136,
+          "motion_fraction": 0.51513,
+          "moving_inside": 36206,
+          "moving_outside_margin": 54893,
+          "min_bright_area_ratio": 0.9265
+        },
+        "warnings": []
+      },
+      "opus": {
+        "frames": 90,
+        "width": 410,
+        "height": 512,
+        "fps": 30.0,
+        "wrap": 2.83286331300813,
+        "interior_peak": 3.3131780360772356,
+        "same_adjacent": 0,
+        "file_sha256": "31bc3927741a4c191bda6afc9d082ff90c1e63d93806e649d9517209af4f9318",
+        "program_sha256": "58639244527babf657027927c2333c49b16766602ba333b5dd255cb8ef2683c7",
+        "points": [
+          303883,
+          303883
+        ],
+        "motion": {
+          "phases": 6,
+          "moving_pixels": 99107,
+          "motion_fraction": 0.472118,
+          "moving_inside": 35604,
+          "moving_outside_margin": 49979,
+          "min_bright_area_ratio": 1.0157
+        },
+        "warnings": []
+      }
+    },
+    {
+      "id": 20,
+      "family": "jelly",
+      "source_sha256": "9d0c576eb8d9a7f4ba48d7cff2767d4fe666a2d2f84489e3078c8d0beed7e1e2",
+      "shared_ply_sha256": "1208e0973c41c827ada3cc008ea8d01b74c4bb9cb16df89940ba4035a2258425",
+      "base": {
+        "source_psnr": 39.473982578745336,
+        "source_ssim": 0.9889614582061768,
+        "points": 209920
+      },
+      "base_ply_sha256": "e73a589c2384279de311944f751c432211676c8a18adbe75ca08fb0990547d3c",
+      "shared_points": 251568,
+      "studio": {
+        "frames": 90,
+        "width": 410,
+        "height": 512,
+        "fps": 30.0,
+        "wrap": 2.79853912601626,
+        "interior_peak": 2.6497348196138213,
+        "same_adjacent": 0,
+        "file_sha256": "db2e092e319da321ab827bc38da79609810161f2742613092f5f0c874160cf19",
+        "warnings": []
+      },
+      "codex": {
+        "frames": 90,
+        "width": 410,
+        "height": 512,
+        "fps": 30.0,
+        "wrap": 3.0823551829268294,
+        "interior_peak": 3.628245680894309,
+        "same_adjacent": 0,
+        "file_sha256": "8ade91be04ea4b83694a5b3d899f82b15662fb9321f5840f17382d332f491e03",
+        "program_sha256": "d5c28ff9b345ebe48bc651c87c8e14f0c88e1e3f324afb131a03234279303863",
+        "points": [
+          290451,
+          290451
+        ],
+        "motion": {
+          "phases": 6,
+          "moving_pixels": 94849,
+          "motion_fraction": 0.451834,
+          "moving_inside": 17865,
+          "moving_outside_margin": 66790,
+          "min_bright_area_ratio": 0.9647
+        },
+        "warnings": []
+      },
+      "opus": {
+        "frames": 90,
+        "width": 410,
+        "height": 512,
+        "fps": 30.0,
+        "wrap": 1.9679052337398375,
+        "interior_peak": 2.34853118648374,
+        "same_adjacent": 0,
+        "file_sha256": "b5bd789e56954f16d0a16b83ac4e9e7b5c63ff7ec5dc1b3aa1677b992a3a0c61",
+        "program_sha256": "58639244527babf657027927c2333c49b16766602ba333b5dd255cb8ef2683c7",
+        "points": [
+          314542,
+          314542
+        ],
+        "motion": {
+          "phases": 6,
+          "moving_pixels": 81191,
+          "motion_fraction": 0.386771,
+          "moving_inside": 17555,
+          "moving_outside_margin": 55407,
+          "min_bright_area_ratio": 1.0241
+        },
+        "warnings": []
+      }
+    },
+    {
+      "id": 21,
+      "family": "print",
+      "source_sha256": "dce38509b502ef578824fb22f37ee940c06c4d715249eaa8ef26f85b7efeeca9",
+      "shared_ply_sha256": "992bb50ab3a90a8d20ded2ada3c33eeda2943f2db91a57d636ae52c295a2bd3b",
+      "base": {
+        "source_psnr": 41.506440483540324,
+        "source_ssim": 0.9951431751251221,
+        "points": 209920
+      },
+      "base_ply_sha256": "47f18dd0ce1723feb5bfffc78da88db1e2d36d3ced445e46dd25eafb0fc658f2",
+      "shared_points": 261526,
+      "studio": {
+        "frames": 90,
+        "width": 410,
+        "height": 512,
+        "fps": 30.0,
+        "wrap": 0.8068692835365854,
+        "interior_peak": 0.5591241107723577,
+        "same_adjacent": 0,
+        "file_sha256": "22153ba7ffb5ca9a1137ae603ec2274277df82b1de171f91e47dcc952496d7f2",
+        "warnings": []
+      },
+      "codex": {
+        "frames": 90,
+        "width": 410,
+        "height": 512,
+        "fps": 30.0,
+        "wrap": 0.3214256224593496,
+        "interior_peak": 0.2819232723577236,
+        "same_adjacent": 0,
+        "file_sha256": "d4fa4f10d66a7eb8458d009fb3cd14d5088e6bd885c1f101c16a46e323b0b1d7",
+        "program_sha256": "b78698514f62ad029f480485b0af275df58295cd34f429effd1a904cf83a4ac8",
+        "points": [
+          220985,
+          220985
+        ],
+        "motion": {
+          "phases": 6,
+          "moving_pixels": 16983,
+          "motion_fraction": 0.080902,
+          "moving_inside": 6063,
+          "moving_outside_margin": 5989,
+          "min_bright_area_ratio": 0.994
+        },
+        "warnings": []
+      },
+      "opus": {
+        "frames": 90,
+        "width": 410,
+        "height": 512,
+        "fps": 30.0,
+        "wrap": 0.24731802591463414,
+        "interior_peak": 0.18164221290650406,
+        "same_adjacent": 0,
+        "file_sha256": "758d9d9cc3687c18d0449c9356bbbd4478339d6b2fbb28e3198a57284bbbe9a8",
+        "program_sha256": "9316d9c59016fa5a8b52fcb48eb34007cc7a3fee118f9cdf400e3f05602d4a7f",
+        "points": [
+          272084,
+          272084
+        ],
+        "motion": {
+          "phases": 6,
+          "moving_pixels": 8620,
+          "motion_fraction": 0.041063,
+          "moving_inside": 3206,
+          "moving_outside_margin": 2805,
+          "min_bright_area_ratio": 0.9901
+        },
+        "warnings": []
+      }
+    },
+    {
+      "id": 22,
+      "family": "print",
+      "source_sha256": "906653c3f2db9358448cd29b404c272ca86658ee4645ab71f7913d0d46fb4b0d",
+      "shared_ply_sha256": "48cc7fd3583864d1b7561d566b3ca5d99c5c284ed8f87a7c9e3d10a730e22d59",
+      "base": {
+        "source_psnr": 39.92948136240349,
+        "source_ssim": 0.9901522994041443,
+        "points": 209920
+      },
+      "base_ply_sha256": "8fc8941bf14dee5a1207eb297d83afbc03ffd8ce9b0b62db0010918970ea8aad",
+      "shared_points": 314890,
+      "studio": {
+        "frames": 90,
+        "width": 410,
+        "height": 512,
+        "fps": 30.0,
+        "wrap": 1.9336731453252032,
+        "interior_peak": 1.5828712525406503,
+        "same_adjacent": 0,
+        "file_sha256": "28e9b53452d314c52edf3b83494773cb2295251a37c820cd597def84d9d9a936",
+        "warnings": []
+      },
+      "codex": {
+        "frames": 90,
+        "width": 410,
+        "height": 512,
+        "fps": 30.0,
+        "wrap": 0.5189738948170731,
+        "interior_peak": 0.4624460111788618,
+        "same_adjacent": 0,
+        "file_sha256": "09425ec0c9b39bef51f3408c7687038088bdbf803d6b9317826b905b61d2382a",
+        "program_sha256": "b78698514f62ad029f480485b0af275df58295cd34f429effd1a904cf83a4ac8",
+        "points": [
+          223025,
+          223025
+        ],
+        "motion": {
+          "phases": 6,
+          "moving_pixels": 23133,
+          "motion_fraction": 0.110199,
+          "moving_inside": 7531,
+          "moving_outside_margin": 9262,
+          "min_bright_area_ratio": 0.9948
+        },
+        "warnings": []
+      },
+      "opus": {
+        "frames": 90,
+        "width": 410,
+        "height": 512,
+        "fps": 30.0,
+        "wrap": 0.34077267530487804,
+        "interior_peak": 0.2760670731707317,
+        "same_adjacent": 0,
+        "file_sha256": "304fbdf1afcae53cf69212da2f195a2f437da9047529eae32577d5d8220d4e16",
+        "program_sha256": "9316d9c59016fa5a8b52fcb48eb34007cc7a3fee118f9cdf400e3f05602d4a7f",
+        "points": [
+          328303,
+          328303
+        ],
+        "motion": {
+          "phases": 6,
+          "moving_pixels": 14468,
+          "motion_fraction": 0.068921,
+          "moving_inside": 4431,
+          "moving_outside_margin": 5542,
+          "min_bright_area_ratio": 0.9886
+        },
+        "warnings": []
+      }
+    },
+    {
+      "id": 23,
+      "family": "print",
+      "source_sha256": "bfe0976dd7002aed086d7f8f8d34972cafc0a723f45ceb38292d57ad51e928ab",
+      "shared_ply_sha256": "5df30e3142f29ac825921db030479ba66aab598965203e69f013c10e64b5d5f0",
+      "base": {
+        "source_psnr": 40.25718196927979,
+        "source_ssim": 0.9920860528945923,
+        "points": 209920
+      },
+      "base_ply_sha256": "6fc7ce2a2c884ad02a3ea9e8c39545968839b5ddc71202bad8c1855030f547a0",
+      "shared_points": 211014,
+      "studio": {
+        "frames": 90,
+        "width": 410,
+        "height": 512,
+        "fps": 30.0,
+        "wrap": 0.015651994410569105,
+        "interior_peak": 0.011189977134146342,
+        "same_adjacent": 0,
+        "file_sha256": "dc1b872636b0053164ce30bfb86c372bd173c696282ad580b4515c25f82d30bf",
+        "warnings": []
+      },
+      "codex": {
+        "frames": 90,
+        "width": 410,
+        "height": 512,
+        "fps": 30.0,
+        "wrap": 0.3959810086382114,
+        "interior_peak": 0.32778201219512193,
+        "same_adjacent": 0,
+        "file_sha256": "242a4565c9bacbc521db507f464fc57f99378f9367a5cb1558ae91e9c2680202",
+        "program_sha256": "b78698514f62ad029f480485b0af275df58295cd34f429effd1a904cf83a4ac8",
+        "points": [
+          221389,
+          221389
+        ],
+        "motion": {
+          "phases": 6,
+          "moving_pixels": 19659,
+          "motion_fraction": 0.09365,
+          "moving_inside": 0,
+          "moving_outside_margin": 19659,
+          "min_bright_area_ratio": 0.9967
+        },
+        "warnings": [
+          "Almost none of the selected area changed. Check the moving part."
+        ]
+      },
+      "opus": {
+        "frames": 90,
+        "width": 410,
+        "height": 512,
+        "fps": 30.0,
+        "wrap": 0.18437182418699186,
+        "interior_peak": 0.14863598831300814,
+        "same_adjacent": 0,
+        "file_sha256": "93e27453add10eaa8a569383fd5e18fc7c13a3707d9282db702e6313cdadc9cd",
+        "program_sha256": "9316d9c59016fa5a8b52fcb48eb34007cc7a3fee118f9cdf400e3f05602d4a7f",
+        "points": [
+          223961,
+          223961
+        ],
+        "motion": {
+          "phases": 6,
+          "moving_pixels": 9022,
+          "motion_fraction": 0.042978,
+          "moving_inside": 0,
+          "moving_outside_margin": 9022,
+          "min_bright_area_ratio": 0.9903
+        },
+        "warnings": [
+          "Almost none of the selected area changed. Check the moving part."
+        ]
+      }
+    },
+    {
+      "id": 24,
+      "family": "print",
+      "source_sha256": "df181a24dae100440e8efb955d0b0a58a5a18bfb4bf5278dcc930f4f9e19ea99",
+      "shared_ply_sha256": "adc26809866bcdecc843e6a4f7a15069dd95b5487e1be3de0e8cbc08976182a0",
+      "base": {
+        "source_psnr": 40.24393206947754,
+        "source_ssim": 0.9937410950660706,
+        "points": 209920
+      },
+      "base_ply_sha256": "f67d52322f1be67489210af0b8456b69df554a20afbeea47fdeb23f1542ea2c4",
+      "shared_points": 218550,
+      "studio": {
+        "frames": 90,
+        "width": 410,
+        "height": 512,
+        "fps": 30.0,
+        "wrap": 0.18441310975609757,
+        "interior_peak": 0.16323678861788618,
+        "same_adjacent": 0,
+        "file_sha256": "356321e5bc87b4d7e61147b8a603487b91b46090cbf024b4a377ad66c425dde3",
+        "warnings": []
+      },
+      "codex": {
+        "frames": 90,
+        "width": 410,
+        "height": 512,
+        "fps": 30.0,
+        "wrap": 0.39939024390243905,
+        "interior_peak": 0.33403201219512196,
+        "same_adjacent": 0,
+        "file_sha256": "ed709a32cf36e7267dfb8a0da32c518f655feb78059a293c119fb6aee31f539c",
+        "program_sha256": "b78698514f62ad029f480485b0af275df58295cd34f429effd1a904cf83a4ac8",
+        "points": [
+          218574,
+          218574
+        ],
+        "motion": {
+          "phases": 6,
+          "moving_pixels": 19299,
+          "motion_fraction": 0.091935,
+          "moving_inside": 8286,
+          "moving_outside_margin": 6302,
+          "min_bright_area_ratio": 0.9962
+        },
+        "warnings": []
+      },
+      "opus": {
+        "frames": 90,
+        "width": 410,
+        "height": 512,
+        "fps": 30.0,
+        "wrap": 0.23012893800813009,
+        "interior_peak": 0.16859120934959348,
+        "same_adjacent": 0,
+        "file_sha256": "f50dc8796ccf7cc8a253e750f26ae2e0536c2ab4b0aebcc6a8bcb11df175fc7b",
+        "program_sha256": "9316d9c59016fa5a8b52fcb48eb34007cc7a3fee118f9cdf400e3f05602d4a7f",
+        "points": [
+          219930,
+          219930
+        ],
+        "motion": {
+          "phases": 6,
+          "moving_pixels": 8743,
+          "motion_fraction": 0.041649,
+          "moving_inside": 3598,
+          "moving_outside_margin": 1584,
+          "min_bright_area_ratio": 0.992
+        },
+        "warnings": []
+      }
+    }
+  ],
+  "programs": [
+    {
+      "author": "codex",
+      "family": "wheel",
+      "passes": [
+        {
+          "program_sha256": "66d404f13d0b5f8fbbdd2d49c5ba142ae6af6fdd1022a69340bfdada8ba56bd0",
+          "used": false
+        },
+        {
+          "program_sha256": "4d23a4324475ba433d16d0726abd8e2ee60bff63967fc6ae9432c7949c2ba5bc",
+          "used": true
+        }
+      ]
+    },
+    {
+      "author": "codex",
+      "family": "train",
+      "passes": [
+        {
+          "program_sha256": "f11f14a8e41e314235e6c3f25857aa51f27024a86af7a7deae31000d3d03fc56",
+          "used": true
+        }
+      ]
+    },
+    {
+      "author": "codex",
+      "family": "falls",
+      "passes": [
+        {
+          "program_sha256": "9a76d50a369489a43e25564c8a3179dae10d54c5c51c098e96b1a45fac762e2f",
+          "used": true
+        }
+      ]
+    },
+    {
+      "author": "codex",
+      "family": "car",
+      "passes": [
+        {
+          "program_sha256": "2f34619435dd4886527a7a46d92bbaf1150bfef069a7e5893c1bb128f35b0a68",
+          "used": true
+        }
+      ]
+    },
+    {
+      "author": "codex",
+      "family": "jelly",
+      "passes": [
+        {
+          "program_sha256": "d5c28ff9b345ebe48bc651c87c8e14f0c88e1e3f324afb131a03234279303863",
+          "used": true
+        }
+      ]
+    },
+    {
+      "author": "codex",
+      "family": "print",
+      "passes": [
+        {
+          "program_sha256": "2569f76289f7352c03a3f07ab41e4db969ad27ebdb336aab32344e4c16c6f092",
+          "used": false
+        },
+        {
+          "program_sha256": "b78698514f62ad029f480485b0af275df58295cd34f429effd1a904cf83a4ac8",
+          "used": true
+        }
+      ]
+    },
+    {
+      "author": "opus",
+      "family": "wheel",
+      "passes": [
+        {
+          "program_sha256": "2a07333be9e04b8b10f39de46aac65d8913a7bb7c3908a4b34ac52a194a8d34a",
+          "used": false
+        },
+        {
+          "program_sha256": "10c181625babf209aa7e95dae075067572bacb0d5c493707695e18f3e5ee1918",
+          "used": false
+        },
+        {
+          "program_sha256": "882cc84db2e1d6581ebd1ad16960e5ac1c1b238749ca1d8b1bda5c757a32a51d",
+          "used": true
+        }
+      ]
+    },
+    {
+      "author": "opus",
+      "family": "train",
+      "passes": [
+        {
+          "program_sha256": "01807cd8e037525d36957482b2d22d2bb6c066103c45284ccb1b240d6c7cafba",
+          "used": true
+        }
+      ]
+    },
+    {
+      "author": "opus",
+      "family": "falls",
+      "passes": [
+        {
+          "program_sha256": "e88f70288f2621c3069a6c4136837dc723109b665c4dcfcb5893a5eecb3bd4d4",
+          "used": false
+        },
+        {
+          "program_sha256": "c4af1892040d3ffebd48e39f5214799ea7527ea0d72509f44bcb87f6c7266068",
+          "used": true
+        }
+      ]
+    },
+    {
+      "author": "opus",
+      "family": "car",
+      "passes": [
+        {
+          "program_sha256": "171af192981a6454a96853e21e66021003b495ddd95abc20092dc9c132e129ad",
+          "used": true
+        }
+      ]
+    },
+    {
+      "author": "opus",
+      "family": "jelly",
+      "passes": [
+        {
+          "program_sha256": "58639244527babf657027927c2333c49b16766602ba333b5dd255cb8ef2683c7",
+          "used": true
+        }
+      ]
+    },
+    {
+      "author": "opus",
+      "family": "print",
+      "passes": [
+        {
+          "program_sha256": "908db15fdc3c3811ff38a302e5ed84813d618c395d928e04a9d6a6cbac81b6e0",
+          "used": false
+        },
+        {
+          "program_sha256": "9316d9c59016fa5a8b52fcb48eb34007cc7a3fee118f9cdf400e3f05602d4a7f",
+          "used": true
+        }
+      ]
+    }
+  ]
+}

@@ -3,7 +3,6 @@
 # ruff: noqa: E402
 import argparse
 from pathlib import Path
-import json
 import os
 import sys
 import tempfile
@@ -26,7 +25,6 @@ import planning
 import radial
 import repair
 import revisions
-import routing
 import scene
 import spine
 import studio
@@ -241,20 +239,6 @@ class Contract(unittest.TestCase):
     def test_request_and_rejection(self):
         rows = parts()
         phrase = "Gently swing the arm and pulse the right lamp. Keep the camera still."
-        answer = json.dumps({"intent": phrase})
-        self.assertEqual(planning.forward(phrase, answer), phrase)
-        self.assertEqual(
-            planning.forward(phrase, chr(96) * 3 + "json\n" + answer + "\n" + chr(96) * 3), phrase
-        )
-        for response in (
-            "{}",
-            '{"intent":"pulse the right lamp"}',
-            '{"intent":"abc","action":"x"}',
-            "[]",
-            "invalid",
-        ):
-            with self.assertRaises(ValueError):
-                planning.forward(phrase, response)
         self.assertTrue(planning.lock_request(phrase))
         entries = planning.suggested(rows, phrase)
         self.assertEqual([(n["id"], n["motion"]) for n in entries], [(1, "swing"), (2, "glow")])
@@ -431,44 +415,7 @@ class Contract(unittest.TestCase):
             with self.assertRaises(ValueError):
                 check()
 
-    def test_stage_guards(self):
-        self.assertEqual(
-            routing.decide("Analyze the parts only.", "create", has_preview=True)["task"], "analyze"
-        )
-        self.assertEqual(
-            routing.decide("Animate this photo.", "rm -rf", has_preview=False)["model_action"], None
-        )
-        for request in [
-            "Export my approved take.",
-            "Cancel the animation.",
-            "Plan only.",
-            "Don't render it.",
-            "How are you?",
-        ]:
-            with self.assertRaises(ValueError):
-                routing.decide(request, "create", has_preview=False)
-        for goal in (
-            "How can I export the video?",
-            "Don't make a movie right now.",
-            "Does this look right? What do you think of my animation?",
-            "Avoid saving the movie.",
-            "Stop rendering the video.",
-            "Maybe make a video.",
-            "I don't want an animation.",
-            "An animated GIF please.",
-            "No longer need the video.",
-            "Just explain the export.",
-        ):
-            with self.subTest(goal=goal), self.assertRaises(ValueError):
-                routing.decide(goal, "create", has_preview=True)
-        self.assertEqual(
-            routing.decide("Show the segmentation results.", "create", has_preview=True)["task"],
-            "analyze",
-        )
-        self.assertEqual(
-            routing.decide("Encode the approved preview.", "analyze", has_preview=True)["task"],
-            "export",
-        )
+    def test_take_path_guards(self):
         for token in ("../take", "z" * 12, 4, None):
             with self.assertRaises(ValueError):
                 workflow.take_path(HERE, token)
@@ -483,7 +430,9 @@ class Geometry(unittest.TestCase):
         hole[9:26, 15:32] = True
         secret = source.copy()
         secret[hole] = np.nan
-        self.assertEqual(sum(x.numel() for x in repair.learned().parameters()), 721)
+        self.assertEqual(
+            repair.learned()(torch.zeros(1, repair.learned()[0].in_features)).shape, (1, 1)
+        )
         for mode in ("learned", "nearest", "mean"):
             result = repair.restore(secret, hole, mode=mode)
             np.testing.assert_array_equal(result[~hole], source[~hole])

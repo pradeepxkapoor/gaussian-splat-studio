@@ -31,6 +31,7 @@ def attach(sub):
         help="Compare custom model directories with pinned SHA-256 values",
     )
     for key, doc in [
+        ("splat", "Build an editable Gaussian scene and still proof without choosing motion"),
         ("create", "Go from one image to a verified animated Gaussian project"),
         ("analyze", "Find candidate parts and estimate depth for a new project"),
         ("plan", "Resolve a short request or selection against existing numbered parts"),
@@ -41,12 +42,14 @@ def attach(sub):
         ("export", "Replay a previewed take, encode it and decode every frame"),
     ]:
         p = cmd(key, doc)
-        if key in ("analyze", "create"):
+        if key in ("splat", "create", "preview", "export"):
+            p.add_argument(
+                "--device", default="cpu", help="Compositing device, cpu, gpu or gpu:INDEX"
+            )
+        if key in ("analyze", "create", "splat"):
             p.add_argument("source", type=Path)
             p.add_argument("project", nargs="?", type=Path)
-            p.add_argument(
-                "--out", type=Path, help="Alternate way to specify project directory"
-            )
+            p.add_argument("--out", type=Path, help="Alternate way to specify project directory")
             p.add_argument(
                 "--vision",
                 choices=("off", "auto", "required", "download"),
@@ -61,9 +64,7 @@ def attach(sub):
                 type=int,
                 help="Long edge for reusable analysis, 96 to 1080. Defaults to at least 768 or the requested output size.",
             )
-            p.add_argument(
-                "--grid", type=int, default=14, help="Prompt grid resolution per side"
-            )
+            p.add_argument("--grid", type=int, default=14, help="Prompt grid resolution per side")
             p.add_argument("--regions", type=int, default=26, help="Maximum region candidates")
             p.add_argument(
                 "--mask",
@@ -88,7 +89,7 @@ def attach(sub):
             )
         else:
             p.add_argument("project", type=Path)
-        if key != "export":
+        if key not in ("splat", "export"):
             p.add_argument(
                 "--no-search",
                 action="store_true",
@@ -102,9 +103,7 @@ def attach(sub):
             group.add_argument(
                 "--intent", help="Short English movement request. Use one clause per target."
             )
-            group.add_argument(
-                "--intent-file", type=Path, help="Verbatim request in a UTF-8 file"
-            )
+            group.add_argument("--intent-file", type=Path, help="Verbatim request in a UTF-8 file")
             group.add_argument(
                 "--auto",
                 action="store_true",
@@ -115,10 +114,14 @@ def attach(sub):
                 action="store_true",
                 help="Animate the camera while keeping every object at rest",
             )
-        if key in ("preview", "create"):
+        if key in ("preview", "create", "splat"):
             p.add_argument(
                 "--size", type=int, default=640, help="Rendered long edge, limited by analysis"
             )
+            if key == "splat":
+                p.set_defaults(arc=0.0, tilt=0.0, fill="learned", seed=37)
+                p.add_argument("--relief", type=float, default=0.69)
+                continue
             p.add_argument(
                 "--arc",
                 type=float,
@@ -170,15 +173,19 @@ def model_status(a):
 
 
 def fingerprint(data):
-    return hashlib.sha256(
-        json.dumps(data, sort_keys=True, allow_nan=False).encode()
-    ).hexdigest()[:12]
+    return hashlib.sha256(json.dumps(data, sort_keys=True, allow_nan=False).encode()).hexdigest()[
+        :12
+    ]
 
 
 def engine_version():
     """A change to code or the learned model invalidates old preview caches, never prior takes."""
     root = Path(__file__).resolve().parent
-    return fingerprint({p.name: digest(p) for p in [*root.glob("*.py"), root / "repair.npz"]})
+    from repair import weights
+
+    return fingerprint(
+        {**{p.name: digest(p) for p in root.glob("*.py")}, "repair.npz": digest(weights())}
+    )
 
 
 def mask_signature(spec):
@@ -271,9 +278,7 @@ def allowed(obj, keys, where):
 
 
 def options(recipe):
-    allowed(
-        recipe, "version motion motions intent auto camera_only camera loop output", "recipe"
-    )
+    allowed(recipe, "version motion motions intent auto camera_only camera loop output", "recipe")
     if type(recipe.get("version", 1)) is not int or recipe.get("version", 1) != 1:
         raise ValueError("Expected a version 1 recipe object")
     if sum(k in recipe for k in ("motion", "motions", "intent", "auto", "camera_only")) != 1:
@@ -305,18 +310,14 @@ def options(recipe):
     if output.get("aspect_ratio", "source") != "source" or any(
         output.get(k, True) is not True for k in ("include_editable_scene", "verify_loop")
     ):
-        raise ValueError(
-            "The output keeps the source aspect, editable scene and loop verification"
-        )
+        raise ValueError("The output keeps the source aspect, editable scene and loop verification")
 
 
 def encode_options(seconds, fps, loop):
     duration = planning.number(
         seconds if seconds is not None else loop.get("seconds", 4), 0.02, 600, "seconds"
     )
-    speed = planning.number(
-        fps if fps is not None else loop.get("fps", 24), 1, 120, "fps", True
-    )
+    speed = planning.number(fps if fps is not None else loop.get("fps", 24), 1, 120, "fps", True)
     if duration * speed < 2 or abs(duration * speed - round(duration * speed)) > 1e-6:
         raise ValueError("Use a duration giving at least two frames and a whole frame count")
     return dict(seconds=duration, fps=speed)
@@ -339,15 +340,9 @@ def choices(root, rows, recipe):
 
 def studio_config(a, recipe):
     camera = recipe.get("camera", {})
-    locked = camera.get("movement") == "locked" or planning.lock_request(
-        recipe.get("intent", "")
-    )
+    locked = camera.get("movement") == "locked" or planning.lock_request(recipe.get("intent", ""))
     arc = a.arc if a.arc is not None else camera.get("arc", 0.0 if locked else 3.0)
-    tilt = (
-        a.tilt
-        if a.tilt is not None
-        else camera.get("tilt", 0.0 if locked or arc == 0 else 0.38)
-    )
+    tilt = a.tilt if a.tilt is not None else camera.get("tilt", 0.0 if locked or arc == 0 else 0.38)
     if locked and (arc or tilt):
         raise ValueError("A locked view conflicts with the requested camera movement")
     if not 0 < a.relief <= 1.5:
@@ -375,6 +370,60 @@ def take_path(root, take):
     return path
 
 
+def still_take(a, root, evidence, report):
+    """Reuse analysis, leave any motion plan intact and fit exactly one rest view."""
+    from scene import build
+    from kinetics import Player
+    from inspection import still_check
+    from PIL import Image
+
+    config = studio_config(a, {})
+    settings = dict(
+        engine=engine_version(),
+        source=digest(evidence / "analysis.json"),
+        config=config,
+        still=True,
+        renderer=report["renderer"],
+    )
+    take = fingerprint(settings)
+    dest = take_path(root, take)
+    cached = dest.exists()
+    if not cached:
+        with tempfile.TemporaryDirectory(dir=root, prefix=".take-") as work:
+            stage = Path(work) / "s"
+            model = build(evidence, stage, [], **config)
+            player = Player(stage, device=report["device"])
+            front = player.frame(0)
+            Image.fromarray(front).save(stage / "still.png")
+            with Image.open(stage / "reference.png") as image:
+                psnr, ssim = still_check(np.asarray(image.convert("RGB")), front)
+            put(stage / "settings.json", settings)
+            put(
+                stage / "still.json",
+                dict(
+                    source_psnr=psnr, source_ssim=ssim, points=model["points"], size=model["size"]
+                ),
+            )
+            stage.rename(dest)
+    else:
+        if get(dest / "settings.json") != settings:
+            raise ValueError("Invalid cached take. Use a fresh project folder.")
+        Player(dest)  # verify the cached PLY, camera, rig and layers
+    score = get(dest / "still.json")
+    put(root / "current.json", dict(take=take))
+    if score["source_psnr"] < 24:
+        report["warnings"].append("Check the rest pose against the source")
+    report.update(
+        take=take,
+        directory=str(dest),
+        cached_scene=cached,
+        ply=str(dest / "scene.ply"),
+        still=str(dest / "still.png"),
+        **score,
+    )
+    return report
+
+
 def preview(a, root, recipe, entries, report, evidence):
     from scene import build
     from kinetics import Player
@@ -387,6 +436,7 @@ def preview(a, root, recipe, entries, report, evidence):
         )
     settings = dict(
         engine=engine_version(),
+        renderer=report["renderer"],
         source=digest(evidence / "analysis.json"),
         entries=entries,
         config=config,
@@ -399,7 +449,7 @@ def preview(a, root, recipe, entries, report, evidence):
         with tempfile.TemporaryDirectory(dir=root, prefix=".take-") as work:
             stage = Path(work) / "s"
             build(evidence, stage, entries, **config)
-            player = Player(stage)
+            player = Player(stage, device=report["device"])
             inspect(player, auto_arc=a.arc is None and "arc" not in recipe.get("camera", {}))
             put(stage / "settings.json", settings)
             selection = dict(motions=entries) if entries else dict(camera_only=True)
@@ -415,7 +465,7 @@ def preview(a, root, recipe, entries, report, evidence):
             stage.rename(dest)
     elif get(dest / "settings.json") != settings:
         raise ValueError("Invalid cached take. Use a fresh project folder.")
-    player = Player(dest)
+    player = Player(dest, device=report["device"])
     metrics = get(dest / "preview.json")
     put(root / "current.json", dict(take=take))
     report.update(
@@ -454,8 +504,7 @@ def verified_encode(player, temp, spec):
     needed = int(span * leg)
     # Limit spooling to short clips and machines with spare capacity. Stream all others.
     spool = (
-        needed < 2_500_000_000
-        and shutil.disk_usage(temp.parent).free > 3 * needed + 300_000_000
+        needed < 2_500_000_000 and shutil.disk_usage(temp.parent).free > 3 * needed + 300_000_000
     )
     cache = temp.with_suffix(".rgb")
     attempts = []
@@ -535,14 +584,14 @@ def export(a, player, report):
     dest = player.folder
     loop = get(dest / "settings.json")["recipe"].get("loop", {})
     last = dest / "latest.json"
-    previous = (
-        get(last).get("requested", {}) if last.is_file() and a.command == "export" else {}
-    )
+    previous = get(last).get("requested", {}) if last.is_file() and a.command == "export" else {}
     spec = encode_options(a.seconds, a.fps, {**loop, **previous})
     spec["crf"] = planning.number(
         a.crf if a.crf is not None else previous.get("crf", 10), 0, 51, "crf", True
     )
-    stamp = fingerprint(dict(motion=digest(dest / "motion.json"), encode=spec))
+    stamp = fingerprint(
+        dict(motion=digest(dest / "motion.json"), encode=spec, renderer=report["renderer"])
+    )
     video = dest / (stamp + ".mp4")
     receipt = video.with_suffix(".check.json")
     proof = video.with_suffix(".png")
@@ -656,7 +705,7 @@ def preflight(a, root, report, corrected=None):
         if a.seconds is not None and a.fps is not None:
             encode_options(a.seconds, a.fps, {})
         return None
-    recipe = request(a) if corrected is None else corrected
+    recipe = None if a.command == "splat" else request(a) if corrected is None else corrected
     if recipe:
         options(recipe)
         if "intent" in recipe:
@@ -667,7 +716,7 @@ def preflight(a, root, report, corrected=None):
             if recipe != original:
                 report["interpreted"] = recipe
             options(recipe)
-    if a.command in ("create", "preview"):
+    if a.command in ("create", "preview", "splat"):
         settings = studio_config(a, recipe or {})
         if (recipe or {}).get("camera_only") and not (settings["arc"] or settings["tilt"]):
             raise ValueError(
@@ -678,7 +727,7 @@ def preflight(a, root, report, corrected=None):
             planning.number(a.crf, 0, 51, "crf", True)
         if recipe or not (root / "plan.json").is_file():
             encode_options(a.seconds, a.fps, (recipe or {}).get("loop", {}))
-    if a.command in ("analyze", "create"):
+    if a.command in ("analyze", "create", "splat"):
         if a.analysis_size is None:
             a.analysis_size = max(768, getattr(a, "size", 0))
         planning.number(a.analysis_size, 96, 1080, "analysis size", True)
@@ -698,18 +747,29 @@ def dispatch(a, *, corrected=None):
     if not root:
         raise ValueError("Choose a project folder RUN")
     report = dict(project=str(root), warnings=[])
+    if a.command in ("splat", "create", "preview", "export"):
+        from raster import accelerator
+
+        device = getattr(a, "device", "cpu")
+        report.update(
+            device=device, renderer="CPU" if device == "cpu" else accelerator(device).name
+        )
     if a.command == "export":
         from kinetics import Player
 
         current = a.take or get(root / "current.json")["take"]
         dest = take_path(root, current)
-        player = Player(dest)
+        if (dest / "still.json").exists():
+            raise ValueError(
+                "A still take has no animation. Use direct with a program or preview a motion first."
+            )
+        player = Player(dest, device=report["device"])
         report.update(take=current, directory=str(dest), preview=str(dest / "preview.png"))
         report["warnings"] += get(dest / "preview.json")["warnings"]
         export(a, player, report)
         return report
     recipe = preflight(a, root, report, corrected)
-    if a.command in ("analyze", "create"):
+    if a.command in ("analyze", "create", "splat"):
         info, cached = analyze(a, root)
         report["cached_analysis"] = cached
     else:
@@ -718,7 +778,7 @@ def dispatch(a, *, corrected=None):
 
     evidence = recover.active(root)
     info = verified_inventory(evidence)
-    if recipe is None and a.command != "analyze":
+    if recipe is None and a.command not in ("analyze", "splat"):
         recipe = get(root / "plan.json") if (root / "plan.json").is_file() else {"auto": True}
     if recipe:
         options(recipe)
@@ -747,10 +807,12 @@ def dispatch(a, *, corrected=None):
         raise ValueError(
             f"No usable parts. Analyze a new RUN with --mask or --box. See {root / 'regions.png'}."
         )
-    if a.command in ("preview", "create") and max(info["size"]) < a.size:
+    if a.command in ("preview", "create", "splat") and max(info["size"]) < a.size:
         report["warnings"].append(
             f"Output limited to analysis long edge of {max(info['size'])} px. A larger source or --analysis-size may help."
         )
+    if a.command == "splat":
+        return still_take(a, root, evidence, report)
     if a.command == "analyze" and recipe is None:
         report.update(
             next="Inspect regions.png, then use preview RUN --select id:motion or --intent."

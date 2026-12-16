@@ -1,73 +1,75 @@
-# What the small models actually did
+# Gaussian Splat Studio v6 · release measurements
 
-A local Qwen2.5 0.5B Instruct model made one tool call per prepared job. On 12 new miniature images, the resulting Gaussian PLYs and MP4s matched both Qwen2.5 1.5B Instruct and a direct Studio run byte for byte. **Eight animations moved the right parts.** All three routes reproduced the same four mistakes.
+**24 input images, 24 automatic takes and 48 directed takes.** Every exported movie decoded to 90 frames at 30 fps. We checked the full 6,480 frames for timing and adjacent repeats, then used sampled frames, change maps and detail crops to review the motion. Several choices still needed human judgment.
 
-Studio built the geometry, selected parts, planned movement, rendered and checked the movie. Qwen called a prepared tool through OpenCode. A Codex session labeled `gpt-6.3-astra` launched the direct Studio runs. This shows that different agents can obtain the same result with a shared engine. It does not establish that a small model can independently match a frontier model at animation. We did not test Opus.
+[Recalculate the numbers](tools/check_evidence.py) · [Shot records](docs/evidence/shots.json) · [Repair scores](docs/evidence/repair.json) · [Frame timings](docs/evidence/speed.json)
 
-## Twelve new images, three ways to run each
+## What we tested
 
-We recorded the source and implementation hashes before rendering. The images were 12 previously unused Midjourney outputs in three groups of four. Variations from a single prompt are related. This is a small test of miniature scenes, not a random sample of photographs or artwork.
+The images were 24 distinct Midjourney outputs in six groups of four. They include twelve miniatures and twelve other subjects. We used the original image files, the four pinned local vision models and the bundled repair weights. The long edge was 512 pixels for rendering and 768 for analysis. All movies used a locked camera, a three-second loop and one temporal sample. The test machine ran Windows x64, Python 3.11 and four CPU workers with optional OpenCL compositing.
 
-| Request, with the camera locked | Output files matched | Passed visual review | What we inspected |
-| --- | ---: | ---: | --- |
-| Puff the train steam | 4/4 | 4/4 | The plume moves while the locomotive stays still |
-| Make the waterfall flow | 4/4 | 4/4 | Motion stays within the cascade. Some examples are subtle |
-| Spin the Ferris wheel | 4/4 | 0/4 | The rim should turn, supports should stay fixed and cabins should hang upright |
+1. **Reconstruction.** We ran `splat` to build an editable scene for each original. These still-only scenes contained 197,632–262,144 Gaussians and averaged **39.73 dB PSNR and 0.9923 SSIM** against the source at render resolution. Color calibration sees this view. This is a reconstruction check with no evidence about hidden geometry or novel views.
+2. **Shared input for motion.** We used `create` with a short subject request, producing a layered action take and the automatic movie for each image. An action take can contain extra material for hidden regions or geometry. Repeating the build from the originals produced the same 24 PLY hashes on this machine. Each action take became the common starting point for both directors.
+3. **Creative direction.** Codex and Claude Opus 5.5 each supplied one custom Python program per subject group. Each of the 12 selected programs ran unchanged on its four variations. The same local `direct` API rendered both sets. The code could replace the moving geometry and make new selections. The outputs can have different Gaussian counts.
+4. **Verification.** We checked raw phases, full movie decodes and the loop join. All 72 files were distinct. No adjacent decoded frames were identical. The reported hashes identify the input, original PLYs, selected programs and movies.
 
-The two Q4_K_M models ran locally through OpenCode. The launcher gave the model an explicit tool cue and only one available tool. Each called `studio_run` once with `{}`. The original image, movement request and settings were already in the folder. The operator wrote **zero custom scene code for these first attempts**. This excludes installation, preparing the jobs, the test harness and editorial work.
+Codex worked in the local workspace and could adapt earlier motion experiments. Claude Code reported `claude-opus-5-5`. It received the skill, frame API, contact sheets, selected masks and measurements and returned code without executing tools. We reviewed that code before running it locally. Selected takes went through visual feedback. There were eight Codex program versions and ten Opus versions, including the revisions. The shot record lists the attempts and the version used. Both directors had seen the artwork when writing motion. Only the **background repair** experiment below used these images as a held-out set.
 
-We also ran `studio.py run` without a language model on fresh folders with the same PNG, request and settings, with no cached analysis, preview or export. The three routes used the same Windows CPU environment and local vision models. Each job produced a 512 × 512 H.264 loop of 72 frames at 24 fps. We compared SHA-256 hashes of the PLY, camera, rig, layers, motion description and MP4. File identity is specific to these runs. Other systems or encoders can differ.
+The setup tests a shared scene format and two different ways of directing it. It cannot establish a model ranking, equal animation quality, a first-try success rate or a token-saving percentage. The source artwork, generated media, external service transcripts and private paths are excluded from the repository.
 
-The 0.5B model generated 204 output tokens over 12 jobs, exactly **17 per job**. Total tokens including input and cached reads were 17,693. The 1.5B model generated 313 with 17,861 total. These numbers exclude the vision models and CPU renderer. The same job can run directly with zero language model tokens.
+## What needed attention
 
-Visual review was a project judgment against the requests. The automatic checks look for valid files, motion and loop continuity. They cannot tell whether the wrong object spins. A separately rebuilt Ferris wheel with a new rig and hinged cabins was excluded from the score. A single image provides estimated depth, with limited evidence for hidden surfaces.
+| Group | Observation |
+| --- | --- |
+| Ferris wheels | An automatic take mainly spun the hub. Others carried support geometry with the rim. Both directors rebuilt substantial parts of the ride. The rebuilt cabins, lights and supports differ from the artwork. One Opus version still loses highlights. |
+| Locomotives | Both programs produced rising steam. The density, speed and amount of the original plume left visible differ. |
+| Waterfalls | The automatic take concentrated on the stream. Both custom takes add impact motion. One revision restored a dark gap between streams. Fine spray can extend beyond the visible pool. |
+| Cars | All three approaches isolated the wheels well in these side views. The tests say little about occluded or strongly foreshortened wheels. |
+| Jellyfish | Automatic selections sometimes missed the tendrils or part of a second animal. The directed motion reaches farther into translucent edges. Some fine background texture can move too. |
+| Ink prints | Three automatic masks picked the disc or cup. Both programs located the ink stroke independently. The wrong mask still triggered a warning on one image even though the ink moved. |
 
-## How much text did the agents generate?
+Warnings appeared on nine automatic, one Codex and two Opus movies. Their purpose is to direct visual inspection. A clean diagnostic alone can miss a wrong subject.
 
-For two examples we also measured individual calls from the Codex session on the [public implementation](https://github.com/pradeepxkapoor/gaussian-splat-studio/tree/77922a8182c51e53b2f6cb4fee396cde72b55457). Both repeated renders began with fresh input folders. All six output hashes for each matched the three earlier runs.
+## What the trained repair model improves
 
-| Scene | Gaussians | Qwen 0.5B | Qwen 1.5B | Codex |
-| --- | ---: | ---: | ---: | ---: |
-| Snowy train, image 07 | 271,705 | 16 | 16 | 33 |
-| Jungle waterfall, image 11 | 270,705 | 16 | 16 | 63 |
+The repair model scores donor colors around a newly exposed region. It learns how to combine available evidence. It sees no filename, picture identifier or scene-specific lookup. The v6 multilayer perceptron has 32 input features and hidden widths 40 and 20, for **2,161 trainable parameters**. The previous checkpoint had 721.
 
-These are **output tokens on the step that called the tool**, from each client's usage records. OpenCode logged another 1 and 10 tokens respectively after the tool returned. Hence the 17 and 26 full-exchange output counts for these examples. The table excludes inputs, cached context, setup, subsequent replies and visual review.
+- Training used four earlier images and four original renders, two seeded crops per image and four procedural materials. That makes 28 training inputs from eight source pictures and four materials. Training sampled 1,847,744 hidden pixel positions over 12 epochs. Repeating the training on the same machine reproduced the bundled checkpoint byte for byte.
+- Seven separate development pictures guided selection. We froze the checkpoint before evaluating on the 24 recent images. No repair tuning used those images. Variations within a group are correlated, so the effective diversity is smaller than 24 independent subjects.
+- For evaluation we downsampled each input to fit 448 × 448 and hid six synthetic masks per image. The tool replaced hidden values with NaNs before scoring and verified every visible pixel stayed unchanged. The same 816,958 masked pixel samples were used for every method. Mean absolute RGB error uses a 0–255 scale. Each image has equal weight in the reported average.
 
-There is real preparation overhead. The Codex step that prepared the two fresh folders and a reusable command helper used 952 output tokens. Including that step gives 1,048 generated tokens for those three steps. The earlier, separate step writing and launching the twelve-job batch script used 780 output tokens. These figures omit other development and analysis work. The Qwen runs also required a preconfigured launcher and prepared inputs.
+| Subject | v5 MAE | v6 MAE | Images improved |
+| --- | ---: | ---: | ---: |
+| Wheels | 8.451 | 8.158 | 4 / 4 |
+| Trains | 9.640 | 9.263 | 4 / 4 |
+| Waterfalls | 8.229 | 7.991 | 3 / 4 |
+| Cars | 9.818 | 7.579 | 4 / 4 |
+| Jellyfish | 10.649 | 9.922 | 4 / 4 |
+| Prints | 8.691 | 5.782 | 4 / 4 |
+| **All images** | **9.246** | **8.116** | **23 / 24** |
 
-The Codex session had a long cached context and used a command helper. OpenCode used a different tokenizer and a dedicated tool with empty arguments. These numbers describe the interfaces used here. They cannot establish relative model cost or rank model efficiency. No language model inference runs inside the direct renderer.
+Average error fell **12.2%** relative to v5. The nearest visible pixel scored 10.966 and the local mean scored 10.649. Most of the gain came from cars and prints. One waterfall regressed by 0.035. Synthetic holes give us a known answer. The actual background behind an object in a photograph is unknown. This percentage does not measure animation quality or a model’s intelligence.
 
-## Before and after delegating motion planning
+The earlier weights are in [the v5 snapshot](https://github.com/pradeepxkapoor/gaussian-splat-studio/blob/f503163efd46994e352b10bbf39b9e770b5bb09e/gaussian-splat-studio/scripts/repair.npz). Use `--reference` and `--compare` in [the repair study](CONTRIBUTING.md#experiment-with-background-repair) with your own held-out pictures. You can train a candidate separately without overwriting installed weights.
 
-A separate, earlier experiment used seven familiar illustrations with **17 manually selected part and action pairs**. We froze a list of candidate regions for each illustration. Both approaches had the same goal and shared Studio's analysis and renderer.
+## Forward rendering
 
-- **Model plans** — The model saw a numbered inventory with labels, positions, colors and areas, the available motions and the request. It had to return region IDs and motion names.
-- **Studio plans** — The model saw the request and an instruction to relay it as JSON. Studio used the saved inventory locally. The model had no IDs or motion names to choose.
+We timed the first image from each group at phase 0.41 using the same prepared pose and diffuse colors. Each backend ran one warm-up and nine timed renders per resolution. The order rotated. The table shows the median of six per-scene medians in milliseconds. The OpenCL device reported `gfx1201 / 3686.0 (PAL,LC)`.
 
-| Qwen2.5 | Correct pairs, model plans | Correct pairs, Studio plans | Planning tokens before | Planning tokens after | Reduction |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| 0.5B | 0/17 | 17/17 | 7,003 | 3,590 | 48.74% |
-| 1.5B | 5/17 | 17/17 | 7,085 | 3,596 | 49.24% |
+| Long edge | Fitting renderer, gradients off | Fast CPU | Fast CPU with OpenCL compositing |
+| --- | ---: | ---: | ---: |
+| 512 px | 72.76 ms | 46.55 ms | 22.80 ms |
+| 1,440 px | 157.97 ms | 135.35 ms | 29.50 ms |
 
-A hit requires the right region ID and motion. With the original wording all seven delegated plans per model exactly matched the reference sets. In a second wording pass the delegated results were 15/17 for 0.5B and 17/17 for 1.5B. These were development comparisons with known images and selected requests.
+On this machine, the 1,440-pixel median was **4.6× faster** with GPU compositing than with the fast CPU path. Maximum absolute CPU/GPU difference across these 12 comparisons was below 0.001 on a 0–255 scale. Transfers, sorting, projection and compositing are timed. Model loading, inference, motion code, encoding and verification are excluded. Fitting and spherical harmonics use the original CPU renderer. Other hardware and workloads may behave differently.
 
-**Where the savings come from.** Smaller inputs account for the reduction. The totals are reported input, cached reads and output for the planning exchange. Generated output alone increased from 76 to 154 tokens for 0.5B and from 158 to 160 for 1.5B. In another run the complete prepared tool exchanges with receipts used 8,384 and 8,445 total tokens respectively. The 49% figure applies only to planning. We have no equivalent measurement of total cost, time or lines of code saved versus implementing the whole pipeline from scratch.
+## Repeat locally
 
-## Inspect the numbers
-
-Run `python tools/check_evidence.py` from the repository root. It uses the standard library to recompute counts and compare recorded digests. Add `--check-code` on the release checkout to compare the stored implementation fingerprints with local files. Source text uses LF for comparison. Later edits to the renderer or adapters can change the result.
-
-- [Miniature job records](docs/evidence/miniatures.json) include per-run hashes, token counts, settings and visual notes.
-- [Call records](docs/evidence/invocations.json) include the output counts and independent Codex repeat hashes for the train and waterfall.
-- [Planning records](docs/evidence/planning.json) include the prompts, responses, parsed choices, references and token counts. Full tool exchanges have their own token totals.
-- [Testing details](TESTING.md) cover the earlier experiments and motion metric.
-
-The records let readers audit arithmetic and equality of reported hashes. They do not contain the original artwork or model weights. To test your own image, put it alongside `request.txt` in a fresh folder. Set `studio.json` to `{"size":512,"fps":24,"seconds":3,"vision":"required"}`. Copy these inputs into three fresh directories. With [vision set up](gaussian-splat-studio/references/workflow.md#setup) and the [optional local model launcher](opencode/README.md), run the following from the checkout.
+With the [base environment](README.md#install-and-render-a-first-loop) active, check the arithmetic or generate a CPU timing report on your own project.
 
 ```sh
-python gaussian-splat-studio/scripts/studio.py run jobs/direct
-python opencode/local_job.py small jobs/small
-python opencode/local_job.py medium jobs/medium
+python tools/check_evidence.py
+python tools/benchmark.py RUN --sizes 512 1440 --repeats 9
 ```
 
-Compare the file hashes for each take and inspect the movement. A review request is a separate outcome. Keep personal images and project folders private.
+Add `--device gpu:0` for a compatible OpenCL device. Supply additional project folders before `--sizes` to include multiple scenes. The checker validates the stored measurements and the installed weight digest. Reproducing the specific images or movies would require the private inputs and programs. See [testing](TESTING.md) for the standalone CPU and optional GPU checks.

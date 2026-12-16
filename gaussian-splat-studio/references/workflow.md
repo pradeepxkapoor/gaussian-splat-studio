@@ -1,9 +1,9 @@
 # From one image to a loop
 
 - [Setup](#setup)
+- [Splats first](#splats-first)
 - [One command](#one-command)
-- [Prepared folders and small agents](#prepared-folders-and-small-agents)
-- [Prepared tool for OpenCode and other agents](tool.md)
+- [Prepared folders](#prepared-folders)
 - [Review and revise](#review-and-revise)
 - [Answer a review](#answer-a-review)
 - [Recipes](#recipes)
@@ -40,6 +40,17 @@ python scripts/studio.py models --verify
 
 The skill includes a small learned background repair model. The four optional foundation models are separate downloads under their own terms. Revisions, filenames, sizes and SHA-256 digests are in `scripts/vision.py`, `detect.py` and `depth_model.py`. A custom model path is a trusted local directory. Check `matches_pins` to confirm an exact match. Downloads use the shared cache under `HF_HOME` when set, otherwise `GS_WORKDIR/.gs-cache` or `.gs-cache`. Keep the same working directory or cache location between setup and use.
 
+## Splats first
+
+```sh
+python scripts/studio.py splat picture.png runs/study --size 768
+python scripts/studio.py direct runs/study runs/draft --program ../move.py --preview
+```
+
+The first command returns `ply`, `still`, source-view PSNR and SSIM, a region sheet and the editable directory. It creates no motion or MP4. A high score describes the supplied view alone. For a reliable depth estimate, use `--vision required` with installed weights or `--depth depth.png`. Manual masks, boxes and queries work here too. Use a trusted [frame program](direct.md) for custom motion. You can also run `preview` on the same project to rig a built-in action.
+
+Use `--device gpu` or `--device gpu:0` on `splat`, `preview`, `create`, `export` or `direct` to accelerate forward compositing after installing `scripts/gpu.txt`. Check `python scripts/studio.py devices` first. Default rendering and fitting use CPU.
+
 ## One command
 
 ```sh
@@ -73,7 +84,7 @@ For a phrase such as “pulse the navigation light,” Studio can compare the wh
 
 The crop scores are heuristic rankings from the pinned SigLIP model. They are sensitive to lighting, resolution, context and the exact words. They are not calibrated probabilities. A detector repeating the search phrase alone is insufficient. If the picture is ambiguous, compare the numbered parts and resolve the pending choices. A request involving an absent object may produce a review with no suggested ID. Do not substitute another object without approval. With `--no-search`, only existing evidence is available.
 
-## Prepared folders and small agents
+## Prepared folders
 
 For the least work, put one still and an optional UTF-8 `request.txt` in a project folder and point the command at it. Use `--dry-run` to inspect bound paths and options without running the analysis. This checks timing, camera conflicts and numeric limits. It does not decode the image, verify model availability or resolve an object name.
 
@@ -82,7 +93,7 @@ python scripts/studio.py run jobs/a --dry-run
 python scripts/studio.py run jobs/a
 ```
 
-The command accepts an optional `studio.json` file. A host can bind paths, the action and options so even a very small model only needs to pass the prepared folder. With no configuration Studio picks the only image, uses `request.txt` or `auto`, and writes into `run`. Multiple images require an explicit `image`. To avoid accidental reuse, create a new folder for each changed source.
+The command accepts an optional `studio.json` file. Use it to record paths, an action and options for repeatable runs. With no configuration Studio picks the only image, uses `request.txt` or `auto`, and writes into `run`. Multiple images require an explicit `image`. To avoid accidental reuse, create a new folder for each changed source.
 
 ```json
 {
@@ -99,8 +110,6 @@ The command accepts an optional `studio.json` file. A host can bind paths, the a
 ```
 
 Use relative paths under the prepared directory. Use the relevant CLI option names with underscores for hyphens. One of `intent`, `intent_file`, `recipe`, `select`, `auto` or `camera_only` binds the request. `task` may be `create`, `analyze`, `plan`, `preview` or `export`. A task declared in the job cannot be changed through `--task`. Fields are task-specific. For an approved preview an export job can contain just `{"task":"export","project":"output"}`. Use the ordinary CLI for masks, boxes, new detector queries or downloads.
-
-For application developers, [the one-word prompt](action.txt) and `scripts/routing.py` are optional. Call `routing.prompt(goal, has_preview=jobs.preview_exists(folder))` to distinguish creating a movie, inspecting a still, exporting an existing preview and requesting review. Pass the raw reply and the same state to `routing.decide`. The host checks the original goal and preview state independently. The local decision controls the action. An ambiguous request needs an explicit choice. Use `planning.forward(original, reply)` to validate a proposed JSON handoff. Preserve the original text in a trusted file. Never execute a model-supplied shell string. The CLI and renderer do not require OpenCode, an API key or an external language model.
 
 ## Review and revise
 
@@ -147,7 +156,6 @@ python scripts/studio.py resolve runs/test "2=5:glow,4=8:sway" --finish
 - Confirmed choices, modifiers, loop timing and camera settings carry forward. A change of source, inventory, engine or earlier take invalidates the pending review. An unanswered slot stops the correction.
 - Correcting a plan or analysis saves the plan. Correcting a preview or a movie request creates a preview. Only a prior movie request accepts `--finish`.
 - For a completely different selection, use a new `preview --select` or a recipe. For corrections that need a new mask, analyze in a new project. The prior approved take stays available.
-- The optional [prepared tool](tool.md) intentionally has no ability to choose an answer. Use the CLI for corrections.
 
 ## Recipes
 

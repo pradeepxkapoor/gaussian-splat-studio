@@ -1,0 +1,3 @@
+# Optional OpenCL forward rendering. Install alongside the base requirements.
+-r requirements.txt
+pyopencl==2026.1.5

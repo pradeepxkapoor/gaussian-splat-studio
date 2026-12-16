@@ -452,12 +452,8 @@ def resolve(rows, entries):
             if parent and out[parent - 1]["motion"] not in RIG:
                 raise ValueError("A parent must be an earlier rigid motion layer")
             opts["parent"] = parent
-        if action not in EFFECT and any(
-            o["id"] == i and o["motion"] not in EFFECT for o in out
-        ):
-            raise ValueError(
-                f"Part {i} already has a motion. Use separate non-overlapping parts."
-            )
+        if action not in EFFECT and any(o["id"] == i and o["motion"] not in EFFECT for o in out):
+            raise ValueError(f"Part {i} already has a motion. Use separate non-overlapping parts.")
         out.append(opts)
     return out
 
@@ -597,40 +593,6 @@ def modifiers(tokens, action):
     return extra
 
 
-def forward(original, response):
-    """A trusted application can supply original user text. Never render a silently shortened brief."""
-    if not isinstance(original, str) or not original.strip() or len(original) > 4096:
-        raise ValueError("Invalid original request")
-    if isinstance(response, str):
-        response = response.strip()
-        border = chr(96) * 3
-        if response.startswith(border) and response.endswith(border):
-            lines = response.splitlines()
-            if lines[0].casefold() in (border, border + "json") and lines[-1].strip() == border:
-                response = "\n".join(lines[1:-1])
-    data = (
-        json.loads(response, object_pairs_hook=distinct)
-        if isinstance(response, str)
-        else response
-    )
-    if (
-        not isinstance(data, dict)
-        or set(data) != {"intent"}
-        or not isinstance(data["intent"], str)
-    ):
-        raise ValueError("Respond with just one intent field")
-
-    # A final period, whitespace, or capitalization sometimes changes in transmission.
-    def norm(text):
-        return " ".join(text.casefold().strip().rstrip(".").split())
-
-    if norm(data["intent"]) != norm(original):
-        raise ValueError(
-            "Agent changed or dropped part of the original request. Pass the original text file via --intent-file."
-        )
-    return original
-
-
 def propose(rows, brief):
     """Return generic candidates based solely on the current inventory and request."""
     groups = []
@@ -652,9 +614,7 @@ def propose(rows, brief):
                 tokens & set(alias.split()) for alias in ACTIONS.values()
             ):
                 groups.append(
-                    dict(
-                        request=clause, review=True, reason="Separate movements and exclusions"
-                    )
+                    dict(request=clause, review=True, reason="Separate movements and exclusions")
                 )
             else:
                 groups.append(dict(request=clause, skip=True))
@@ -706,12 +666,7 @@ def propose(rows, brief):
             continue
         if "water" in nouns and action == "sway" and "wave" in tokens:
             action = "wave"
-        if (
-            action == "glow"
-            and "light" in tokens
-            and "light" not in text[:1]
-            and len(possible) > 1
-        ):
+        if action == "glow" and "light" in tokens and "light" not in text[:1] and len(possible) > 1:
             action = possible[-1][1]
         if action == "slide" and "move" in tokens and len(possible) > 1:
             action = possible[-1][1]
@@ -819,11 +774,7 @@ def propose(rows, brief):
                 head = keywords(phrase.split()[-1])
                 if head and not subjects.supports_category(row, head):
                     continue
-            if (
-                not phrase
-                and not nouns
-                and not hits & words(label + " " + detector + " " + visual)
-            ):
+            if not phrase and not nouns and not hits & words(label + " " + detector + " " + visual):
                 continue
             if (scene_words | keywords(detector) | keywords(visual)) & protected:
                 continue
@@ -843,19 +794,13 @@ def propose(rows, brief):
             # the display label was replaced by a broader class from the other model.
             contrast = 1.0 - math.exp(-max(0, row.get("separation", 0)) / 2.9)
             support = max(
-                (
-                    v
-                    for label, v in row.get("match_scores", {}).items()
-                    if keywords(label) & nouns
-                ),
+                (v for label, v in row.get("match_scores", {}).items() if keywords(label) & nouns),
                 default=0.0,
             )
             localized = min(1.0, max(0.0, (max(det.get("score", 0), support) - 0.2) / 0.35))
             # A display name copied from a recognizer is not an independent third vote.
             supplied = related and not (recognized or detected)
-            act_match = bool(
-                action and (action == hint.get("motion") or action == row["motion"])
-            )
+            act_match = bool(action and (action == hint.get("motion") or action == row["motion"]))
             s = (
                 1.38 * supplied
                 + (0.94 + 0.64 * localized) * detected
@@ -963,9 +908,7 @@ def propose(rows, brief):
                 s += 2 * y
             if tokens & {"center", "central", "middle", "centre"}:
                 s -= 3 * math.hypot(x - 0.5, y - 0.5)
-            kind = action or (
-                hint.get("motion") if recognized and not related else row["motion"]
-            )
+            kind = action or (hint.get("motion") if recognized and not related else row["motion"])
             if kind not in KINDS:
                 continue
             options.append((s, i, kind))
@@ -997,9 +940,7 @@ def propose(rows, brief):
             # A spinning assembly and its plural components share an axle. Only
             # remove a fragment when its supported parent is also a candidate.
             components = {
-                child
-                for _, i, _ in options
-                for child in rows[i - 1].get("rotating_components", [])
+                child for _, i, _ in options for child in rows[i - 1].get("rotating_components", [])
             }
             options = [option for option in options if option[1] not in components]
         if len(options) > 1 and not tokens & {
@@ -1024,11 +965,7 @@ def propose(rows, brief):
                         or not 1.8 * r["area"] < q["area"] < 5 * r["area"]
                     ):
                         continue
-                    if (
-                        not r.get("agreement")
-                        or not q.get("agreement")
-                        or q["name"] != r["name"]
-                    ):
+                    if not r.get("agreement") or not q.get("agreement") or q["name"] != r["name"]:
                         continue
                     u, v, a, b = q["box"]
                     area = max((x - left_edge) * (y - t), 1.0e-8)
@@ -1115,9 +1052,7 @@ def propose(rows, brief):
             groups.append(group)
             taken.add(best[1])
         if count > len(options) and not (count == 16 and "all" in tokens):
-            groups.extend(
-                dict(request=clause, review=True) for _ in range(count - len(options))
-            )
+            groups.extend(dict(request=clause, review=True) for _ in range(count - len(options)))
     return groups
 
 

@@ -1,4 +1,4 @@
-"""Command line for Gaussian Splat Studio. All rendering uses CPU."""
+"""Gaussian Splat Studio. CPU reconstruction and optional OpenCL animation rendering."""
 
 # Set CPU thread limits and a writable cache before importing native libraries.
 # ruff: noqa: E402
@@ -397,6 +397,9 @@ def cli(argv=None):
     import jobs
 
     jobs.attach(sub)
+    import shot
+
+    shot.attach(sub)
     sub.add_parser("doctor", help="Check setup, dependencies and storage")
 
     def cmd(key, hint):

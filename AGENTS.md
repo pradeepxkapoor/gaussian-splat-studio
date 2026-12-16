@@ -1,16 +1,21 @@
-# Run Gaussian Splat Studio
+# Gaussian Splat Studio
 
-Use this checkout directly. No global skill install or agent provider is needed. Read [the skill](gaussian-splat-studio/SKILL.md) for scene creation, review and edits. Keep user images and output folders local.
+Read [the skill](gaussian-splat-studio/SKILL.md) in this checkout. Keep source art and generated jobs in the user's workspace. No global installation or agent integration is needed.
 
-## First run
+## Start here
 
-1. Use native 64-bit CPython 3.10–3.12 with venv and pip. Prefer 3.11. Use a short checkout path on Windows. Run from the repo root or use the absolute path to `start.py`. Use a writable working directory.
-2. When asked to try the repo with no input, run `python start.py`. This installs CPU wheels in a private `.studio-env` in the checkout and builds the bundled sample. A first run downloads dependencies and compiles CPU kernels. With existing dependencies, `python start.py --current` skips all installations and model downloads.
-3. For a supplied still and a camera move, use `python start.py "photo.png"`. This is a contrast-based relief preview. For named parts or automatic object animation, use `python start.py --vision "photo.png" --intent "ORIGINAL REQUEST"`. Omit `--intent` only for automatic motion. The first vision run needs about 1.76 GB of optional model weights in addition to dependencies. Use the user's download preferences. For a prepared folder, supplied depth, masks or precise settings use the [full CLI](gaussian-splat-studio/references/workflow.md).
-4. Use the actual path and pass the original request as one literal argument. For arbitrary text use the full CLI's `--intent-file` option with a UTF-8 file. Keep prior takes. Each start creates a new project in `runs/`, or set `--out` to a new folder.
+- Use native 64-bit CPython 3.10–3.12. Prefer Python 3.11 and a short writable checkout path on Windows. From the repository root run `python start.py` for a first demo. It creates a private environment and installs the pinned wheels. Long Windows paths use the per-checkout location described under [manual setup](README.md#install-and-render-a-first-loop). With existing dependencies use `python start.py --current`. This skips downloads and installs.
+- Use `python start.py "picture.png" --splat` when asked for a scene, or to start a custom animation. With the user's permission to download models, add `--vision` for local depth and segmentation. The four pinned models total about 1.76 GB. The base path can use supplied depth and masks via the [full CLI](gaussian-splat-studio/references/workflow.md). Explain the contrast estimate if you use it.
+- For a quick camera move, omit `--splat`. For built-in motion use `python start.py "picture.png" --vision --intent "ORIGINAL REQUEST"`. For arbitrary text use a UTF-8 file and the full CLI's `--intent-file`. Preserve the user's original instructions. Each start creates a new project. Use `--out NEW_FOLDER` to choose its location.
+- Read stdout as JSON. Progress goes to stderr. A review can exit with a nonzero code. Use the [review workflow](gaussian-splat-studio/references/workflow.md#answer-a-review), keep all requested actions and disclose any fallback. For environment troubleshooting see [manual setup](README.md#install-and-render-a-first-loop).
 
-## Return a checked result
+## Direct the shot
 
-- Read stdout as JSON. Progress goes to stderr. A review may also return a nonzero exit code. If a choice is missing, follow the [review process](gaussian-splat-studio/references/workflow.md#answer-a-review). Preserve the other requested actions. Never substitute camera motion for requested object motion without saying so.
-- Check the preview, isolated parts where applicable and loop seam. The decoder checks file integrity. Judge the movement visually, including thin structures and any revealed background. Mention warnings and guessed surfaces.
-- Give the user the MP4, `scene.ply`, and the entire project directory. The static PLY alone cannot animate. Use the returned Python path to run `gaussian-splat-studio/scripts/studio.py` for further edits. For environment problems, see [manual installation](README.md#install-and-render-a-first-loop).
+Use the Python path from the JSON result with `gaussian-splat-studio/scripts/studio.py`. Choose your own method for the brief. A subject may need newly authored geometry, lighting or simulation. The [frame API](gaussian-splat-studio/references/direct.md) lets you take full control over time, camera and every Gaussian. Only execute trusted local Python. Review generated or supplied code before running it.
+
+```sh
+python gaussian-splat-studio/scripts/studio.py direct RUN draft --program motion.py --preview
+python gaussian-splat-studio/scripts/studio.py direct RUN final --program motion.py
+```
+
+Inspect the source view, moving parts, background, shadows and loop seam. Decode checks cannot judge the performance. Fix visible errors and preserve earlier takes. Return the requested still or movie, editable project and any custom source. State what was checked, warnings and guessed surfaces. A Gaussian PLY alone records one pose.

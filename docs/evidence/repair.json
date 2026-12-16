@@ -1,0 +1,637 @@
+{
+  "version": 6,
+  "training": {
+    "images": 28,
+    "epochs": 12,
+    "pixels": 1847744,
+    "parameters": 2161,
+    "sha256": "b1e000ef9f3b99b153ab67a9dd464bee561f23fb7229fb7d63db96182b11d2b6"
+  },
+  "reference_sha256": "6ad12b3367e427ec2e751cc1e74bd2502a5670207ed4646cdc13caa88424564c",
+  "inputs_before_augmentation": 8,
+  "crops_per_image": 2,
+  "procedural_materials": 4,
+  "masks_per_test": 6,
+  "selection": {
+    "images": 7,
+    "test_pixels": 231130,
+    "mean_mae": {
+      "nearest": 14.707057407924108,
+      "mean": 13.426299163273402,
+      "reference": 11.999821594783239,
+      "candidate": 11.729607718331474
+    }
+  },
+  "test": {
+    "images": 24,
+    "pixels": 816958,
+    "mae": {
+      "nearest": 10.9659956296285,
+      "mean": 10.64924548069636,
+      "reference": 9.246280948321024,
+      "candidate": 8.115997870763143
+    }
+  },
+  "rows": [
+    {
+      "id": 1,
+      "family": "wheel",
+      "source_sha256": "accef21fdac04e41adce6f606c38cf338082d84e30b51b8ac780c84f877f6139",
+      "mask_id": 101,
+      "scores": {
+        "nearest": {
+          "mae": 9.637706756591797,
+          "psnr_db": 20.62655849041683
+        },
+        "mean": {
+          "mae": 8.655610084533691,
+          "psnr_db": 22.24623683222573
+        },
+        "reference": {
+          "mae": 7.738393783569336,
+          "psnr_db": 22.718735174228808
+        },
+        "candidate": {
+          "mae": 7.583443641662598,
+          "psnr_db": 22.737994821626803
+        }
+      },
+      "pixels": 35682
+    },
+    {
+      "id": 2,
+      "family": "wheel",
+      "source_sha256": "87b62e6a47faff9e82ee64239585d77fd2339af2ad94e8c3eca01400e1c12d0c",
+      "mask_id": 102,
+      "scores": {
+        "nearest": {
+          "mae": 12.547856330871582,
+          "psnr_db": 19.11885781002893
+        },
+        "mean": {
+          "mae": 11.195307731628418,
+          "psnr_db": 20.997949687541528
+        },
+        "reference": {
+          "mae": 9.657334327697754,
+          "psnr_db": 21.860390504889207
+        },
+        "candidate": {
+          "mae": 9.39316177368164,
+          "psnr_db": 21.88079618205466
+        }
+      },
+      "pixels": 33395
+    },
+    {
+      "id": 3,
+      "family": "wheel",
+      "source_sha256": "c696899cc3494db19f3706c579ae941a71068fb057c95cc526e3089d45c92e57",
+      "mask_id": 103,
+      "scores": {
+        "nearest": {
+          "mae": 9.350340843200684,
+          "psnr_db": 21.143116530091635
+        },
+        "mean": {
+          "mae": 8.877100944519043,
+          "psnr_db": 22.385810008991562
+        },
+        "reference": {
+          "mae": 7.658543586730957,
+          "psnr_db": 23.08581501265536
+        },
+        "candidate": {
+          "mae": 7.168461799621582,
+          "psnr_db": 23.395881124091282
+        }
+      },
+      "pixels": 36986
+    },
+    {
+      "id": 4,
+      "family": "wheel",
+      "source_sha256": "9fe3cad6a0ae7fff0a7251b86edc390593b7b9fdb84171ebae141e759ccf15fb",
+      "mask_id": 104,
+      "scores": {
+        "nearest": {
+          "mae": 11.179743766784668,
+          "psnr_db": 20.677146191535893
+        },
+        "mean": {
+          "mae": 10.127552032470703,
+          "psnr_db": 22.00774738735027
+        },
+        "reference": {
+          "mae": 8.749200820922852,
+          "psnr_db": 22.703011409265095
+        },
+        "candidate": {
+          "mae": 8.48764419555664,
+          "psnr_db": 22.766192833148608
+        }
+      },
+      "pixels": 33800
+    },
+    {
+      "id": 5,
+      "family": "train",
+      "source_sha256": "2d54dd6219bca2d5cb0e04392d93fc25dc8b01c46f46d8886125fe2c3f5743f0",
+      "mask_id": 105,
+      "scores": {
+        "nearest": {
+          "mae": 12.01895809173584,
+          "psnr_db": 20.542747262067337
+        },
+        "mean": {
+          "mae": 11.46720027923584,
+          "psnr_db": 21.527222570165154
+        },
+        "reference": {
+          "mae": 10.230637550354004,
+          "psnr_db": 22.32356637607809
+        },
+        "candidate": {
+          "mae": 9.484034538269043,
+          "psnr_db": 22.67619673944012
+        }
+      },
+      "pixels": 26990
+    },
+    {
+      "id": 6,
+      "family": "train",
+      "source_sha256": "398245b21aa7a56949f4d3ab40b4e80ad96e9ef85dc9c4dcaea20def7aac0c18",
+      "mask_id": 106,
+      "scores": {
+        "nearest": {
+          "mae": 10.997574806213379,
+          "psnr_db": 20.223454292194376
+        },
+        "mean": {
+          "mae": 10.843559265136719,
+          "psnr_db": 20.869686081511475
+        },
+        "reference": {
+          "mae": 10.032159805297852,
+          "psnr_db": 21.24326893462252
+        },
+        "candidate": {
+          "mae": 9.812333106994629,
+          "psnr_db": 21.068083534032645
+        }
+      },
+      "pixels": 29132
+    },
+    {
+      "id": 7,
+      "family": "train",
+      "source_sha256": "6d772e804447e2be045ab8863d2b24e8a7d7825c6892109a8b4b1b1fa7b77a62",
+      "mask_id": 107,
+      "scores": {
+        "nearest": {
+          "mae": 10.523907661437988,
+          "psnr_db": 20.748052853921813
+        },
+        "mean": {
+          "mae": 9.640007019042969,
+          "psnr_db": 22.084055708853295
+        },
+        "reference": {
+          "mae": 8.354147911071777,
+          "psnr_db": 23.071507172825356
+        },
+        "candidate": {
+          "mae": 8.101479530334473,
+          "psnr_db": 23.104625002760642
+        }
+      },
+      "pixels": 36098
+    },
+    {
+      "id": 8,
+      "family": "train",
+      "source_sha256": "98ccee3ed59c66b4c9102060710bcbfb111df3cc0b6c969866ed8db60b59c755",
+      "mask_id": 108,
+      "scores": {
+        "nearest": {
+          "mae": 11.778044700622559,
+          "psnr_db": 20.437530582802694
+        },
+        "mean": {
+          "mae": 10.693304061889648,
+          "psnr_db": 21.643400743711922
+        },
+        "reference": {
+          "mae": 9.943732261657715,
+          "psnr_db": 22.13513344876757
+        },
+        "candidate": {
+          "mae": 9.655969619750977,
+          "psnr_db": 22.262978229575417
+        }
+      },
+      "pixels": 31676
+    },
+    {
+      "id": 9,
+      "family": "falls",
+      "source_sha256": "8bd028ff55a891d6ac625c46a1cedeb20fb1f494138d5b15702390aa51711f9c",
+      "mask_id": 109,
+      "scores": {
+        "nearest": {
+          "mae": 7.016039848327637,
+          "psnr_db": 24.02307890805948
+        },
+        "mean": {
+          "mae": 6.34932804107666,
+          "psnr_db": 25.53831168011593
+        },
+        "reference": {
+          "mae": 5.566004753112793,
+          "psnr_db": 26.14171347829503
+        },
+        "candidate": {
+          "mae": 5.475340843200684,
+          "psnr_db": 25.99193912004153
+        }
+      },
+      "pixels": 36743
+    },
+    {
+      "id": 10,
+      "family": "falls",
+      "source_sha256": "02c66743bb1d207203ba5bac76f6a1bdc74c0532c1daf0f16c486d44c90d4f87",
+      "mask_id": 110,
+      "scores": {
+        "nearest": {
+          "mae": 11.567691802978516,
+          "psnr_db": 20.425318840747483
+        },
+        "mean": {
+          "mae": 10.184645652770996,
+          "psnr_db": 22.142292616294412
+        },
+        "reference": {
+          "mae": 9.267870903015137,
+          "psnr_db": 22.581549690127282
+        },
+        "candidate": {
+          "mae": 9.10892105102539,
+          "psnr_db": 22.502840559221525
+        }
+      },
+      "pixels": 39684
+    },
+    {
+      "id": 11,
+      "family": "falls",
+      "source_sha256": "420348034d24a9af41bb6c925cea61f630a330beb960824827700c475041e420",
+      "mask_id": 111,
+      "scores": {
+        "nearest": {
+          "mae": 13.871609687805176,
+          "psnr_db": 18.788647440908537
+        },
+        "mean": {
+          "mae": 12.655464172363281,
+          "psnr_db": 20.102603632675287
+        },
+        "reference": {
+          "mae": 11.045516014099121,
+          "psnr_db": 20.997485545357875
+        },
+        "candidate": {
+          "mae": 10.309122085571289,
+          "psnr_db": 21.318337748812933
+        }
+      },
+      "pixels": 34738
+    },
+    {
+      "id": 12,
+      "family": "falls",
+      "source_sha256": "0792babda642432337c369a250459cf2c2dd3525aec734db1c924e0196ae458f",
+      "mask_id": 112,
+      "scores": {
+        "nearest": {
+          "mae": 8.722704887390137,
+          "psnr_db": 22.19877500030237
+        },
+        "mean": {
+          "mae": 7.739332675933838,
+          "psnr_db": 23.69404079474181
+        },
+        "reference": {
+          "mae": 7.036855220794678,
+          "psnr_db": 24.27902218308764
+        },
+        "candidate": {
+          "mae": 7.071552753448486,
+          "psnr_db": 24.140069880154233
+        }
+      },
+      "pixels": 33477
+    },
+    {
+      "id": 13,
+      "family": "car",
+      "source_sha256": "66d19f8f24a563ce475c73a10fa669590cb523b77d65bf0dd3888996f883bdc1",
+      "mask_id": 113,
+      "scores": {
+        "nearest": {
+          "mae": 11.766897201538086,
+          "psnr_db": 18.180917478452486
+        },
+        "mean": {
+          "mae": 12.62353515625,
+          "psnr_db": 18.58790148736811
+        },
+        "reference": {
+          "mae": 10.618462562561035,
+          "psnr_db": 20.25722490183593
+        },
+        "candidate": {
+          "mae": 8.424506187438965,
+          "psnr_db": 21.34674428328635
+        }
+      },
+      "pixels": 35059
+    },
+    {
+      "id": 14,
+      "family": "car",
+      "source_sha256": "eb58900c388ac3efb6b8a465446c829c7e6a9214a89032d9adcb51b572169db3",
+      "mask_id": 114,
+      "scores": {
+        "nearest": {
+          "mae": 9.480342864990234,
+          "psnr_db": 19.68788569947576
+        },
+        "mean": {
+          "mae": 10.22020149230957,
+          "psnr_db": 20.367078314413302
+        },
+        "reference": {
+          "mae": 7.9135637283325195,
+          "psnr_db": 22.87732697943858
+        },
+        "candidate": {
+          "mae": 6.237400054931641,
+          "psnr_db": 23.929667660138033
+        }
+      },
+      "pixels": 32540
+    },
+    {
+      "id": 15,
+      "family": "car",
+      "source_sha256": "f265987cfd8c3bf2bfc4fad8a0e0473fd58d1b298b35c75263df951479408a87",
+      "mask_id": 115,
+      "scores": {
+        "nearest": {
+          "mae": 12.419909477233887,
+          "psnr_db": 17.134026976718634
+        },
+        "mean": {
+          "mae": 12.604643821716309,
+          "psnr_db": 18.243637730542588
+        },
+        "reference": {
+          "mae": 10.651249885559082,
+          "psnr_db": 20.076492215650656
+        },
+        "candidate": {
+          "mae": 7.903942108154297,
+          "psnr_db": 21.480677634666144
+        }
+      },
+      "pixels": 30451
+    },
+    {
+      "id": 16,
+      "family": "car",
+      "source_sha256": "45915312fb9e939f287e2104e46546d79391cd8fedb2c20f67b09c2f9fcd8eec",
+      "mask_id": 116,
+      "scores": {
+        "nearest": {
+          "mae": 11.045196533203125,
+          "psnr_db": 18.39239304433875
+        },
+        "mean": {
+          "mae": 11.980825424194336,
+          "psnr_db": 19.147491724186697
+        },
+        "reference": {
+          "mae": 10.088114738464355,
+          "psnr_db": 20.77594613491189
+        },
+        "candidate": {
+          "mae": 7.750884056091309,
+          "psnr_db": 21.891838486697498
+        }
+      },
+      "pixels": 36079
+    },
+    {
+      "id": 17,
+      "family": "jelly",
+      "source_sha256": "1a19819fc3ab2782e8acce63e9853a951abfdcee95e118d614f7a80a655e37fc",
+      "mask_id": 117,
+      "scores": {
+        "nearest": {
+          "mae": 13.489470481872559,
+          "psnr_db": 19.479757270030696
+        },
+        "mean": {
+          "mae": 12.800167083740234,
+          "psnr_db": 20.697538211739193
+        },
+        "reference": {
+          "mae": 10.920486450195312,
+          "psnr_db": 21.80131816600681
+        },
+        "candidate": {
+          "mae": 10.082754135131836,
+          "psnr_db": 22.12030502770059
+        }
+      },
+      "pixels": 37828
+    },
+    {
+      "id": 18,
+      "family": "jelly",
+      "source_sha256": "28742f53b18531adee4607b67e288f9d6fd9c2b334428603c50287be2900f772",
+      "mask_id": 118,
+      "scores": {
+        "nearest": {
+          "mae": 13.858166694641113,
+          "psnr_db": 19.341590910104724
+        },
+        "mean": {
+          "mae": 12.862711906433105,
+          "psnr_db": 20.645743169321356
+        },
+        "reference": {
+          "mae": 10.983469009399414,
+          "psnr_db": 21.745091843772073
+        },
+        "candidate": {
+          "mae": 10.23422908782959,
+          "psnr_db": 22.090351831734484
+        }
+      },
+      "pixels": 31276
+    },
+    {
+      "id": 19,
+      "family": "jelly",
+      "source_sha256": "a20308996860d239e7b19e2c43e582f5ecffa954a5eef1539fdd15affe7a1430",
+      "mask_id": 119,
+      "scores": {
+        "nearest": {
+          "mae": 13.770936965942383,
+          "psnr_db": 18.951695444459244
+        },
+        "mean": {
+          "mae": 12.633085250854492,
+          "psnr_db": 20.273747154629756
+        },
+        "reference": {
+          "mae": 11.508057594299316,
+          "psnr_db": 20.69469520495438
+        },
+        "candidate": {
+          "mae": 10.738720893859863,
+          "psnr_db": 21.015770105500454
+        }
+      },
+      "pixels": 34126
+    },
+    {
+      "id": 20,
+      "family": "jelly",
+      "source_sha256": "9d0c576eb8d9a7f4ba48d7cff2767d4fe666a2d2f84489e3078c8d0beed7e1e2",
+      "mask_id": 120,
+      "scores": {
+        "nearest": {
+          "mae": 11.485355377197266,
+          "psnr_db": 20.11442553267284
+        },
+        "mean": {
+          "mae": 10.5762300491333,
+          "psnr_db": 21.150703854754767
+        },
+        "reference": {
+          "mae": 9.184643745422363,
+          "psnr_db": 22.015987028631198
+        },
+        "candidate": {
+          "mae": 8.633627891540527,
+          "psnr_db": 22.27908162993657
+        }
+      },
+      "pixels": 34375
+    },
+    {
+      "id": 21,
+      "family": "print",
+      "source_sha256": "dce38509b502ef578824fb22f37ee940c06c4d715249eaa8ef26f85b7efeeca9",
+      "mask_id": 121,
+      "scores": {
+        "nearest": {
+          "mae": 10.215862274169922,
+          "psnr_db": 17.749242806681597
+        },
+        "mean": {
+          "mae": 11.934679985046387,
+          "psnr_db": 18.284461561194036
+        },
+        "reference": {
+          "mae": 9.687378883361816,
+          "psnr_db": 20.44290242813676
+        },
+        "candidate": {
+          "mae": 6.5068793296813965,
+          "psnr_db": 21.96887041321496
+        }
+      },
+      "pixels": 38937
+    },
+    {
+      "id": 22,
+      "family": "print",
+      "source_sha256": "906653c3f2db9358448cd29b404c272ca86658ee4645ab71f7913d0d46fb4b0d",
+      "mask_id": 122,
+      "scores": {
+        "nearest": {
+          "mae": 10.142719268798828,
+          "psnr_db": 19.383558906231922
+        },
+        "mean": {
+          "mae": 10.686630249023438,
+          "psnr_db": 19.76132388707996
+        },
+        "reference": {
+          "mae": 9.568982124328613,
+          "psnr_db": 21.450533934291233
+        },
+        "candidate": {
+          "mae": 6.373447895050049,
+          "psnr_db": 24.473290717700795
+        }
+      },
+      "pixels": 26880
+    },
+    {
+      "id": 23,
+      "family": "print",
+      "source_sha256": "bfe0976dd7002aed086d7f8f8d34972cafc0a723f45ceb38292d57ad51e928ab",
+      "mask_id": 123,
+      "scores": {
+        "nearest": {
+          "mae": 6.96238899230957,
+          "psnr_db": 20.814689732022575
+        },
+        "mean": {
+          "mae": 7.688070297241211,
+          "psnr_db": 21.52022397349528
+        },
+        "reference": {
+          "mae": 6.768929958343506,
+          "psnr_db": 23.422803450754763
+        },
+        "candidate": {
+          "mae": 4.670746326446533,
+          "psnr_db": 25.29096642603512
+        }
+      },
+      "pixels": 34627
+    },
+    {
+      "id": 24,
+      "family": "print",
+      "source_sha256": "df181a24dae100440e8efb955d0b0a58a5a18bfb4bf5278dcc930f4f9e19ea99",
+      "mask_id": 124,
+      "scores": {
+        "nearest": {
+          "mae": 9.33446979522705,
+          "psnr_db": 18.65858578646996
+        },
+        "mean": {
+          "mae": 10.542698860168457,
+          "psnr_db": 19.555963276227377
+        },
+        "reference": {
+          "mae": 8.737007141113281,
+          "psnr_db": 22.09023369337824
+        },
+        "candidate": {
+          "mae": 5.575345993041992,
+          "psnr_db": 24.541411870452983
+        }
+      },
+      "pixels": 36379
+    }
+  ]
+}

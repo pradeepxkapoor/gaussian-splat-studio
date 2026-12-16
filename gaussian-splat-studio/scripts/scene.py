@@ -149,7 +149,7 @@ def shell(scene, cam, m, d, col, axis, size, joint, tag):
     scene.add(c, name=tag + " / inferred sides", kind=3, bind=joint)
 
 
-def prepare(project, entries, rgb, d, ms, relief, fill):
+def prepare(project, entries, rgb, d, ms, relief, fill, *, automatic=()):
     """Separate moving layers before repair. Explicit earlier selections own overlapping pixels."""
     h, w = d.shape
     cam = source_camera(w, h)
@@ -189,6 +189,37 @@ def prepare(project, entries, rgb, d, ms, relief, fill):
         extra = None
         fit = {}
         if k == "spin":
+            # For an automatically selected near-circular part, trust a
+            # continuous internal rim over a box that includes its housing.
+            if (
+                item["id"] in automatic
+                and index not in reserved
+                and not {"pivot", "axis", "thickness"} & item.keys()
+            ):
+                from isolation import ring
+
+                ridge = ring(rgb, m)
+                if ridge and ridge["confidence"] >= 0.62:
+                    px, py = ridge["center"]
+                    radius = min(ridge["radii"])
+                    yy, xx = np.ogrid[:h, :w]
+                    distance = np.hypot(xx + 0.5 - px, yy + 0.5 - py)
+                    disc = distance < radius * 1.19
+                    fraction = (m & disc).sum() / m.sum()
+                    if (
+                        0.39 <= fraction
+                        and (disc & m).sum() > 0.94 * disc.sum()
+                        and not (disc & used).any()
+                        and max(ridge["radii"]) < 1.06 * radius
+                    ):
+                        fit = dict(
+                            fit="continuous rim", rim=ridge, trimmed_pixels=int((m & ~disc).sum())
+                        )
+                        item = dict(item, pivot=[px / w, py / h], axis=[0.0, 0.0, 1.0])
+                        used |= disc
+                        remove |= disc
+                        layers.append((item, disc, infer_plane(cam, disc, z, item), None, fit))
+                        continue
             y, x = np.where(m)
             result = (
                 drum(cam, m, z, rgb, item)
@@ -324,7 +355,12 @@ def build(
     if len(ms) != len(info["regions"]) or not np.isfinite(d).all():
         raise ValueError("Invalid analysis assets")
     dest.mkdir(parents=True, exist_ok=True)
-    cam, clean, z, layers, hole, used = prepare(project, entries, rgb, d, ms, relief, fill)
+    automatic = {
+        row["id"] for row in info["regions"] if row.get("origin") not in (None, "mask", "box")
+    }
+    cam, clean, z, layers, hole, used = prepare(
+        project, entries, rgb, d, ms, relief, fill, automatic=automatic
+    )
     save_image(dest / "clean.png", clean)
     save_image(dest / "reference.png", rgb)
     assembly = Assembly()
@@ -457,7 +493,12 @@ def build(
     write_ply(dest / "scene.ply", cloud)
     save_rig(dest / "rig.npz", *rig)
     save_camera(dest / "camera.json", cam, bg.tolist(), blur=0.075, arc=arc)
-    np.savez_compressed(dest / "layers.npz", **metadata)
+    # Keep every proposed region available to a custom program. Pack the binary
+    # masks individually so opening a take need not allocate H x W x K bytes.
+    packed = np.empty((len(ms), (w * h + 7) // 8), np.uint8)
+    for index, candidate in enumerate(ms):
+        packed[index] = np.packbits(candidate.astype(bool))
+    np.savez_compressed(dest / "layers.npz", candidates=packed, **metadata)
     cfg = dict(
         version=1,
         sha256={
@@ -465,6 +506,7 @@ def build(
             for file in ("scene.ply", "camera.json", "rig.npz", "layers.npz")
         },
         source=info["source_hash"],
+        candidates=info["regions"],
         depth=info["depth"],
         tilt=tilt,
         parts=assembly.parts,

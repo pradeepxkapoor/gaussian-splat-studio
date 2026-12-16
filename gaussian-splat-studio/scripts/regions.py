@@ -192,7 +192,18 @@ def analyze(
         s = scaled(m, 128)
         if origin not in ("mask", "box") and any(overlap(s, old) > 0.77 for old in small):
             return
+        adjusted = 0
+        if origin not in ("mask", "box"):
+            from isolation import snap
+
+            candidate = snap(rgb, m, d)
+            changed = np.count_nonzero(m != candidate)
+            if 0 < changed <= 0.12 * m.sum() and 12 <= candidate.sum() <= 0.90 * m.size:
+                adjusted = int(changed)
+                m = candidate
         row = region_info(m, q, origin, rgb, d)
+        if adjusted:
+            row["edge_adjusted"] = adjusted
         if label:
             row["name"] = label[:64]
         if origin in ("mask", "box"):
@@ -220,9 +231,7 @@ def analyze(
     if boxes:
         if not models["mask"]:
             raise ValueError("A box needs the mask model. Otherwise supply --mask.")
-        if any(
-            len(b) != 4 or not (0 <= b[0] < b[2] <= 1 and 0 <= b[1] < b[3] <= 1) for b in boxes
-        ):
+        if any(len(b) != 4 or not (0 <= b[0] < b[2] <= 1 and 0 <= b[1] < b[3] <= 1) for b in boxes):
             raise ValueError("Boxes use fractional left top right bottom in [0,1]")
         for item in vision.prompted_masks(img, models["mask"], boxes=boxes):
             add(*item)
@@ -230,9 +239,7 @@ def analyze(
         if models["mask"] and models["detect"]:
             detections = []
             if queries:
-                for r in detect.locate(
-                    img, models["detect"], queries, limit=10, threshold=0.17
-                ):
+                for r in detect.locate(img, models["detect"], queries, limit=10, threshold=0.17):
                     detections.append(dict(r, requested=True))
             generic = detect.locate(
                 img, models["detect"], detect.DEFAULTS, limit=18, threshold=0.235
@@ -279,13 +286,9 @@ def analyze(
         if queries:
             scores = vec @ vision.encode_words(models["label"], list(queries)).T
             for i, row in enumerate(rows):
-                row["queries"] = {
-                    word: round(float(v), 5) for word, v in zip(queries, scores[i])
-                }
+                row["queries"] = {word: round(float(v), 5) for word, v in zip(queries, scores[i])}
     elif queries and not (models["detect"] and models["mask"]):
-        raise ValueError(
-            "Text queries need either label weights or the detector and mask models"
-        )
+        raise ValueError("Text queries need either label weights or the detector and mask models")
     for j, row in enumerate(rows):
         row["id"] = j + 1
         row.setdefault("name", row["color"] + " region")

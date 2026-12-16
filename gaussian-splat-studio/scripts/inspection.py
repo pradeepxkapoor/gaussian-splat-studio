@@ -128,6 +128,21 @@ def decode(path, proof=None):
 
 
 @torch.no_grad()
+def still_check(source, front):
+    """Source-camera reconstruction fidelity only, measured in display RGB."""
+    from fit import ssim_map
+
+    diff = source.astype("f") - front
+    psnr = -10.0 * math.log10(max(1e-10, float(np.mean(diff * diff)) / 255**2))
+    quality = float(
+        ssim_map(
+            torch.from_numpy(front.copy()).float() / 255,
+            torch.from_numpy(source.copy()).float() / 255,
+        ).mean()
+    )
+    return psnr, quality
+
+
 def preview(player, auto_arc=True):
     dest = player.folder
     cfg = player.info
@@ -184,16 +199,7 @@ def preview(player, auto_arc=True):
             raise ValueError("Unexpected object motion in a camera-only shot")
         if max(difference(frame, front) for frame in frames) < 0.02:
             raise ValueError("Camera motion is invisible. Adjust the relief or arc.")
-    diff = source.astype("f") - front
-    psnr = -10.0 * math.log10(max(1e-10, float(np.mean(diff * diff)) / 255**2))
-    from fit import ssim_map
-
-    quality = float(
-        ssim_map(
-            torch.from_numpy(front.copy()).float() / 255,
-            torch.from_numpy(source.copy()).float() / 255,
-        ).mean()
-    )
+    psnr, quality = still_check(source, front)
     if psnr < 24:
         warnings.append("Check the rest pose against the source")
     if cfg["repair_fraction"] > 0.12:

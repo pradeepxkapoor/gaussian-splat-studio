@@ -1,67 +1,72 @@
-# Gaussian Splat Studio · v5 public alpha
+# Gaussian Splat Studio · v6
 
-An Agent Skill for building, training and animating **3D Gaussian splats on CPU**. Start from one image, calibrated views or code. Keep the editable Gaussian PLY, the camera, and a separate rig for animated work.
+Turn an image into **editable 3D Gaussian splats**. Keep the scene, change the performance. A coding agent can direct individual parts, add new geometry, write its own simulation and move the camera. Studio handles projection, depth sorting, rendering and video checks.
 
 By **[pradeepxkapoor](https://github.com/pradeepxkapoor)** · Built with **Codex** · [MIT](LICENSE)
 
-**Give this to a coding agent**
+[![Sunseed opens and folds over a rippling reflection during a moving camera pass](docs/afterglow.webp)](docs/afterglow.mp4)
 
-> Use https://github.com/pradeepxkapoor/gaussian-splat-studio in a fresh folder. Read AGENTS.md and run the bundled demo. Show me the checked MP4, the editable Gaussian PLY and the project folder. Keep my files local.
+*Afterglow* · [720p loop](docs/afterglow.mp4) · [Motion program](gaussian-splat-studio/examples/afterglow.py) · [Rebuild it](#rebuild-the-demo). The flower is original procedural geometry with a rig. A single photograph supplies a much more limited view.
 
-**Try it yourself** · Use a short, writable checkout path and 64-bit Python 3.10–3.12. Python 3.11 is the recommended version. From the repository root run `python start.py` (or `python3.11 start.py`). This creates a private `.studio-env`, installs the pinned CPU dependencies and makes a two-second camera loop from the bundled picture. No GPU, OpenCode, API key or extra model weights are needed. The first run needs internet access for packages. The base demo uses a rough depth estimate from image contrast.
+## Give the link to your agent
 
-**Move a subject** · With your own image, this opt-in step installs the local vision dependencies and downloads about 1.76 GB of model files on first use.
+> Use https://github.com/pradeepxkapoor/gaussian-splat-studio in a fresh folder. Read AGENTS.md. Turn my attached image into an editable Gaussian scene. Inspect it, then direct a short loop that fits the image. Keep the camera still unless the shot benefits from a move. Show me the result and return the scene, motion source and checked movie. Keep the files local.
 
-```sh
-python start.py --vision "train.png" --intent "Make the steam puff. Keep the camera still."
-```
+Add your own direction, duration and camera constraints. With no image, ask for the bundled demo. The toolkit runs locally without an API key. An external coding agent may send input to its own service.
 
-Use `python start.py "photo.png"` for just a camera move. Add `--current` to use an already prepared Python environment with no installs or model downloads. The JSON points to a fresh folder in `runs/`, the video, preview sheets and editable files. Keep the whole project to replay the motion. A PLY contains a single pose. From one view the geometry behind objects is an estimate. Check that the right parts move.
+[Agent instructions](AGENTS.md) · [Skill](gaussian-splat-studio/SKILL.md) · [Frame API](gaussian-splat-studio/references/direct.md) · [Measurements](BENCHMARKS.md) · [Contribute](CONTRIBUTING.md)
 
-[Agent instructions](AGENTS.md) · [What a 0.5B model did](BENCHMARKS.md) · [Manual setup](#install-and-render-a-first-loop) · [Install as a skill](#install-as-an-agent-skill)
+## First run
 
-**Help build it** · [Start contributing](CONTRIBUTING.md). We welcome tests on new images, especially where parts overlap or the subject is unclear. Studio can pause for a human choice. Please inspect the motion and newly exposed background before using a result.
-
-**Platform status** · [Local tests](TESTING.md#portability) passed on Windows x64. Dependency checks cover Linux x64 and both Mac architectures. Native runs on macOS and Linux are still needed.
-
-[![Sunseed, an animated copper and jade flower with a small orbiting light](docs/sunseed.png)](docs/sunseed.mp4)
-
-[Watch Sunseed, 4 seconds at 720p](docs/sunseed.mp4) · [Read the skill](gaussian-splat-studio/SKILL.md) · [Reproduce the measured test](gaussian-splat-studio/references/method.md#repeat-the-rgb-experiment) · [Testing record](TESTING.md)
-
-## Turn a picture into a loop
-
-After the [base install](#install-and-render-a-first-loop), try a small camera movement on the included still. This path runs without any model downloads. It keeps objects at rest.
+Use a short, writable checkout path and native 64-bit CPython 3.10–3.12. We recommend Python 3.11. From the repository root, try one command.
 
 ```sh
-python gaussian-splat-studio/scripts/studio.py create docs/sunseed.png runs/still --camera-only --vision off --arc 2 --size 320 --analysis-size 384 --seconds 2 --fps 12
+python start.py
 ```
 
-Look for the movie path in the JSON output. Replace `docs/sunseed.png` with your own image and use a fresh destination for a new project.
+This creates a private environment, installs dependencies, compiles kernels on first use and returns JSON for a checked two-second camera loop. Use `--current` with an existing environment to skip installation and all model downloads. Each run creates a fresh project in `runs/`, or pass `--out NEW_FOLDER`.
 
-### Animate individual parts
+| Goal | Command |
+| --- | --- |
+| Get the splats and a still proof | `python start.py photo.png --splat` |
+| Use local vision for stronger depth and mask proposals | `python start.py photo.png --splat --vision` |
+| Animate selected parts | `python start.py photo.png --vision --intent "Spin both wheels. Keep the camera still."` |
+| Use a trusted Python program | `python start.py photo.png --program gaussian-splat-studio/examples/orbit.py` |
 
-After [setup](#install-and-render-a-first-loop) and [local vision](gaussian-splat-studio/references/workflow.md#setup), start from a file with `python -B opencode/loop.py "image.png" "Gently sway the tree. Lock the camera."`. It creates a new project and runs Studio directly. For a local language model or a project command see [OpenCode setup](opencode/README.md).
+The base path uses a contrast estimate. `--vision` opts into optional dependencies and about 1.76 GB of pretrained weights. See [setup and pinned models](gaussian-splat-studio/references/workflow.md#setup). The [full CLI](gaussian-splat-studio/references/workflow.md) accepts supplied depth, masks, named selections and precise settings. When Studio returns `review`, inspect the proposals before continuing.
 
-A person or a small agent can also give Studio one folder. Put one still in `jobs/first`. For a specific movement add a plain UTF-8 file named `request.txt`. For example, “Make a six-second loop at 24 fps. Gently swing the hanging arm. Pulse the light on the right. Lock the camera.” Without a request the skill picks movements from the image.
+## Direct a shot
+
+Use the Python executable in the startup JSON, or an activated [manual environment](#install-and-render-a-first-loop). Replace `RUN` with an existing project. A single scene can yield many takes.
 
 ```sh
-python gaussian-splat-studio/scripts/studio.py run jobs/first --dry-run
-python gaussian-splat-studio/scripts/studio.py run jobs/first
+python gaussian-splat-studio/scripts/studio.py direct RUN draft --program move.py --preview
+python gaussian-splat-studio/scripts/studio.py direct RUN final --program move.py --seconds 4 --fps 30 --samples 3
 ```
 
-Studio finds objects, ranks possible actions, fits pivots and motion, fills the background revealed by movement and verifies the rendered loop. The JSON result points to the movie, proof sheets and an editable take. Check the isolated part movements and the loop seam. An uncertain selection returns a numbered sheet for review. A small agent can pass the original request through unchanged, without having to choose masks or write scene code.
+A motion file defines `build(scene)` and returns a function of time. Each frame supplies 3D centers, covariance factors, color and opacity. Change all four, use a different count each frame or replace the entire subject. Studio also offers [optional helpers](gaussian-splat-studio/references/direct.md#optional-helpers) for selection, motion, shadows, reflection and camera paths. Python files run with your permissions. Review any program you receive before running it.
 
-**OpenCode** · Use the [one-call local integration](opencode/README.md) for small Qwen models, or the [prepared tool](gaussian-splat-studio/references/tool.md) with an existing agent. The direct command above works independently of OpenCode.
+Keep the **entire project folder**. A Gaussian PLY stores one pose. The camera, layers, masks, rig and custom code support edits. Video checks confirm decoding and flag issues such as sudden changes or a seam. Look at the motion itself to decide whether the result works.
 
-**Install the optional local vision models for named parts and automatic motion.** After installing the base environment, run the following once. The four pinned downloads total about 1.76 GB. The image stays local. The base install supports manual selections, supplied masks, a depth map and a camera-only fallback.
+For a scene built with `--splat`, try [lift.py](gaussian-splat-studio/examples/lift.py). It looks for a foreground region, fills the space behind it and lifts the selected splats. Inspect the [preview](gaussian-splat-studio/references/direct.md#preview-and-export) before exporting. A geometric guess can pick the wrong subject.
+
+### Rebuild the demo
 
 ```sh
-python -m pip install --only-binary=:all: -r requirements-depth.txt
-python gaussian-splat-studio/scripts/studio.py models --download all
-python gaussian-splat-studio/scripts/studio.py models --verify
+python gaussian-splat-studio/scripts/studio.py example runs/sun --width 1280 --height 720 --density 72
+python gaussian-splat-studio/scripts/studio.py direct runs/sun runs/afterglow --program gaussian-splat-studio/examples/afterglow.py --seconds 6 --fps 30 --samples 3 --shutter .54
 ```
 
-[Still-image guide](gaussian-splat-studio/references/workflow.md) · [Editable recipes](gaussian-splat-studio/references/workflow.md#recipes) · [Installation for agents](#install-as-an-agent-skill)
+Try `--preview --size 480` first. The demo combines articulated petals, a reflected copy of the field, traveling waves, depth of field and a moving camera. The original [Sunseed turntable](docs/sunseed.mp4) and [source still](docs/sunseed.png) are included too.
+
+### Optional GPU compositing
+
+```sh
+python -m pip install --only-binary=:all: -r requirements-gpu.txt
+python gaussian-splat-studio/scripts/studio.py devices
+```
+
+Add `--device gpu` or `--device gpu:0` to `splat`, `create`, `preview`, `export` or `direct` on a machine with a compatible OpenCL GPU and driver. For the one-command startup use `--gpu`. GPU compositing is opt-in. Projection, binning, sorting, fitting, vision and encoding stay on CPU. See the [timings and limits](BENCHMARKS.md).
 
 ## Choose a starting point
 
@@ -78,7 +83,7 @@ The renderer projects an oriented 3D ellipsoid into each camera, sorts by depth 
 
 Run from the repository root, where you see `README.md` and `requirements.txt`. Use **64-bit CPython 3.11** for the recommended setup. The binary dependency pins also cover 3.10 and 3.12. On an Apple Silicon Mac, select native arm64 Python. An Intel interpreter under Rosetta selects the Intel packages.
 
-**Windows** · Start in a short writable directory such as `C:\src\studio`. Deeply nested paths can break virtual environment creation or wheel extraction. If you see a long-path error, unpack a fresh copy into a shorter location and create the environment there.
+**Windows** · Start in a short writable directory such as `C:\src\studio`. The launcher normally uses `.studio-env`. For long Windows checkout paths, it puts a private environment for that checkout under `%LOCALAPPDATA%/GaussianSplatStudio/envs/` to leave space for nested wheel files. Set `GS_ENV_DIR` to an unused short path to select the location yourself. The launcher prints the interpreter path. Manual virtual environments work best in a short path.
 
 | Step | macOS or Linux · bash / zsh | Windows · PowerShell |
 | --- | --- | --- |
@@ -106,7 +111,7 @@ If you use a different supported minor version, substitute it in the first row. 
 
 [Base pins](gaussian-splat-studio/scripts/requirements.txt) select the Intel Mac pair automatically. [PyTorch 2.9.1](https://pypi.org/project/torch/2.9.1/#files) ships its Mac wheel for arm64. [2.2.2](https://pypi.org/project/torch/2.2.2/#files) includes Intel Mac wheels and uses the older NumPy interface. Keep that environment isolated. Supply trusted data and use SafeTensors for model weights.
 
-All heavy work runs on **CPU**, including depth, fitting and the tile kernels. MPS stays off. There is no measured Mac speedup or numerical parity result for a GPU path. The kernels use threads within one process and the Mac configuration uses Numba's built-in worker pool. The CLI needs no shell extensions, fonts, browser, GPU drivers or account. Use a writable project directory. The local `.gs-cache` holds compiled kernels. Set `GS_WORKDIR` to change the working cache location or `NUMBA_CACHE_DIR` to set the JIT cache explicitly.
+The CPU path runs without a GPU driver, browser or account. Use a writable project directory. The local `.gs-cache` holds compiled kernels. Set `GS_WORKDIR` to change the working cache location or `NUMBA_CACHE_DIR` to set the JIT cache explicitly.
 
 ### Run the checks locally
 
@@ -120,10 +125,9 @@ Start in the checkout and copy the entire `gaussian-splat-studio` directory. For
 | --- | --- | --- |
 | [Codex project](https://developers.openai.com/codex/skills/) | `mkdir -p .agents/skills && cp -R gaussian-splat-studio .agents/skills/` | `New-Item -ItemType Directory -Force -Path .agents/skills` then `Copy-Item -Recurse -LiteralPath gaussian-splat-studio -Destination .agents/skills` |
 | All your Codex projects | Use `"$HOME/.agents/skills"` as the destination | Use `"$HOME/.agents/skills"` as the destination |
-| [OpenCode project](https://opencode.ai/docs/skills/) | `mkdir -p .opencode/skills && cp -R gaussian-splat-studio .opencode/skills/` | `New-Item -ItemType Directory -Force -Path .opencode/skills` then `Copy-Item -Recurse -LiteralPath gaussian-splat-studio -Destination .opencode/skills` |
 | Other agents | Copy into the agent's own skills directory, or point it to `gaussian-splat-studio/SKILL.md` | Use the same folder and entry file |
 
-Open a fresh session in the target project. In Codex select `$gaussian-splat-studio`. In OpenCode ask it to use `gaussian-splat-studio` and specify the job folder. For example, “Use gaussian-splat-studio to run jobs/first. Keep request.txt intact, inspect the motion sheets and give me the verified movie and project.” Tell the agent which interpreter to run and where to save the output. A folder-only installation includes `scripts/requirements.txt`, `scripts/depth.txt` and `scripts/metrics.txt`. The repository wrappers point to those same files.
+Open a fresh session and point your agent at `gaussian-splat-studio/SKILL.md`. In Codex select `$gaussian-splat-studio`. For a repository checkout, [AGENTS.md](AGENTS.md) and [CLAUDE.md](CLAUDE.md) provide the entry points.
 
 > Use $gaussian-splat-studio to build a small wind-driven brass observatory. Give the moving parts actual pivots. Export the Gaussian PLY, camera and rig, then render and verify a four-second 1280 × 720 turntable.
 
@@ -149,9 +153,9 @@ python gaussian-splat-studio/scripts/studio.py evaluate captures runs/fit --spli
 
 ## What transfers to a new image?
 
-Studio includes a [small learned model](gaussian-splat-studio/scripts/repair.npz). Its 721 parameters help choose nearby source colors when an object moves away from a patch of background. It was fitted on artificial holes cut into four separate stills and tested on seven others. Hidden pixels were withheld from the inputs. See [the validation record](TESTING.md#still-image-workflow) for the error measure and limitations. The four optional public vision models provide depth, masks, object locations and labels. No language model is required for the CLI.
+Studio uses pinned vision models for depth, mask proposals, object detection and labels. A separate [2,161-parameter network](gaussian-splat-studio/scripts/repair.npz) learns how to blend visible samples into areas uncovered by motion. It has no scene IDs. On 24 images excluded from repair training and model selection, its **average masked RGB error was 12.2% lower** than the previous release's model. One image regressed slightly. This measures repair of known pixels behind synthetic masks. The true contents behind a real object remain unknown.
 
-[Compare repair methods or train a candidate](CONTRIBUTING.md#experiment-with-background-repair) on your own images. The experiment saves new weights separately, so Studio keeps using the shipped model.
+See [test design and numeric records](BENCHMARKS.md) and [how to train your own](CONTRIBUTING.md#experiment-with-background-repair). The multi-view training experiments below measure a different task.
 
 ## Does training help?
 
@@ -182,6 +186,7 @@ All scores are means over held-out images. PSNR uses unit-range RGB. SSIM uses 1
 
 [MIT](LICENSE) covers this repository's original work. It includes the small original repair model. Third-party rasterizer source, external model weights and Midjourney source images stay outside this distribution. The original study drew inspiration from Eddie Lee's public splat animation studies. See [the 3DGS paper](https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/) for the research method.
 
+* Optional GPU compositing uses PyOpenCL and a compatible local OpenCL driver.
 * The runtime uses PyTorch, NumPy, SciPy, Pillow, Numba, llvmlite and imageio-ffmpeg. The video command looks for FFmpeg with libx264 in the installed package and on `PATH`. Set `IMAGEIO_FFMPEG_EXE` to select an executable explicitly. The encoder has its own [licensing terms](https://ffmpeg.org/legal.html).
 * Optional depth inference uses `python -m pip install --only-binary=:all: -r requirements-depth.txt` and `--depth download`. [Depth Anything V2 Small](https://huggingface.co/depth-anything/Depth-Anything-V2-Small-hf/tree/5426e4f0f36572d16453bbda7a8389317b1bef99) is Apache-2.0. The 99,173,660-byte SafeTensors file and two configuration files are verified against [pinned SHA-256 digests](gaussian-splat-studio/scripts/depth_model.py). The download uses verified HTTPS without a token. It caches under `HF_HOME` if set, otherwise under the project cache. Use `--depth near.png` with the base install or supply a local model directory for offline work. The [depth add-on](gaussian-splat-studio/scripts/depth.txt) uses Pillow for preprocessing.
 * Optional `evaluate --lpips` uses Torchvision. On Linux x64 first select the matching [CPU build](https://download.pytorch.org/whl/cpu/torchvision/) with `python -m pip install --only-binary=:all: --no-deps --index-url https://download.pytorch.org/whl/cpu torchvision==0.24.1+cpu`. On every platform complete the install with `python -m pip install --only-binary=:all: -r requirements-metrics.txt`. [LPIPS](https://github.com/richzhang/PerceptualSimilarity/blob/master/LICENSE) v0.1 calibration in package 0.1.4 is BSD-2-Clause. The [SqueezeNet project](https://github.com/forresti/SqueezeNet/blob/master/LICENSE) uses a two-clause BSD licence. Torchvision's [ImageNet-trained feature weights](https://download.pytorch.org/models/squeezenet1_1-b8a52dc0.pth) are 4,958,839 bytes. [Torchvision's model notice](https://docs.pytorch.org/vision/stable/models.html) explains that dataset terms may also apply. The repository grants no rights to the weights.

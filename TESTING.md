@@ -1,52 +1,25 @@
-# Installation and validation record
-
-To reproduce the checks below, start with the [base install](README.md#install-and-render-a-first-loop) and run the commands from the repository root. The included [Sunseed image](docs/sunseed.png) exercises the still-image workflow without downloading vision models. For a first contribution, see [CONTRIBUTING.md](CONTRIBUTING.md).
+# Testing Gaussian Splat Studio
 
 ## Still-image workflow
 
-The 54 Studio tests and five repair experiment tests passed on Windows x64 CPU with CPython 3.10, 3.11 and 3.12. The separate render and fit smoke test also passed on 3.11. A base installation can run the checks without model downloads. Supply an image with `--source` as shown to include the full encode, validate, reuse and corruption test.
+Use an activated environment in the repository root. Run `python -B tools/selftest.py` for the full local CPU suite. It needs the [base environment](README.md#install-and-render-a-first-loop) and bundled demo. It uses temporary projects, including paths with spaces, without model downloads or credentials.
 
-```sh
-python -B gaussian-splat-studio/scripts/studio.py check
-python -B tests/studio_workflow.py --source docs/sunseed.png
-python -B tests/prepared_tool.py
-python -B tests/local_agent.py
-python -B tests/loop_job.py
-python -B tests/subject_matching.py
-python -B tests/review_page.py
-python -B tests/repair_tool.py
-python -B tests/smoke.py --arch x64 --python 3.11
-```
+| Test | Coverage |
+| --- | --- |
+| `python gaussian-splat-studio/scripts/studio.py check` | Projection, gradients, PLY round-trip |
+| `python start.py --current` | First-run command and checked demo |
+| `python tests/studio_workflow.py --source docs/sunseed.png` | Analysis, plan, corrections, project reuse, export, invalid input and stale takes |
+| `python tests/subject_matching.py` | Text and selection ambiguity, multiple parts, absent subjects |
+| `python tests/review_page.py` | Review form and local answers |
+| `python tests/repair_tool.py` | Training and evaluation separation, augmentation, legacy weights, overrides and cache invalidation |
+| `python tests/direct_api.py` | Still-only projects, masks, optics, camera lock, repeatability, arbitrary source programs, decoded export and fast rendering |
+| `python tests/motion_helpers.py` | Pendulum response, drag, flow, covariance, focus, shadows, reflections, selection and motion diagnostics |
+| `python tests/smoke.py` | Build, render, fit and inspect a tiny example |
+| `python tools/check_evidence.py` | Check the bundled model hash and recalculate the [reported numbers](BENCHMARKS.md) |
 
-Use `--arch arm64` for native Apple Silicon. Use a writable current directory or set `GS_WORKDIR`. The motion suite covers task binding, English requests and exclusions, explicit timing, count and type limits, masks, projected motion and Jacobians, rotating coordinate systems, hidden-pixel isolation, layered motion and preservation of an earlier take when a revision requires review. The optional still should contain some visible contrast.
+To include OpenCL parity on a compatible machine, install `requirements-gpu.txt`, inspect `python gaussian-splat-studio/scripts/studio.py devices` and set `GS_TEST_GPU=gpu:0` before running `tests/direct_api.py`. On PowerShell the assignment is `$env:GS_TEST_GPU = "gpu:0"`. The optional test fails if the selected GPU is unavailable. It compares perspective and orthographic output against the CPU path, including partly filled edge tiles.
 
-**Image selection.** Eleven Midjourney stills served as local test inputs, four for development and seven for comparison. The seven have been used in earlier work and for iterative testing. They are separate from repair training. They do not establish performance on unrelated artwork. Neither the test images nor per-picture answers are installed with the skill.
-
-**Background repair.** A 16-input network with hidden layers of 24 and 12 units scores candidate donor samples. Training used 265,243 hidden RGB pixels from the four development images. For evaluation, six more artificial masks per comparison image covered 231,130 pixel samples. All hidden values were replaced by NaN before repair. Every pixel outside a mask had to stay exactly unchanged. The numbers below average the seven per-image measurements equally.
-
-| Fill method | Mean absolute RGB error on a 0–255 scale ↓ | PSNR in dB ↑ |
-| --- | ---: | ---: |
-| Nearest visible pixel | 14.71 | 19.44 |
-| Local mean | 13.43 | 20.75 |
-| Learned donor weights | 12.00 | 21.42 |
-
-The learned choice reduced error on each test image. This controlled test can check reconstruction because the covered pixels were known. A real occlusion can reveal an object that never appeared in the input.
-
-**Reproducing the method.** The [public experiment](CONTRIBUTING.md#experiment-with-background-repair) uses 16 masks per training image, at most 4,200 samples per mask and 12 epochs of AdamW. The full run uses six masks per test image. It weighs images equally in the mean absolute error. Per-image PSNR is given in dB, with a JSON null for exact reconstruction. In a local Windows rerun with the original inputs, order and mask IDs, the tool recreated the bundled weights byte for byte and reproduced all seven sets of scores. Those private images are excluded. The included examples demonstrate the method on different data. Floating-point results can vary across machines.
-
-**OpenCode comparison.** Two local Qwen2.5 Instruct models, 0.5B and 1.5B with Q4_K_M quantization, received the same seven requests. A manual selection from each numbered inventory supplied the reference plan. With the models choosing region IDs and actions directly, they matched 0 and 5 of the 17 reference actions respectively. Passing the original request to Studio matched all 17 for both models. For each model, all seven delegated MP4s matched the corresponding reference MP4 byte for byte at 512 pixels, 24 fps and four seconds. This compares planning against a reference in the same renderer. It does not measure aesthetic quality against independently created films. No hosted language model or OpenCode installation is needed to run Studio.
-
-**OpenCode tool execution.** In a separate test, each model received only a request to run a prepared job, with the tool name and the empty argument object supplied automatically. Studio analyzed each original, with no saved answer. A job counted only if OpenCode made exactly one completed call and the saved movie matched its decoder receipt. Both models completed 7/7 jobs and matched all 17 actions. All 14 MP4s matched direct Studio invocation. Six per model matched the manually selected reference byte for byte. In the remaining scene a second search selected a slightly different boundary. A second set of phrasing produced the same 14 results. Before giving the explicit tool cue, the two models finished only 5 and 4 jobs respectively.
-
-To score motion we subtract each static pose from frames at 12 phases with the camera locked. For each scene we compute twice the dot product of the two change arrays divided by their combined squared magnitudes, bounded between zero and one. The seven scenes have equal weight. Both models reached 98.2% mean motion similarity. A failed job scores zero. For new analyses an action match requires the right motion and at least 0.5 mask intersection over union, assigned one to one. This exercise uses repeated trials on a small, known set of illustrations.
-
-**New timing and viewpoints.** On the seven comparison images we altered the crop, angle, size, file name and tone. Each model completed all seven requests with new timing, all 17 movements and the intended camera behavior. Four cameras were fixed and three moved. Each set contained 718 checked frames and no repeated neighbors. The two sets of MP4s matched exactly. These are additional variations of the known inputs.
-
-**Finding a named subject.** A set of 87 requests was recorded before revising the selector. The development subset had eight present subjects and sixteen missing ones. The comparison subset had seven present and 56 absent. For the latter the previous selector found 6/7 present targets and paused for 19/56 missing ones. The revised selector found 7/7 and paused for 56/56. It also handled all 24 development requests. We inspected intermediate failures and changed the rules, so these are regression results. Prior image analysis was available to both versions. A fresh query began without the answers to other queries.
-
-**Mixed requests and recovery.** Starting from a still, each small model made seven movies with newly worded subject requests. All 14 matched direct execution. With a second, absent subject in each request, all 14 tests kept the confirmed motions and asked about the missing subject. No partial movie was produced. The mixed requests reused the initial analysis without choices. A separate case tested the [interactive handoff](gaussian-splat-studio/references/workflow.md#answer-a-review). Choosing one region preserved the other two movements and the original timing and locked camera, then produced a checked 96-frame clip. The browser page was tested on desktop and phone layouts.
-
-**Robustness.** The final development run matched all 29 requested actions on the 11 original stills. Automatic mode returned object animation for each of the 11 with no movement directions. All 22 movies decoded to 96 frames with zero repeated neighbors. The automatic choices had no aesthetic answer key. A separate planning test used four transformed versions of every input, with transformed reference masks and adjusted wording. It matched all requested actions on 42/44 jobs, including 28/28 on the comparison subset. One compressed input led to a different water mask. One slightly rotated input stopped for review. These tests probe changes to the same underlying artworks.
+The [release measurements](BENCHMARKS.md) describe the real-image checks separately. For a new shot, test more than one phase count and include protected parts. A periodic motion can alias at one sample rate. On a moving camera, compare contact points in world coordinates. The source-view motion mask and brightness ratios apply only to aligned views.
 
 **What still needs inspection.** Review a motion sheet at full size. Verify that the right object moves, that contact points stay put and that inferred fill and moving edges are convincing. Watch a loop across the seam. Decoding every frame checks the file and timing. It cannot judge artistic intent.
 

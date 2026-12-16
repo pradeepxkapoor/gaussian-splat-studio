@@ -170,7 +170,8 @@ class Player:
     """Only transform bound marks. Evaluate every frame from rest and keep the PLY immutable."""
 
     @torch.no_grad()
-    def __init__(self, folder, *, check=True):
+    def __init__(self, folder, *, check=True, device="cpu"):
+        self.device = device
         self.folder = Path(folder)
         self.info = get(self.folder / "motion.json")
         if self.info.get("version") != 1:
@@ -286,6 +287,24 @@ class Player:
         if mask:
             opts["sh"] = torch.full_like(self.sh, 0.5 / DC)
             bg = [0.0, 0.0, 0.0]
+        if opts["sh"].shape[1] == 1:
+            # Single-view takes use diffuse DC colors. Preserve any radiance
+            # above one until after compositing, exactly as in splats.render.
+            from raster import draw
+
+            rgb = (0.5 + DC * opts["sh"][:, 0]).clamp_min(0)
+            field = (*pose, rgb, opts["alpha"][:, 0].sigmoid())
+            return pixels(
+                draw(
+                    tuple(v.detach().numpy() for v in field),
+                    cam,
+                    bg,
+                    blur=self.cfg["blur"],
+                    device=self.device,
+                )
+            )
+        if self.device != "cpu":
+            raise ValueError("Use CPU for spherical harmonics")
         return pixels(render(self.c, cam, bg, pose=pose, blur=self.cfg["blur"], **opts))
 
     def span(self, index):

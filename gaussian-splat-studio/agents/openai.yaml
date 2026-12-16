@@ -1,4 +1,4 @@
 interface:
   display_name: "Gaussian Splat Studio"
-  short_description: "Build and animate editable Gaussian scenes on CPU"
+  short_description: "Build, train and animate editable 3D Gaussian splats"
   default_prompt: "Use $gaussian-splat-studio to turn my image into an editable Gaussian scene and a verified seamless animation."
