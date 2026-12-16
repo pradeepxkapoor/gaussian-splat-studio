@@ -117,6 +117,28 @@ def review(record, check_code):
     )
 
 
+def invocations(records, calls):
+    by_id = {row["id"]: row for row in records["scenes"]}
+    require([s["id"] for s in calls["scenes"]] == [7, 11], "two repeated calls")
+    total = calls["codex_two_job_prep_and_helper_output"]
+    print("\nOutput on the invocation step (Qwen 0.5B, Qwen 1.5B, Codex)")
+    for example in calls["scenes"]:
+        row = by_id[example["id"]]
+        step = example["call_output"]
+        require(
+            example["codex_repeat_hashes"] == row["runs"][2]["hashes"], "repeat hashes"
+        )
+        for run in row["runs"][:2]:
+            size = run["model"]
+            after = example["qwen_after_call_output"][size]
+            require(step[size] + after == run["tokens"]["output"], "output counts")
+        total += step["codex"]
+        print(
+            f"Image {row['id']:02d}   {step['0.5B']}, {step['1.5B']}, {step['codex']}"
+        )
+    print(f"Codex including the separate two-job setup step   {total:,} output tokens")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -126,4 +148,6 @@ if __name__ == "__main__":
     )
     args = parser.parse_args()
     plan(read("planning.json"))
-    review(read("miniatures.json"), args.check_code)
+    records = read("miniatures.json")
+    review(records, args.check_code)
+    invocations(records, read("invocations.json"))

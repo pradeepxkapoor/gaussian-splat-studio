@@ -2,7 +2,7 @@
 
 A local Qwen2.5 0.5B Instruct model made one tool call per prepared job. On 12 new miniature images, the resulting Gaussian PLYs and MP4s matched both Qwen2.5 1.5B Instruct and a direct Studio run byte for byte. **Eight animations moved the right parts.** All three routes reproduced the same four mistakes.
 
-Studio built the geometry, selected parts, planned movement, rendered and checked the movie. The language models started the prepared jobs. The tests compare ways to use this tool. They do not establish that a small model can independently match a frontier model at animation. We did not run an Opus or Astra comparison.
+Studio built the geometry, selected parts, planned movement, rendered and checked the movie. Qwen called a prepared tool through OpenCode. A Codex session labeled `gpt-6.3-astra` launched the direct Studio runs. This shows that different agents can obtain the same result with a shared engine. It does not establish that a small model can independently match a frontier model at animation. We did not test Opus.
 
 ## Twelve new images, three ways to run each
 
@@ -21,6 +21,21 @@ We also ran `studio.py run` without a language model on fresh folders with the s
 The 0.5B model generated 204 output tokens over 12 jobs, exactly **17 per job**. Total tokens including input and cached reads were 17,693. The 1.5B model generated 313 with 17,861 total. These numbers exclude the vision models and CPU renderer. The same job can run directly with zero language model tokens.
 
 Visual review was a project judgment against the requests. The automatic checks look for valid files, motion and loop continuity. They cannot tell whether the wrong object spins. A separately rebuilt Ferris wheel with a new rig and hinged cabins was excluded from the score. A single image provides estimated depth, with limited evidence for hidden surfaces.
+
+## How much text did the agents generate?
+
+For two examples we also measured individual calls from the Codex session on the [public implementation](https://github.com/pradeepxkapoor/gaussian-splat-studio/tree/77922a8182c51e53b2f6cb4fee396cde72b55457). Both repeated renders began with fresh input folders. All six output hashes for each matched the three earlier runs.
+
+| Scene | Gaussians | Qwen 0.5B | Qwen 1.5B | Codex |
+| --- | ---: | ---: | ---: | ---: |
+| Snowy train, image 07 | 271,705 | 16 | 16 | 33 |
+| Jungle waterfall, image 11 | 270,705 | 16 | 16 | 63 |
+
+These are **output tokens on the step that called the tool**, from each client's usage records. OpenCode logged another 1 and 10 tokens respectively after the tool returned. Hence the 17 and 26 full-exchange output counts for these examples. The table excludes inputs, cached context, setup, subsequent replies and visual review.
+
+There is real preparation overhead. The Codex step that prepared the two fresh folders and a reusable command helper used 952 output tokens. Including that step gives 1,048 generated tokens for those three steps. The earlier, separate step writing and launching the twelve-job batch script used 780 output tokens. These figures omit other development and analysis work. The Qwen runs also required a preconfigured launcher and prepared inputs.
+
+The Codex session had a long cached context and used a command helper. OpenCode used a different tokenizer and a dedicated tool with empty arguments. These numbers describe the interfaces used here. They cannot establish relative model cost or rank model efficiency. No language model inference runs inside the direct renderer.
 
 ## Before and after delegating motion planning
 
@@ -43,6 +58,7 @@ A hit requires the right region ID and motion. With the original wording all sev
 Run `python tools/check_evidence.py` from the repository root. It uses the standard library to recompute counts and compare recorded digests. Add `--check-code` on the release checkout to compare the stored implementation fingerprints with local files. Source text uses LF for comparison. Later edits to the renderer or adapters can change the result.
 
 - [Miniature job records](docs/evidence/miniatures.json) include per-run hashes, token counts, settings and visual notes.
+- [Call records](docs/evidence/invocations.json) include the output counts and independent Codex repeat hashes for the train and waterfall.
 - [Planning records](docs/evidence/planning.json) include the prompts, responses, parsed choices, references and token counts. Full tool exchanges have their own token totals.
 - [Testing details](TESTING.md) cover the earlier experiments and motion metric.
 
