@@ -80,6 +80,11 @@ class Studio:
         R[:, :, 2] *= np.where(np.linalg.det(R) < 0, -1, 1)[:, None]
         q = np.roll(Rotation.from_matrix(R).as_quat(), 1, axis=1)
         widths = s.clip(0.14 / self.density) * soft
+        if isinstance(colour, str):
+            code = colour.removeprefix("#")
+            if len(code) != 6 or not all(c in "0123456789aAbBcCdDeEfF" for c in code):
+                raise ValueError("Expected #RRGGBB or numeric RGB")
+            colour = np.array(list(bytes.fromhex(code))) / 255.0
         rgb = colour(u, v, p, n) if callable(colour) else np.asarray(colour)
         key = np.maximum(0.0, n @ unit(np.array([-0.54, 0.9, 0.48])))
         rim = np.maximum(0.0, n @ unit(np.array([0.6, 0.2, -0.65])))
@@ -92,8 +97,18 @@ class Studio:
         )
         k = bind(u, v) if callable(bind) else bind
         a, b, t = k if isinstance(k, tuple) else (k, 0, 0.0)
-        ids = np.broadcast_to(np.int32([a, b]), (len(p), 2))
+        ids = np.stack([np.broadcast_to(x, u.shape) for x in (a, b)], 1)
+        if (
+            not np.isfinite(ids).all()
+            or np.any(ids != np.floor(ids))
+            or np.any(ids < 0)
+            or np.any(ids > len(self.joints))
+        ):
+            raise ValueError("Bindings must refer to world 0 or an existing joint")
+        ids = ids.astype("i")
         second = np.broadcast_to(t, u.shape)
+        if not np.isfinite(second).all() or np.any((second < 0) | (second > 1)):
+            raise ValueError("Binding weights must fall in [0,1]")
         weights = np.stack([1 - second, second], 1)
         self.chunks.append((p, widths, q, rgb, np.full((len(p), 1), opacity), ids, weights))
 

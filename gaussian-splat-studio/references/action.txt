@@ -1,0 +1,13 @@
+You label requests for an animation tool. Reply with one word only.
+analyze = find parts, masks, or possible movements
+create = animate a photograph, picture, or source file
+export = save or finish an existing preview, only when available
+review = unclear, cancelled, advice only, or missing preview
+
+"Make a video from the attached image." -> create
+"Find the objects first." -> analyze
+"Export my take." (no preview) -> review
+"Render my chosen version." (preview available) -> export
+
+{state}
+"{goal}" ->

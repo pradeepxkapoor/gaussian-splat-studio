@@ -1,0 +1,257 @@
+<!doctype html>
+<!-- Gaussian Splat Studio review -->
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'">
+<title>Choose the moving parts · Gaussian Splat Studio</title>
+<style>
+:root{color-scheme:dark;--bg:#101413;--paper:#191e1c;--ink:#f5f3e9;--sub:#aeb8b2;--line:#34433a;--mint:#adf0ce;--gold:#ffcca0;--mono:'Cascadia Mono',Consolas,monospace}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 'Segoe UI',Arial,sans-serif;margin:0}
+main{max-width:1410px;margin:auto;padding:0 clamp(16px,4vw,68px) 32px}
+header,.row,footer,.paired,.pills{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header,footer{padding:18px 0;border-bottom:1px solid var(--line)}
+header b{font-weight:600}
+.logo{display:inline-block;vertical-align:middle;margin-right:12px;width:22px;height:22px;transform:rotate(-22deg);border:2px solid var(--mint);border-radius:50% 28%;box-shadow:inset -6px 0 var(--mint)}
+.micro,footer{font:12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--sub)}
+.mint{color:var(--mint)}
+h1,h2,p{margin:0}
+h1{font:clamp(34px,4.1vw,57px)/1.06 Georgia,serif;letter-spacing:-.035em;margin:10px 0 18px}
+h2{font:normal clamp(20px,1.9vw,26px)/1.23 Georgia,serif;overflow-wrap:anywhere;white-space:pre-wrap}
+small,.note{color:var(--sub);font-size:14px}
+button,select{font:inherit;font-size:14px;border:1px solid #405047;background:var(--paper);color:inherit;padding:9px 13px;border-radius:5px;max-width:100%;cursor:pointer}
+select{width:100%;margin:5px 0 10px}
+button:not(:disabled):hover,select:hover{border-color:var(--mint)}
+button[aria-pressed=true],.primary:not(:disabled){color:#102018;background:var(--mint);border-color:var(--mint)}
+button:disabled,select:disabled{opacity:.57;cursor:default}
+:focus-visible{outline:2px solid var(--mint);outline-offset:4px}
+[hidden]{display:none!important}
+.layout{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(340px,1fr);gap:clamp(30px,4vw,70px);align-items:start;margin:30px 0}
+.scene{position:sticky;top:15px}
+canvas{width:100%;display:block;max-height:71vh;object-fit:contain;background:#080b09;cursor:crosshair;border-radius:5px;touch-action:manipulation}
+#target{margin:10px 0 6px;font-size:14px;overflow-wrap:anywhere}
+#toggle{padding:6px 11px}
+#info,#status{min-height:1.6em;color:var(--sub);overflow-wrap:anywhere}
+#status{font-size:14px;padding-top:8px}
+#slots,.pills{justify-content:flex-start;gap:7px}
+#slots{margin-bottom:12px}
+#slots button,.pills button{font:13px var(--mono);padding:7px 11px}
+#suggestions{margin:13px 0}
+#suggestions:empty{margin:0}
+#explain{margin:9px 0 16px}
+label{display:block;margin-top:8px;color:var(--sub);font-size:14px;min-width:0}
+label select{color:var(--ink);height:42px;text-overflow:ellipsis}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:7px}
+.rule{border-top:1px solid var(--line);margin-top:21px;padding-top:15px}
+#kept ul{padding-left:0;list-style:none;margin:8px 0}
+#kept li{margin:6px 0;font-size:14px;overflow-wrap:anywhere}
+#kept span{font:13px var(--mono);color:var(--mint);margin-right:9px}
+#steps{color:var(--sub);margin:8px 0 10px;max-width:57ch;font-size:14px}
+#hold[aria-pressed=true]{background:var(--gold);border-color:var(--gold)}
+pre{font:13px/1.6 var(--mono);overflow-wrap:anywhere;white-space:pre-wrap;background:#080b09;padding:12px;color:var(--mint);border-radius:4px;user-select:all}
+footer{border-top:1px solid var(--line);border-bottom:0}
+@media(max-width:780px){.layout{grid-template-columns:minmax(0,1fr);gap:20px;margin:18px 0}.scene{position:static}canvas{max-height:44vh}h1{font-size:35px;margin:4px 0 13px}.note,small{font-size:13px}header{padding:13px 0}.micro,footer{font-size:11px}#info{font-size:13px}button{padding:9px 10px}#slots{margin-bottom:9px}}
+</style></head>
+<body>
+<main>
+<header><b><span class="logo" aria-hidden="true"></span>Gaussian Splat Studio</b><span class="micro" id="session">Local review</span></header>
+<div class="layout">
+<section class="scene" aria-label="Mask preview">
+<canvas id="picture" role="img" aria-label="Source still. To inspect a numbered outline, use the part menu or click the subject."></canvas>
+<div id="target" class="row"><strong id="name">Loading outlines…</strong><button id="toggle" disabled>Hide outline</button></div>
+<p id="info" class="note">Click a subject or choose a part from the menu. Click again to cycle through overlapping outlines.</p>
+</section>
+<section>
+<div class="row"><span class="micro mint" id="phase">Waiting for your choice</span><span class="micro" id="progress"></span></div>
+<h1>Which part moves?</h1>
+<div id="slots" class="pills" role="group" aria-label="Open questions"></div>
+<h2 id="question"></h2>
+<p id="explain" class="note"></p>
+<div id="suggestions" class="pills" role="group" aria-label="Suggested parts"></div>
+<label>Part<select id="part" disabled></select></label>
+<label>Motion<select id="kind" disabled></select></label>
+<div class="actions">
+<button class="primary" id="save" disabled>Confirm choice</button>
+<button id="hold" aria-pressed="false" disabled>No match</button>
+<button id="clear" disabled>Clear</button>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<div class="rule" id="kept" hidden><div class="micro">Already selected</div><ul></ul></div>
+<div class="rule">
+<div id="outtitle" class="micro">Resume in Studio</div>
+<p id="steps">Choose a part and motion for every open question. Nothing will run from this page.</p>
+<pre id="answers" hidden></pre>
+<div id="copybar" class="actions" hidden><button class="primary" id="command">Copy command</button><button id="copy">Copy answers</button></div>
+<details id="terminal" hidden><summary>Inspect command</summary><pre id="line"></pre></details>
+</div>
+</section>
+</div>
+<footer><span>Private local file &nbsp; / &nbsp; Includes the still and request</span><span>Edits stay in this tab</span></footer>
+</main>
+<script>
+'use strict';
+const data=/*REVIEW*/{};
+const $=id=>document.getElementById(id);
+const put=(id,s)=>{$(id).textContent=s};
+const show=(id,value)=>{$(id).hidden=!value};
+const button=(parent,title,fn)=>{
+ const e=document.createElement('button'); e.type='button';e.textContent=title;e.onclick=fn;$(parent).append(e);return e;
+};
+const canvas=$('picture'),g=canvas.getContext('2d');
+const image=src=>new Promise((resolve,reject)=>{
+ const e=new Image();e.onload=()=>resolve(e);e.onerror=reject;e.src=src;
+});
+let still,mode=0,current=0,visible=true,dirty=false,previous=[];
+const part=$('part'),kind=$('kind'),choices=new Map(),holds=new Set();
+const lookup=n=>data.parts.find(p=>p.id===n);
+const q=()=>data.questions[current];
+const selected=()=>lookup(Number(part.value));
+const locked=id=>data.kept.some(k=>k.id===id)||[...choices].some(([n,c])=>n!==q().slot&&c.id===id);
+function draw(){
+ const p=selected();
+ canvas.width=still.width;canvas.height=still.height;g.drawImage(still,0,0);
+ if(p&&visible){
+  g.fillStyle='rgba(3,8,7,.50)';g.fillRect(0,0,canvas.width,canvas.height);
+  g.drawImage(p.overlay,p.x,p.y);
+ }
+ $('toggle').disabled=!p;
+ put('toggle',visible?'Hide outline':'Show outline');
+ put('name',p?'#'+p.id+' · '+p.name+' · '+(100*p.area/(canvas.width*canvas.height)).toFixed(1)+'%':'Original still');
+ canvas.setAttribute('aria-label',p?'Selected region '+p.id+', '+p.name:'Original still');
+}
+function active(){
+ const p=selected();
+ $('save').disabled=!(p&&kind.value&&!locked(p.id));
+ $('clear').disabled=!p&&!kind.value&&!holds.has(q().slot)&&!choices.has(q().slot);
+ $('hold').setAttribute('aria-pressed',String(holds.has(q().slot)));
+ for(const b of $('suggestions').children)b.setAttribute('aria-pressed',String(b.dataset.id===part.value));
+ draw();
+}
+function update(){
+ const done=choices.size;
+ put('progress',done+' of '+data.questions.length+' confirmed');
+ $('slots').replaceChildren();
+ data.questions.forEach((item,n)=>{
+  const tag=choices.has(item.slot)?' ✓':(holds.has(item.slot)?' · on hold':'');
+  const b=button('slots','Slot '+item.slot+tag,()=>load(n));
+  b.setAttribute('aria-pressed',String(current===n));
+ });
+ const ready=done===data.questions.length&&!dirty;
+ put('phase',ready?'Ready to resume':(holds.size?'On hold':'Waiting for your choice'));
+ put('save',choices.has(q().slot)?'Choice confirmed':'Confirm choice');
+ if(choices.has(q().slot))$('save').disabled=true;
+ show('copybar',ready);show('answers',ready);show('terminal',ready&&data.prefix);
+ $('command').hidden=!data.prefix;
+ $('terminal').open=false;
+ put('answers','');put('line','');
+ put('command','Copy command');put('copy','Copy answers');
+ if(ready){
+   const line=data.questions.map(i=>{const c=choices.get(i.slot);return i.slot+'='+c.id+':'+c.motion}).join(',');
+   put('answers',line);
+   if(data.prefix)put('line',data.prefix+" '"+line+"' --review-id "+data.token+(data.task==='create'?' --finish':''));
+   put('steps',data.prefix?'Run the command in the same '+data.shell+' directory where you started the job. Studio checks the review ID before continuing.':'Return these answers and review ID '+data.token+' to the agent. Studio will verify the job before continuing.');
+ }else if(holds.size)put('steps','No match keeps the job paused. Correct the original request or provide a missing mask, then run a new review. Nothing is silently dropped.');
+ else put('steps','Confirm a part and motion for every open question. Nothing will run from this page.');
+}
+function select(id,suggested){
+ const p=lookup(id);
+ if(p&&locked(id)){put('status','This part already has a motion. Select another outline.');return}
+ part.value=p?String(id):'';
+ const first=(q().choices||[]).find(c=>c.id===id);
+ kind.value=suggested||first?.motion||'';
+ visible=true;
+ dirty=true;
+ holds.delete(q().slot);choices.delete(q().slot);
+ put('status',p?'Check the highlighted outline before confirming.':'Choose a part.');
+ active();update();
+}
+function load(index){
+ current=index;visible=true;dirty=false;previous=[];
+ const item=q(),answer=choices.get(item.slot),suggest=item.choices||[];
+ put('question',item.request);
+ put('explain',item.reason||(!suggest.length?'Studio found no confident match. If the subject is missing, choose No match.':'Inspect the suggested outlines, or use the menu to choose a different part.'));
+ part.replaceChildren(new Option('Select an outline',''));
+ for(const p of data.parts){
+  const unavailable=locked(p.id);
+  const o=new Option('#'+p.id+' · '+p.name+(unavailable?' (in use)':''),String(p.id));o.disabled=unavailable;part.add(o)
+ }
+ $('suggestions').replaceChildren();
+ for(const c of suggest){
+  const b=button('suggestions','#'+c.id+' · '+c.motion,()=>select(c.id,c.motion));b.dataset.id=String(c.id);b.disabled=locked(c.id);
+ }
+ part.value=answer?String(answer.id):'';kind.value=answer?.motion||'';
+ put('status',answer?'Confirmed. Change the selection to revise it.':(holds.has(item.slot)?'On hold. No object was substituted.':''));
+ active();update();
+}
+async function copy(which,where){
+ const value=$(which).textContent;if(!value)return;
+ try{await navigator.clipboard.writeText(value);if(value===$(which).textContent)put(where,'Copied')}
+ catch{
+  if(which==='line')$('terminal').open=true;
+  const r=document.createRange(),sel=window.getSelection();r.selectNodeContents($(which));sel.removeAllRanges();sel.addRange(r);put(where,'Selected');
+ }
+}
+function hit(e){
+ const r=canvas.getBoundingClientRect(),scale=Math.min(r.width/still.width,r.height/still.height);
+ const x=Math.floor((e.clientX-r.left-(r.width-still.width*scale)/2)/scale);
+ const y=Math.floor((e.clientY-r.top-(r.height-still.height*scale)/2)/scale);
+ const found=data.parts.filter(p=>{
+  const a=x-p.x,b=y-p.y;
+  return !locked(p.id)&&a>=0&&a<p.overlay.width&&b>=0&&b<p.overlay.height&&p.alpha[4*(a+b*p.overlay.width)+3]>0
+ }).sort((a,b)=>a.area-b.area).map(p=>p.id);
+ if(!found.length){previous=[];put('status','No available outline here. Try the menu or choose No match.');return}
+ if(previous.join(',')===found.join(','))mode=(mode+1)%found.length;
+ else mode=0;
+ previous=found;
+ select(found[mode]);if(found.length>1)put('status','Outline '+(mode+1)+' of '+found.length+' here. Click again to cycle.');
+}
+async function start(){
+ still=await image(data.original);
+ await Promise.all(data.parts.map(async p=>{
+  const layer=await image(p.pixels);
+  const tmp=document.createElement('canvas');tmp.width=layer.width;tmp.height=layer.height;
+  const ctx=tmp.getContext('2d');ctx.drawImage(layer,0,0);
+  const pic=ctx.getImageData(0,0,tmp.width,tmp.height),a=pic.data;
+  const original=document.createElement('canvas');original.width=tmp.width;original.height=tmp.height;
+  const other=original.getContext('2d');other.drawImage(still,-p.x,-p.y);
+  const src=other.getImageData(0,0,tmp.width,tmp.height).data;
+  for(let i=0;i<a.length;i+=4){
+    const x=(i/4)%tmp.width,w=tmp.width*4;
+    if(a[i]===0){a[i+3]=0;continue}
+    const edge=!x||x===tmp.width-1||i<w||i>=a.length-w||!a[i-1]||!a[i+4]||!a[i-w+3]||!a[i+w];
+    const f=edge?0:.64;
+    a[i]=src[i]*f+134*(1-f);a[i+1]=src[i+1]*f+255*(1-f);a[i+2]=src[i+2]*f+183*(1-f);a[i+3]=255;
+  }
+  ctx.putImageData(pic,0,0);p.alpha=a;p.overlay=tmp;
+ }));
+ put('session','Review '+data.token);
+ if(data.kept.length){
+  show('kept',true);
+  for(const c of data.kept){
+    const li=document.createElement('li'),num=document.createElement('span');
+    num.textContent='#'+c.id+' · '+c.motion;li.append(num,document.createTextNode(c.request));$('kept').querySelector('ul').append(li);
+  }
+ }
+ part.disabled=kind.disabled=$('hold').disabled=false;
+ kind.add(new Option('Choose a motion',''));
+ for(const k of data.kinds)kind.add(new Option(k,k));
+ part.onchange=()=>select(Number(part.value));
+ kind.onchange=()=>{choices.delete(q().slot);holds.delete(q().slot);dirty=true;put('status','Confirm the new choice.');active();update()};
+ $('toggle').onclick=()=>{visible=!visible;draw()};
+ $('clear').onclick=()=>{choices.delete(q().slot);holds.delete(q().slot);load(current)};
+ $('hold').onclick=()=>{choices.delete(q().slot);holds.add(q().slot);load(current)};
+ $('save').onclick=()=>{
+  const p=selected();
+  if(!p||locked(p.id)||!data.kinds.includes(kind.value))return;
+  choices.set(q().slot,{id:p.id,motion:kind.value});holds.delete(q().slot);
+  const next=data.questions.findIndex(s=>!choices.has(s.slot)&&!holds.has(s.slot));
+  load(next<0?current:next);
+ };
+ canvas.onclick=hit;
+ $('copy').onclick=()=>copy('answers','copy');$('command').onclick=()=>copy('line','command');
+ load(0);
+}
+start().catch(()=>{put('name','Could not load the local masks.');put('status','Rebuild the review page or use the numbered sheet.')});
+</script>
+</body></html>

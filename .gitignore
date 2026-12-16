@@ -1,7 +1,11 @@
 # Local tools and installed skills
 .venv/
+.studio-env/
 venv/
 .agents/
+.opencode/
+opencode/local/
+*.gguf
 .gs-cache/
 .gs-*/
 __pycache__/
@@ -13,6 +17,22 @@ __pycache__/
 Thumbs.db
 .env*
 .cache/
+# Local Studio projects can contain the original image and private instructions.
+jobs/
+run/
+loop-*/
+request.txt
+studio.json
+review-*.html
+opencode.json
+opencode.jsonc
+input.png
+input.jpg
+input.jpeg
+input.webp
+input.bmp
+input.tif
+input.tiff
 runs/
 results/
 captures/
@@ -27,6 +47,7 @@ models/
 *.safetensors
 *.npy
 *.npz
+!gaussian-splat-studio/scripts/repair.npz
 *.mp4
 !docs/sunseed.mp4
 *.mov

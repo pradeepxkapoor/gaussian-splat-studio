@@ -19,6 +19,7 @@ class Joint:
     turns: int = 0
     travel: tuple = (0.0, 0.0, 0.0)  # translation amplitude
     bias: float = 0.0
+    rest_at_zero: bool = False
 
     def matrix(self, phase):
         if not float(self.cycles).is_integer() or not float(self.turns).is_integer():
@@ -28,6 +29,8 @@ class Joint:
             raise ValueError("A joint axis must be nonzero")
         t = 2 * math.pi * (phase % 1.0)
         k = math.sin(t * self.cycles + self.phase)
+        if self.rest_at_zero:
+            k -= math.sin(self.phase)
         angle = t * self.turns + math.radians(self.bias + self.swing * k)
         R = Rotation.from_rotvec(angle * u / np.linalg.norm(u)).as_matrix()
         M = np.eye(4)
@@ -81,4 +84,10 @@ def snapshot(cloud, pose):
     U, S, _ = np.linalg.svd(factors.detach().numpy().astype(float))
     U[:, :, 2] *= np.where(np.linalg.det(U) < 0, -1.0, 1.0)[:, None]
     q = np.roll(Rotation.from_matrix(U).as_quat(), 1, axis=1)
-    return Cloud(xyz, np.log(S.clip(1e-9)).astype("f"), q.astype("f"), cloud.alpha, cloud.sh)
+    return Cloud(
+        xyz.clone(),
+        np.log(S.clip(1e-9)).astype("f"),
+        q.astype("f"),
+        cloud.alpha.clone(),
+        cloud.sh.clone(),
+    )

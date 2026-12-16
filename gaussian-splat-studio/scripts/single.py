@@ -96,7 +96,7 @@ def _local_axis(x, axis):
     return np.where(np.abs(a) < np.abs(b), a, b)
 
 
-def _seed(world, z, rgb, n, rng, cam):
+def _seed(world, z, rgb, n, rng, cam, *, return_pixels=False):
     # A stratified sample and local foreshortening-aware tangent frames.
     h, w = z.shape
     step = max(1.0, np.sqrt(w * h / n))
@@ -119,7 +119,8 @@ def _seed(world, z, rgb, n, rng, cam):
     R, S, _ = np.linalg.svd(B)
     R[:, :, 2] *= np.where(np.linalg.det(R) < 0, -1.0, 1.0)[:, None]
     q = np.roll(Rotation.from_matrix(R).as_quat(), 1, axis=1)
-    return Cloud.rgb(world[y, x], S * factor * step * 0.68, rgb[y, x], 0.83, q, 0)
+    cloud = Cloud.rgb(world[y, x], S * factor * step * 0.68, rgb[y, x], 0.83, q, 0)
+    return (cloud, (y * w + x).astype("i")) if return_pixels else cloud
 
 
 def backing(cam, z, rgb, reach, step):
@@ -169,7 +170,10 @@ def single_view(source, depth, out, n=24000, size=448, seed=37, relief=0.72, ang
     front = source_camera(w, h)
     y, x = np.indices((h, w))
     world = front.unproject(np.stack([x + 0.5, y + 0.5], 2), z)
-    samples = _seed(world, z, rgb, n, np.random.default_rng(seed), front)
+    samples, addresses = _seed(
+        world, z, rgb, n, np.random.default_rng(seed), front, return_pixels=True
+    )
+    np.save(dest / "seed-pixels.npy", addresses)
     support = backing(front, z, rgb, round(2 + angle * max(w, h) / 145), 2) if fill else None
     anchor = View(front, torch.from_numpy(rgb), None, None, "source.png")
     views = [anchor, anchor, anchor]

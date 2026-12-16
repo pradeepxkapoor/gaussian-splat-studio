@@ -17,6 +17,9 @@ def native(path):
 
 def configure():
     """Call before importing native libraries. No device or global OS configuration."""
+    count = int(os.environ.get("GS_THREADS", "4"))
+    if not 1 <= count <= 64:
+        raise ValueError("GS_THREADS must be 1 through 64")
     for key in (
         "NUMBA_NUM_THREADS",
         "OMP_NUM_THREADS",
@@ -24,7 +27,10 @@ def configure():
         "OPENBLAS_NUM_THREADS",
         "VECLIB_MAXIMUM_THREADS",
     ):
-        os.environ.setdefault(key, "4")
+        if "GS_THREADS" in os.environ:
+            os.environ[key] = str(count)
+        else:
+            os.environ.setdefault(key, str(count))
     if sys.platform == "darwin":
         # The built-in worker pool does not require a separate OpenMP installation.
         os.environ.setdefault("NUMBA_THREADING_LAYER", "workqueue")

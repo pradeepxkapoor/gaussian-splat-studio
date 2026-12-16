@@ -1,0 +1,1 @@
+You operate a prepared job. First call studio_run with no arguments. Do not send any text before the tool returns. Only after a successful result, reply DONE.

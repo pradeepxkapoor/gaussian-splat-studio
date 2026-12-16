@@ -198,7 +198,9 @@ class Cloud(torch.nn.Module):
         return f @ f.transpose(1, 2)
 
 
-def project(cloud, camera, *, blur=0.3, compensate=False, degree=None, pose=None):
+def project(
+    cloud, camera, *, blur=0.3, compensate=False, degree=None, pose=None, sh=None, alpha=None
+):
     """Compute mean and inverse screen covariance. blur is variance in pixels².
     Optional pose is (world centres, deformed 3 x 3 covariance factors).
     """
@@ -230,15 +232,19 @@ def project(cloud, camera, *, blur=0.3, compensate=False, degree=None, pose=None
     xx, yy = xx + blur, yy + blur
     det = (xx * yy - xy.square()).clamp_min(1e-14)
     conic = torch.stack((yy / det, -xy / det, xx / det), -1)
-    opacity = cloud.alpha[:, 0].sigmoid() * valid.to(xyz.dtype)
+    alpha = cloud.alpha if alpha is None else alpha
+    sh = cloud.sh if sh is None else sh
+    if alpha.shape != cloud.alpha.shape or sh.shape != cloud.sh.shape:
+        raise ValueError("Override arrays must match the field")
+    opacity = alpha[:, 0].sigmoid() * valid.to(xyz.dtype)
     if compensate:
         opacity = opacity * (det0.clamp_min(1e-15) / det).clamp(max=1).sqrt()
     k = cloud.degree if degree is None else min(degree, cloud.degree)
     if k == 0:
-        rgb = 0.5 + DC * cloud.sh[:, 0]
+        rgb = 0.5 + DC * sh[:, 0]
     else:
         basis = sh_basis(d, k)
-        rgb = 0.5 + (cloud.sh[:, : basis.shape[1]] * basis[..., None]).sum(1)
+        rgb = 0.5 + (sh[:, : basis.shape[1]] * basis[..., None]).sum(1)
     packed = torch.cat((uv, conic, opacity[:, None], rgb.clamp_min(0)), 1)
     return packed, z
 

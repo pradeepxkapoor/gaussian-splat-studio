@@ -14,6 +14,12 @@ import sys
 from runtime import configure, encoder
 
 configure()
+if __name__ == "__main__" and sys.argv[1:] == ["doctor"]:
+    from doctor import check
+
+    report = check()
+    print(json.dumps(report, indent=2))
+    sys.exit(0 if report["ready"] else 1)
 import numpy as np
 import torch
 from cinema import pose_at, read_camera, read_rig, save_camera, turn, turntable
@@ -45,6 +51,10 @@ def model_path(path):
     p = Path(path)
     if p.is_file():
         return p
+    if (p / "current.json").is_file():
+        from workflow import take_path
+
+        p = take_path(p, load(p / "current.json")["take"])
     for file in ("after.ply", "scene.ply"):
         if (p / file).is_file():
             return p / file
@@ -140,14 +150,20 @@ def image(a):
         a.out / "fit",
         steps=a.steps,
         seed=a.seed,
-        limit=a.limit,
+        limit=len(c) if a.fixed else a.limit,
+        refine=not a.fixed,
         anchor=0.003,
         blur=a.blur,
         strength=0.72,
         progressive=False,
         interval=max(1, a.steps // 8),
     )
+    if a.fixed:
+        addresses = np.load(a.out / "seed-pixels.npy", allow_pickle=False)
+        backing = len(b) if b is not None else 0
+        np.save(a.out / "after-pixels.npy", np.pad(addresses, (0, backing), constant_values=-1))
     result.update(
+        row_identity=a.fixed,
         after=write(final, "after"),
         seconds=log["fit_seconds"],
         warning="One real view. These are source fidelity scores only. Keep the arc small.",
@@ -158,20 +174,40 @@ def image(a):
 
 @torch.no_grad()
 def deliver(a):
-    p = model_path(a.model)
-    cloud = read_ply(p)
+    folder = a.model
+    if folder.is_dir() and (folder / "current.json").exists():
+        from workflow import take_path
+
+        folder = take_path(folder, load(folder / "current.json")["take"])
+    p = model_path(folder)
+    player = None
+    animation = p.with_name("motion.json")
+    if (
+        not a.static
+        and not a.rig
+        and p.name == "scene.ply"
+        and animation.is_file()
+        and "effects" in load(animation)
+    ):
+        from kinetics import Player
+
+        player = Player(p.parent)
+    cloud = player.c if player else read_ply(p)
     rig_path = a.rig
-    if not rig_path and a.model.is_dir() and p.name == "scene.ply":
+    if not player and not rig_path and a.model.is_dir() and p.name == "scene.ply":
         auto = p.with_name("rig.npz")
         if auto.is_file():
             rig_path = auto
     rig = read_rig(rig_path, len(cloud)) if rig_path and not a.static else None
     if a.command == "pose":
-        if rig is None:
+        if rig is None and not player:
             raise ValueError("Supply a rig or a procedural folder")
         if a.out.resolve() == p.resolve():
             raise ValueError("Save a posed snapshot under a new name")
-        write_ply(a.out, snapshot(cloud, pose_at(cloud, rig, a.phase)))
+        write_ply(
+            a.out,
+            player.snapshot(a.phase) if player else snapshot(cloud, pose_at(cloud, rig, a.phase)),
+        )
         show(dict(count=len(cloud), phase=a.phase))
         return
     cam, cfg = read_camera(a.camera or p.with_name("camera.json"))
@@ -189,6 +225,29 @@ def deliver(a):
             cx=(cam.cx - 0.5 * cam.width) * k + 0.5 * w,
             cy=cam.cy * k,
         )
+    if player:
+        if a.command == "render":
+            from PIL import Image
+
+            Image.fromarray(player.frame(a.phase, camera=cam, yaw=a.yaw, pitch=a.pitch)).save(a.out)
+            show(dict(count=len(cloud), width=w, height=h, animated=True))
+        else:
+            from cinema import encode
+
+            if a.full:
+                raise ValueError(
+                    "Single-image projects support small arcs only. Use a calibrated or procedural scene for a full orbit."
+                )
+            show(
+                encode(
+                    a.out,
+                    lambda t: player.frame(t, camera=cam, arc=a.arc, tilt=a.tilt),
+                    seconds=a.seconds,
+                    fps=a.fps,
+                    crf=a.crf,
+                )
+            )
+        return
     if a.command == "render":
         cam = turn(
             cam,
@@ -219,7 +278,7 @@ def deliver(a):
                 fps=a.fps,
                 crf=a.crf,
                 arc=arc,
-                tilt=a.tilt,
+                tilt=a.tilt or 0.0,
             )
         )
 
@@ -328,9 +387,17 @@ def starter(path):
     )
 
 
-def cli():
+def cli(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
+
+    from workflow import attach
+
+    attach(sub)
+    import jobs
+
+    jobs.attach(sub)
+    sub.add_parser("doctor", help="Check setup, dependencies and storage")
 
     def cmd(key, hint):
         return sub.add_parser(key, help=hint, description=hint)
@@ -375,6 +442,9 @@ def cli():
         p.add_argument("--blur", type=float, default=0.12, help="Added pixel variance")
         if key == "image":
             p.add_argument(
+                "--fixed", action="store_true", help="Retain Gaussian row order and count"
+            )
+            p.add_argument(
                 "--depth", required=True, help="Near-bright map, local model folder, or download"
             )
             p.add_argument("--size", type=int, default=448)
@@ -417,7 +487,7 @@ def cli():
             p.add_argument("--fps", type=int, default=24)
             p.add_argument("--seconds", type=float, default=4)
             p.add_argument("--crf", type=int, default=16)
-            p.add_argument("--tilt", type=float, default=0.0, help="Pitch amplitude in degrees")
+            p.add_argument("--tilt", type=float, help="Pitch amplitude in degrees")
             group = p.add_mutually_exclusive_group()
             group.add_argument(
                 "--arc",
@@ -430,14 +500,16 @@ def cli():
         if key == "render":
             p.add_argument("--yaw", type=float, default=0.0)
             p.add_argument("--pitch", type=float, default=0.0)
-    return parser.parse_args()
+    return parser.parse_args(argv)
 
 
 def main():
     a = cli()
-    torch.set_num_threads(min(4, torch.get_num_threads()))
+    torch.set_num_threads(min(int(os.getenv("GS_THREADS", "4")), torch.get_num_threads()))
     torch.set_num_interop_threads(1)
-    if a.command == "new":
+    if hasattr(a, "action"):
+        show(a.action(a))
+    elif a.command == "new":
         starter(a.script)
     elif a.command == "example":
         import sunseed
@@ -485,5 +557,7 @@ def main():
 if __name__ == "__main__":
     try:
         main()
-    except (ValueError, FileNotFoundError, FileExistsError, ModuleNotFoundError) as error:
+    except (ValueError, OSError, ImportError, RuntimeError) as error:
+        if hasattr(error, "report"):
+            show(error.report)
         sys.exit("Studio: " + str(error))

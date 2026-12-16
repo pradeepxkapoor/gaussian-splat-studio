@@ -47,21 +47,25 @@ def _valid(path, size, digest):
     return h.hexdigest() == digest
 
 
-def download():
-    """Verify both fresh and cached bytes. Publish each only after closing all handles."""
+def cache_dir(kind, revision):
     root = Path(os.environ.get("HF_HOME", Path(os.environ.get("GS_WORKDIR", ".")) / ".gs-cache"))
-    folder = native(root / "splat-depth" / REVISION[:12])
+    return native(root / ("splat-" + kind) / revision[:12])
+
+
+def download(model=MODEL, revision=REVISION, files=FILES, kind="depth"):
+    """Verify both fresh and cached bytes. Publish each only after closing all handles."""
+    folder = cache_dir(kind, revision)
     folder.mkdir(parents=True, exist_ok=True)
     offline = any(
         os.environ.get(k, "").upper() in {"1", "YES", "TRUE", "ON"}
         for k in ("HF_HUB_OFFLINE", "TRANSFORMERS_OFFLINE")
     )
-    for name, (size, digest) in FILES.items():
+    for name, (size, digest) in files.items():
         dest = folder / name
         if _valid(dest, size, digest):
             continue
         if offline:
-            raise FileNotFoundError("Offline mode needs a verified depth cache or local folder")
+            raise FileNotFoundError(f"Offline mode needs a verified {kind} cache or local folder")
         # Keep OS trust roots, including Windows enterprise roots. Python installers
         # on macOS may also need the CA bundle that comes with the depth dependencies.
         import certifi
@@ -69,7 +73,7 @@ def download():
         tls = ssl.create_default_context()
         tls.load_verify_locations(cafile=certifi.where())
         opener = build_opener(_PublicRedirect(), HTTPSHandler(context=tls))
-        url = f"https://huggingface.co/{MODEL}/resolve/{REVISION}/{name}"
+        url = f"https://huggingface.co/{model}/resolve/{revision}/{name}"
         with tempfile.TemporaryDirectory(dir=folder, prefix=".part-") as work:
             pending = Path(work) / name
             try:

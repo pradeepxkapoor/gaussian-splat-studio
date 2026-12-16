@@ -1,0 +1,713 @@
+{
+  "settings": {
+    "size": 512,
+    "fps": 24,
+    "seconds": 3,
+    "vision": "required"
+  },
+  "code": {
+    "gaussian-splat-studio/adapters/prepared.py": "5548ca15bc4506a6297df7d4adab75e88047e6b5139a97d84b94545932867fef",
+    "gaussian-splat-studio/adapters/review.py": "70de73769d6abec6ae137fcfbadbd81890a3098d04881de142cd743c0d95e363",
+    "gaussian-splat-studio/scripts/assembly.py": "44a8e15a9ac336a6e08629394a94403628374c9460f839042d13ccd06b40df65",
+    "gaussian-splat-studio/scripts/briefing.py": "53a734c9cdb7a3baaea41723554a1dd71b48e18c2876d98e875e6710cdd58ebd",
+    "gaussian-splat-studio/scripts/builder.py": "06218f74857891afb4388e930f648acda531e2ae39361f0ba4d06593b18247bc",
+    "gaussian-splat-studio/scripts/cinema.py": "71ed1ba2b6ad0c5c997b39410b22e8cf519feb100ec547fa42eeaa5e3912aa58",
+    "gaussian-splat-studio/scripts/data.py": "42b4bbc4fee1aaba92720cd7fc9e4557980fb5f8c41ddf893f94356bf2a395cc",
+    "gaussian-splat-studio/scripts/depth_model.py": "c21de3aa609f3064757d172c7aecf4477e05648a7b1fa99b99759ae6b6cf4dc9",
+    "gaussian-splat-studio/scripts/detect.py": "e8f75a182de9a1556816f501e171a10b2cca69bcc7e987752acd9793bfa8fa59",
+    "gaussian-splat-studio/scripts/doctor.py": "4fca3103bc11e20b2c87121d11bc6590f5598a4cad430722fdcc771dc8c3a056",
+    "gaussian-splat-studio/scripts/eclipse.py": "7066990f7248ba2f1f47027086f852a0867481cdc0beb0dd817191cef6d21eeb",
+    "gaussian-splat-studio/scripts/fit.py": "67d21be09d07c0670a96191822c58d667fe8fbdf0758f741a846579799332377",
+    "gaussian-splat-studio/scripts/framing.py": "05fb3f3ca52de71562dd931b0583bf54b81996e979813aa3243c927d87dde15b",
+    "gaussian-splat-studio/scripts/inspection.py": "2ffa511840b34643e4a441b580bc748a320d378c8b864d16c7853b5edece9634",
+    "gaussian-splat-studio/scripts/jobs.py": "b0bc39ea4b590f13439cfa5c24a6e3548b16de02ec2bb3c41ea5a470bee46e83",
+    "gaussian-splat-studio/scripts/kinetics.py": "3e5626dcf5a26b8a11f9cb851d7bafe5ead0d24e3a9a8577c9bd4d464a2498b6",
+    "gaussian-splat-studio/scripts/motion.py": "0007dea8e05b35010f2752817bcad47d6bb1b3c8635071b563821da077307a1d",
+    "gaussian-splat-studio/scripts/planning.py": "fe4d8c824f29f50cb1b43b25c57c0e8f06a81015fca2ccb32372878da003ecee",
+    "gaussian-splat-studio/scripts/plyio.py": "f54173c5ddd2451fbe98aa78c21709a1e019d15f68e7df6331dae5c2ae77b78b",
+    "gaussian-splat-studio/scripts/radial.py": "f9278028c47b33a877302b3df70d1ecf4527a95e406f7a2671b185320797a279",
+    "gaussian-splat-studio/scripts/recover.py": "dc15cd3a11ba356f40fd4608807a989ceb0e4abf33191fc8514cdd3be10e0bc6",
+    "gaussian-splat-studio/scripts/regions.py": "b8afa0978d0d416565745db47c7c0eaec0ed967ee39f3d44787012dfb5c25104",
+    "gaussian-splat-studio/scripts/repair.npz": "6ad12b3367e427ec2e751cc1e74bd2502a5670207ed4646cdc13caa88424564c",
+    "gaussian-splat-studio/scripts/repair.py": "43752f31de787213c044bbe476f08fce91d62a8972bc360cd57826e201803e46",
+    "gaussian-splat-studio/scripts/revisions.py": "1942b372da8b7a5b78b30be4ce9c976d46e8c66d0133ead1f44846466c4623a5",
+    "gaussian-splat-studio/scripts/rotors.py": "fbbf8d2e6bd20a41c30ce664050766551e3678b668812659bf5d04d8a87c195e",
+    "gaussian-splat-studio/scripts/routing.py": "fba5bac6c47eed42c085e9f0bcff27d2b7ebaaba5caa75d7efd5e9862eb01caf",
+    "gaussian-splat-studio/scripts/runtime.py": "bf3aac5cd452edb8689a69607dffae7916e2c0185930aa4b497a6311e1e88dd7",
+    "gaussian-splat-studio/scripts/scene.py": "55747025bdffc1c658aab80d26db3a57ffcc28b36e2659305b65b0a6e864b098",
+    "gaussian-splat-studio/scripts/selftest.py": "681a03ca17c1617d23fa75c35a61a1c462b8ea9e4d624b2b903e2ceb6fd94c20",
+    "gaussian-splat-studio/scripts/single.py": "5eee89bf7591702d1d2b8098239f352d64fd469130e58c444f62b5f91d9f2f37",
+    "gaussian-splat-studio/scripts/spine.py": "56c2eae3f5eb9ec108619723458573d74b6224ba3231c29d6d87be8ffaf8f624",
+    "gaussian-splat-studio/scripts/splats.py": "60673904ead103c77a1da0bdd020d8874a1d41c5a14887f1ab3e8f067f9dcbe2",
+    "gaussian-splat-studio/scripts/studio.py": "b5fb545c850f050bc999234dd2816d5c184c77f3c4a1c10666346d4f801fa5fb",
+    "gaussian-splat-studio/scripts/subjects.py": "b7a39856066d0ea10ec1a227e507df90e4000d2654f9e7fe92c8aaf1d9bffc39",
+    "gaussian-splat-studio/scripts/sunseed.py": "cc99ea30daa654566aaffcd10720122ef84560f1080d711ffe70f75a67b29283",
+    "gaussian-splat-studio/scripts/tiles.py": "269b8ce658b1f0081a4506ae86030b78285206cf9ecf166e4d0682390cced25f",
+    "gaussian-splat-studio/scripts/vision.py": "270a3f151e050a10a2763dc94f6f3b413618ed6c6156b142f7e7daed5e73e2cb",
+    "gaussian-splat-studio/scripts/workflow.py": "6e8c87b6c6c7dddf40ec20074741be681a5a0a8f6a0f3de7e1e297d97650fe61",
+    "opencode/local_job.py": "5002ec0d8dc531735ff7d1a4b17d4babf6f293d020ad1c5912466322610ac288",
+    "opencode/loop.py": "de2adf7e3eb3f8f297f827b3abad427a368dbec3da67e6aeafe86924aa00e0e0"
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "input_sha256": "accef21fdac04e41adce6f606c38cf338082d84e30b51b8ac780c84f877f6139",
+      "request": "Spin the Ferris wheel. Keep the camera still.",
+      "visual_pass": false,
+      "note": "The frame lifts and part of the rim stays behind.",
+      "runs": [
+        {
+          "model": "0.5B",
+          "calls": 1,
+          "tokens": {
+            "input": 908,
+            "output": 17,
+            "cached_read": 554
+          },
+          "hashes": {
+            "scene.ply": "13e02b68f8e1924e983e4ce626d6fc2f96cbf67ed164c9577ba89450e03b64d8",
+            "camera.json": "445f02248b7f7f0d1ea312874201c967ca17525162bfbce7128e0fa8b9c6d3c1",
+            "rig.npz": "88c27145f313f8e3be2e96ace70221e981b0a24b6aba302bef0c83470b4223a6",
+            "layers.npz": "d0459d4b551ac90faefc0bdc5a95d244225e3847972f1020226b6bbb6f9cb3b0",
+            "motion.json": "773185a29408034b3458f85ff8330ec614d1ef24e649008d6f5d987b8e5f82e3",
+            "video": "44bd21a30b80ed1159a8ef12c5b395a8f0fe2107069082873e242b2b69255341"
+          }
+        },
+        {
+          "model": "1.5B",
+          "calls": 1,
+          "tokens": {
+            "input": 923,
+            "output": 26,
+            "cached_read": 557
+          },
+          "hashes": {
+            "scene.ply": "13e02b68f8e1924e983e4ce626d6fc2f96cbf67ed164c9577ba89450e03b64d8",
+            "camera.json": "445f02248b7f7f0d1ea312874201c967ca17525162bfbce7128e0fa8b9c6d3c1",
+            "rig.npz": "88c27145f313f8e3be2e96ace70221e981b0a24b6aba302bef0c83470b4223a6",
+            "layers.npz": "d0459d4b551ac90faefc0bdc5a95d244225e3847972f1020226b6bbb6f9cb3b0",
+            "motion.json": "773185a29408034b3458f85ff8330ec614d1ef24e649008d6f5d987b8e5f82e3",
+            "video": "44bd21a30b80ed1159a8ef12c5b395a8f0fe2107069082873e242b2b69255341"
+          }
+        },
+        {
+          "model": "direct",
+          "hashes": {
+            "scene.ply": "13e02b68f8e1924e983e4ce626d6fc2f96cbf67ed164c9577ba89450e03b64d8",
+            "motion.json": "773185a29408034b3458f85ff8330ec614d1ef24e649008d6f5d987b8e5f82e3",
+            "camera.json": "445f02248b7f7f0d1ea312874201c967ca17525162bfbce7128e0fa8b9c6d3c1",
+            "rig.npz": "88c27145f313f8e3be2e96ace70221e981b0a24b6aba302bef0c83470b4223a6",
+            "layers.npz": "d0459d4b551ac90faefc0bdc5a95d244225e3847972f1020226b6bbb6f9cb3b0",
+            "video": "44bd21a30b80ed1159a8ef12c5b395a8f0fe2107069082873e242b2b69255341"
+          }
+        }
+      ],
+      "points": 463698
+    },
+    {
+      "id": 2,
+      "input_sha256": "87b62e6a47faff9e82ee64239585d77fd2339af2ad94e8c3eca01400e1c12d0c",
+      "request": "Spin the Ferris wheel. Keep the camera still.",
+      "visual_pass": false,
+      "note": "Only the hub lights turn.",
+      "runs": [
+        {
+          "model": "0.5B",
+          "calls": 1,
+          "tokens": {
+            "input": 931,
+            "output": 17,
+            "cached_read": 554
+          },
+          "hashes": {
+            "scene.ply": "5446bccc27139f00fe07ccd4eefa75ef108faa828c264abb6ca42c56233b49eb",
+            "camera.json": "3c25442dc308d5633c6093ea0aa4e8bab6008cd7937bf6c02217a491fca4a872",
+            "rig.npz": "0bbefba9bcf06b2f62e75d96ebb920ba7ed6a124d1fb357cdfa1a08805c91a4f",
+            "layers.npz": "010467afd1afe9eea6a7726af35d1284f8705e10c49ef526dd07449a176d882d",
+            "motion.json": "16abfb4981f2aafb618b251b62fd994a0ef83a6cf5789db4d2409ffc5b2b5f54",
+            "video": "b2156dd14641ed0c1e4431355d5ce3d44c299c9e751af40957baecbb811c9c31"
+          }
+        },
+        {
+          "model": "1.5B",
+          "calls": 1,
+          "tokens": {
+            "input": 934,
+            "output": 26,
+            "cached_read": 557
+          },
+          "hashes": {
+            "scene.ply": "5446bccc27139f00fe07ccd4eefa75ef108faa828c264abb6ca42c56233b49eb",
+            "camera.json": "3c25442dc308d5633c6093ea0aa4e8bab6008cd7937bf6c02217a491fca4a872",
+            "rig.npz": "0bbefba9bcf06b2f62e75d96ebb920ba7ed6a124d1fb357cdfa1a08805c91a4f",
+            "layers.npz": "010467afd1afe9eea6a7726af35d1284f8705e10c49ef526dd07449a176d882d",
+            "motion.json": "16abfb4981f2aafb618b251b62fd994a0ef83a6cf5789db4d2409ffc5b2b5f54",
+            "video": "b2156dd14641ed0c1e4431355d5ce3d44c299c9e751af40957baecbb811c9c31"
+          }
+        },
+        {
+          "model": "direct",
+          "hashes": {
+            "scene.ply": "5446bccc27139f00fe07ccd4eefa75ef108faa828c264abb6ca42c56233b49eb",
+            "motion.json": "16abfb4981f2aafb618b251b62fd994a0ef83a6cf5789db4d2409ffc5b2b5f54",
+            "camera.json": "3c25442dc308d5633c6093ea0aa4e8bab6008cd7937bf6c02217a491fca4a872",
+            "rig.npz": "0bbefba9bcf06b2f62e75d96ebb920ba7ed6a124d1fb357cdfa1a08805c91a4f",
+            "layers.npz": "010467afd1afe9eea6a7726af35d1284f8705e10c49ef526dd07449a176d882d",
+            "video": "b2156dd14641ed0c1e4431355d5ce3d44c299c9e751af40957baecbb811c9c31"
+          }
+        }
+      ],
+      "points": 269400
+    },
+    {
+      "id": 3,
+      "input_sha256": "c696899cc3494db19f3706c579ae941a71068fb057c95cc526e3089d45c92e57",
+      "request": "Spin the Ferris wheel. Keep the camera still.",
+      "visual_pass": false,
+      "note": "A tower moves with the wheel.",
+      "runs": [
+        {
+          "model": "0.5B",
+          "calls": 1,
+          "tokens": {
+            "input": 915,
+            "output": 17,
+            "cached_read": 554
+          },
+          "hashes": {
+            "scene.ply": "e92ab8685e805758a05ea03742e2d95b206af69e9e409b0404bb2717c2ae10fe",
+            "camera.json": "2add2b25f76f5053a246678b53fb2bc7272beace71dc6a7eb373be47b1ca0e3f",
+            "rig.npz": "3a2be371754af3d3f786f70415cc17f98704ac70780a688df0a58f20f7f7fe82",
+            "layers.npz": "0f7d13938d5dface8640929e28554059a355b1c91e4bf4220fedf858784b17ab",
+            "motion.json": "047cb6e5578fba748ac5ddd4532dfb4e47ca278767e7cdd8bbbacce9083fbc53",
+            "video": "f4a29719ca3d7995371e90bbc990430a5d4ef1e919bc5edae4336bcb9fe26e22"
+          }
+        },
+        {
+          "model": "1.5B",
+          "calls": 1,
+          "tokens": {
+            "input": 928,
+            "output": 26,
+            "cached_read": 555
+          },
+          "hashes": {
+            "scene.ply": "e92ab8685e805758a05ea03742e2d95b206af69e9e409b0404bb2717c2ae10fe",
+            "camera.json": "2add2b25f76f5053a246678b53fb2bc7272beace71dc6a7eb373be47b1ca0e3f",
+            "rig.npz": "3a2be371754af3d3f786f70415cc17f98704ac70780a688df0a58f20f7f7fe82",
+            "layers.npz": "0f7d13938d5dface8640929e28554059a355b1c91e4bf4220fedf858784b17ab",
+            "motion.json": "047cb6e5578fba748ac5ddd4532dfb4e47ca278767e7cdd8bbbacce9083fbc53",
+            "video": "f4a29719ca3d7995371e90bbc990430a5d4ef1e919bc5edae4336bcb9fe26e22"
+          }
+        },
+        {
+          "model": "direct",
+          "hashes": {
+            "scene.ply": "e92ab8685e805758a05ea03742e2d95b206af69e9e409b0404bb2717c2ae10fe",
+            "motion.json": "047cb6e5578fba748ac5ddd4532dfb4e47ca278767e7cdd8bbbacce9083fbc53",
+            "camera.json": "2add2b25f76f5053a246678b53fb2bc7272beace71dc6a7eb373be47b1ca0e3f",
+            "rig.npz": "3a2be371754af3d3f786f70415cc17f98704ac70780a688df0a58f20f7f7fe82",
+            "layers.npz": "0f7d13938d5dface8640929e28554059a355b1c91e4bf4220fedf858784b17ab",
+            "video": "f4a29719ca3d7995371e90bbc990430a5d4ef1e919bc5edae4336bcb9fe26e22"
+          }
+        }
+      ],
+      "points": 368328
+    },
+    {
+      "id": 4,
+      "input_sha256": "9fe3cad6a0ae7fff0a7251b86edc390593b7b9fdb84171ebae141e759ccf15fb",
+      "request": "Spin the Ferris wheel. Keep the camera still.",
+      "visual_pass": false,
+      "note": "The moving region includes the support and base.",
+      "runs": [
+        {
+          "model": "0.5B",
+          "calls": 1,
+          "tokens": {
+            "input": 923,
+            "output": 17,
+            "cached_read": 554
+          },
+          "hashes": {
+            "scene.ply": "aa5fcd2d41cfdb4b0679c35eff000aefd9272859c7cdebca51a66ad36f47f73f",
+            "camera.json": "ae3bf9f756cb76dfcea792c55159334e01626bdbcb12903f2367db1486b037e0",
+            "rig.npz": "ebf9092236b609b882991814cc7b1a0bb80b2f8bd4f032f09adf14ffcf9ad7e4",
+            "layers.npz": "715e681b560ab00c37400ec7b2ec7b36c22a375e4fca4c89f1c1fb30322605e9",
+            "motion.json": "b031a6a602d9c9e9f50f79ad7fa275aea85bb53a3844edb5a073035ff941decf",
+            "video": "ae3bf8182aa1655fd395a97b6ccb00622905001eb09714a69e7996565aabb7c8"
+          }
+        },
+        {
+          "model": "1.5B",
+          "calls": 1,
+          "tokens": {
+            "input": 913,
+            "output": 27,
+            "cached_read": 553
+          },
+          "hashes": {
+            "scene.ply": "aa5fcd2d41cfdb4b0679c35eff000aefd9272859c7cdebca51a66ad36f47f73f",
+            "camera.json": "ae3bf9f756cb76dfcea792c55159334e01626bdbcb12903f2367db1486b037e0",
+            "rig.npz": "ebf9092236b609b882991814cc7b1a0bb80b2f8bd4f032f09adf14ffcf9ad7e4",
+            "layers.npz": "715e681b560ab00c37400ec7b2ec7b36c22a375e4fca4c89f1c1fb30322605e9",
+            "motion.json": "b031a6a602d9c9e9f50f79ad7fa275aea85bb53a3844edb5a073035ff941decf",
+            "video": "ae3bf8182aa1655fd395a97b6ccb00622905001eb09714a69e7996565aabb7c8"
+          }
+        },
+        {
+          "model": "direct",
+          "hashes": {
+            "scene.ply": "aa5fcd2d41cfdb4b0679c35eff000aefd9272859c7cdebca51a66ad36f47f73f",
+            "motion.json": "b031a6a602d9c9e9f50f79ad7fa275aea85bb53a3844edb5a073035ff941decf",
+            "camera.json": "ae3bf9f756cb76dfcea792c55159334e01626bdbcb12903f2367db1486b037e0",
+            "rig.npz": "ebf9092236b609b882991814cc7b1a0bb80b2f8bd4f032f09adf14ffcf9ad7e4",
+            "layers.npz": "715e681b560ab00c37400ec7b2ec7b36c22a375e4fca4c89f1c1fb30322605e9",
+            "video": "ae3bf8182aa1655fd395a97b6ccb00622905001eb09714a69e7996565aabb7c8"
+          }
+        }
+      ],
+      "points": 407925
+    },
+    {
+      "id": 5,
+      "input_sha256": "2d54dd6219bca2d5cb0e04392d93fc25dc8b01c46f46d8886125fe2c3f5743f0",
+      "request": "Make the steam puff. Keep the camera still.",
+      "visual_pass": true,
+      "note": "Plume shifts separately from the trees.",
+      "runs": [
+        {
+          "model": "0.5B",
+          "calls": 1,
+          "tokens": {
+            "input": 910,
+            "output": 17,
+            "cached_read": 552
+          },
+          "hashes": {
+            "scene.ply": "1f4400c585d4fed194de7e49106c0cd60dd72915a4f60a8ba08609dfd381a051",
+            "camera.json": "9eeedc3861d8f5aa753ab6e92dbf6ac2ec57aeedbff8f746a68c298fb450a01a",
+            "rig.npz": "02dd4500720ec5b5432f37032f03d21f9031659352d8b2363071ec4829bfb98e",
+            "layers.npz": "57764ed65b7c94cec4f75041c1b18d9091df2d99dade68c30a3166a95f5d4bba",
+            "motion.json": "7a0d03e8d9a6b8e11e4c0516357a673a9e22c373bf6db074dd9a31674d1503dd",
+            "video": "1f9c7b5ac16faa68ce15f8249086f4cde1eb50e2776bcd0f9ed5adf3c13e0b14"
+          }
+        },
+        {
+          "model": "1.5B",
+          "calls": 1,
+          "tokens": {
+            "input": 917,
+            "output": 26,
+            "cached_read": 559
+          },
+          "hashes": {
+            "scene.ply": "1f4400c585d4fed194de7e49106c0cd60dd72915a4f60a8ba08609dfd381a051",
+            "camera.json": "9eeedc3861d8f5aa753ab6e92dbf6ac2ec57aeedbff8f746a68c298fb450a01a",
+            "rig.npz": "02dd4500720ec5b5432f37032f03d21f9031659352d8b2363071ec4829bfb98e",
+            "layers.npz": "57764ed65b7c94cec4f75041c1b18d9091df2d99dade68c30a3166a95f5d4bba",
+            "motion.json": "7a0d03e8d9a6b8e11e4c0516357a673a9e22c373bf6db074dd9a31674d1503dd",
+            "video": "1f9c7b5ac16faa68ce15f8249086f4cde1eb50e2776bcd0f9ed5adf3c13e0b14"
+          }
+        },
+        {
+          "model": "direct",
+          "hashes": {
+            "scene.ply": "1f4400c585d4fed194de7e49106c0cd60dd72915a4f60a8ba08609dfd381a051",
+            "motion.json": "7a0d03e8d9a6b8e11e4c0516357a673a9e22c373bf6db074dd9a31674d1503dd",
+            "camera.json": "9eeedc3861d8f5aa753ab6e92dbf6ac2ec57aeedbff8f746a68c298fb450a01a",
+            "rig.npz": "02dd4500720ec5b5432f37032f03d21f9031659352d8b2363071ec4829bfb98e",
+            "layers.npz": "57764ed65b7c94cec4f75041c1b18d9091df2d99dade68c30a3166a95f5d4bba",
+            "video": "1f9c7b5ac16faa68ce15f8249086f4cde1eb50e2776bcd0f9ed5adf3c13e0b14"
+          }
+        }
+      ],
+      "points": 276703
+    },
+    {
+      "id": 6,
+      "input_sha256": "398245b21aa7a56949f4d3ab40b4e80ad96e9ef85dc9c4dcaea20def7aac0c18",
+      "request": "Make the steam puff. Keep the camera still.",
+      "visual_pass": true,
+      "note": "Steam moves above the chimney.",
+      "runs": [
+        {
+          "model": "0.5B",
+          "calls": 1,
+          "tokens": {
+            "input": 888,
+            "output": 17,
+            "cached_read": 556
+          },
+          "hashes": {
+            "scene.ply": "6df46fc4a0d5f87f74102746ba52b4afa5014491c88f5b3ee7ec57ee6ef45d1d",
+            "camera.json": "d9c285963ef4b3921a67ba0ee0774eb1198fab7b62ef08d9a09fd90dee168600",
+            "rig.npz": "f65ad19e404d3c46dd0c94e9d093de9eac997e47fe31104bfb7647fdd5f8087d",
+            "layers.npz": "40e75e6eff708229343f9d03eb2a00224c597e35090e4e95e1cfe90bd5b214a6",
+            "motion.json": "ffec96a5f05c5bf3ab1d59ac0e5bd7674c99c3fee0a013cf0e1aa2fdb65a850b",
+            "video": "1692755ff7416e78c5697823cf56de07567bfa5ef7752e9184f828e9c39eaddd"
+          }
+        },
+        {
+          "model": "1.5B",
+          "calls": 1,
+          "tokens": {
+            "input": 895,
+            "output": 26,
+            "cached_read": 551
+          },
+          "hashes": {
+            "scene.ply": "6df46fc4a0d5f87f74102746ba52b4afa5014491c88f5b3ee7ec57ee6ef45d1d",
+            "camera.json": "d9c285963ef4b3921a67ba0ee0774eb1198fab7b62ef08d9a09fd90dee168600",
+            "rig.npz": "f65ad19e404d3c46dd0c94e9d093de9eac997e47fe31104bfb7647fdd5f8087d",
+            "layers.npz": "40e75e6eff708229343f9d03eb2a00224c597e35090e4e95e1cfe90bd5b214a6",
+            "motion.json": "ffec96a5f05c5bf3ab1d59ac0e5bd7674c99c3fee0a013cf0e1aa2fdb65a850b",
+            "video": "1692755ff7416e78c5697823cf56de07567bfa5ef7752e9184f828e9c39eaddd"
+          }
+        },
+        {
+          "model": "direct",
+          "hashes": {
+            "scene.ply": "6df46fc4a0d5f87f74102746ba52b4afa5014491c88f5b3ee7ec57ee6ef45d1d",
+            "motion.json": "ffec96a5f05c5bf3ab1d59ac0e5bd7674c99c3fee0a013cf0e1aa2fdb65a850b",
+            "camera.json": "d9c285963ef4b3921a67ba0ee0774eb1198fab7b62ef08d9a09fd90dee168600",
+            "rig.npz": "f65ad19e404d3c46dd0c94e9d093de9eac997e47fe31104bfb7647fdd5f8087d",
+            "layers.npz": "40e75e6eff708229343f9d03eb2a00224c597e35090e4e95e1cfe90bd5b214a6",
+            "video": "1692755ff7416e78c5697823cf56de07567bfa5ef7752e9184f828e9c39eaddd"
+          }
+        }
+      ],
+      "points": 281779
+    },
+    {
+      "id": 7,
+      "input_sha256": "6d772e804447e2be045ab8863d2b24e8a7d7825c6892109a8b4b1b1fa7b77a62",
+      "request": "Make the steam puff. Keep the camera still.",
+      "visual_pass": true,
+      "note": "Train stays parked as the steam moves.",
+      "runs": [
+        {
+          "model": "0.5B",
+          "calls": 1,
+          "tokens": {
+            "input": 894,
+            "output": 17,
+            "cached_read": 556
+          },
+          "hashes": {
+            "scene.ply": "ff2e937276c9e642231ff007329f75a80e7d728080397cae87080fce83ea6714",
+            "camera.json": "f2afb96911460080df4777ce42928b2fe85a5c2a12a3b45264438358a5c37c2f",
+            "rig.npz": "0e0e720674e4c59af41745b31f8a4da272ac705a2976099002db38cc34385c4f",
+            "layers.npz": "e2682bca30ce31addb648cb0d5a1335d81feabb7658c218c9f5136f60132a82c",
+            "motion.json": "0798e30a1d134def3558a8749f8682bb5072afe64aee107765f6f0d88518f941",
+            "video": "770118006b0358ed85f6b8360b18bbc24d5ac9a84f5ae52bd26587bc52a5e109"
+          }
+        },
+        {
+          "model": "1.5B",
+          "calls": 1,
+          "tokens": {
+            "input": 899,
+            "output": 26,
+            "cached_read": 555
+          },
+          "hashes": {
+            "scene.ply": "ff2e937276c9e642231ff007329f75a80e7d728080397cae87080fce83ea6714",
+            "camera.json": "f2afb96911460080df4777ce42928b2fe85a5c2a12a3b45264438358a5c37c2f",
+            "rig.npz": "0e0e720674e4c59af41745b31f8a4da272ac705a2976099002db38cc34385c4f",
+            "layers.npz": "e2682bca30ce31addb648cb0d5a1335d81feabb7658c218c9f5136f60132a82c",
+            "motion.json": "0798e30a1d134def3558a8749f8682bb5072afe64aee107765f6f0d88518f941",
+            "video": "770118006b0358ed85f6b8360b18bbc24d5ac9a84f5ae52bd26587bc52a5e109"
+          }
+        },
+        {
+          "model": "direct",
+          "hashes": {
+            "scene.ply": "ff2e937276c9e642231ff007329f75a80e7d728080397cae87080fce83ea6714",
+            "motion.json": "0798e30a1d134def3558a8749f8682bb5072afe64aee107765f6f0d88518f941",
+            "camera.json": "f2afb96911460080df4777ce42928b2fe85a5c2a12a3b45264438358a5c37c2f",
+            "rig.npz": "0e0e720674e4c59af41745b31f8a4da272ac705a2976099002db38cc34385c4f",
+            "layers.npz": "e2682bca30ce31addb648cb0d5a1335d81feabb7658c218c9f5136f60132a82c",
+            "video": "770118006b0358ed85f6b8360b18bbc24d5ac9a84f5ae52bd26587bc52a5e109"
+          }
+        }
+      ],
+      "points": 271705
+    },
+    {
+      "id": 8,
+      "input_sha256": "98ccee3ed59c66b4c9102060710bcbfb111df3cc0b6c969866ed8db60b59c755",
+      "request": "Make the steam puff. Keep the camera still.",
+      "visual_pass": true,
+      "note": "Plume curls above the carriage. Check the edge near the trees.",
+      "runs": [
+        {
+          "model": "0.5B",
+          "calls": 1,
+          "tokens": {
+            "input": 896,
+            "output": 17,
+            "cached_read": 556
+          },
+          "hashes": {
+            "scene.ply": "ff23b75d551d1ac27b4957fcd9d42030a45f44ecbf9b78176dd1ad0a010d5f85",
+            "camera.json": "28f20799c3782127fcd0968489494c35338ac566c47351c0c2f0a2cc13e8737f",
+            "rig.npz": "e4a2ce4fe1b6e16aeb157f6185807e4c9850d3152b58b52f268a082088736bcf",
+            "layers.npz": "0a445e28223dbebf06d124fd50f5d8a457062ea836fea4be6b9351a581ed9ddd",
+            "motion.json": "9784fc49a42335e2e7cb99db2137c0f9145c818e890a12fd90b0635243cd47c4",
+            "video": "54c6ff2481b9489476d88281763a35712e8c844dfec44dbcda57a653cace7849"
+          }
+        },
+        {
+          "model": "1.5B",
+          "calls": 1,
+          "tokens": {
+            "input": 887,
+            "output": 26,
+            "cached_read": 553
+          },
+          "hashes": {
+            "scene.ply": "ff23b75d551d1ac27b4957fcd9d42030a45f44ecbf9b78176dd1ad0a010d5f85",
+            "camera.json": "28f20799c3782127fcd0968489494c35338ac566c47351c0c2f0a2cc13e8737f",
+            "rig.npz": "e4a2ce4fe1b6e16aeb157f6185807e4c9850d3152b58b52f268a082088736bcf",
+            "layers.npz": "0a445e28223dbebf06d124fd50f5d8a457062ea836fea4be6b9351a581ed9ddd",
+            "motion.json": "9784fc49a42335e2e7cb99db2137c0f9145c818e890a12fd90b0635243cd47c4",
+            "video": "54c6ff2481b9489476d88281763a35712e8c844dfec44dbcda57a653cace7849"
+          }
+        },
+        {
+          "model": "direct",
+          "hashes": {
+            "scene.ply": "ff23b75d551d1ac27b4957fcd9d42030a45f44ecbf9b78176dd1ad0a010d5f85",
+            "motion.json": "9784fc49a42335e2e7cb99db2137c0f9145c818e890a12fd90b0635243cd47c4",
+            "camera.json": "28f20799c3782127fcd0968489494c35338ac566c47351c0c2f0a2cc13e8737f",
+            "rig.npz": "e4a2ce4fe1b6e16aeb157f6185807e4c9850d3152b58b52f268a082088736bcf",
+            "layers.npz": "0a445e28223dbebf06d124fd50f5d8a457062ea836fea4be6b9351a581ed9ddd",
+            "video": "54c6ff2481b9489476d88281763a35712e8c844dfec44dbcda57a653cace7849"
+          }
+        }
+      ],
+      "points": 279028
+    },
+    {
+      "id": 9,
+      "input_sha256": "8bd028ff55a891d6ac625c46a1cedeb20fb1f494138d5b15702390aa51711f9c",
+      "request": "Make the waterfall flow. Keep the camera still.",
+      "visual_pass": true,
+      "note": "Subtle movement on the thin cascade.",
+      "runs": [
+        {
+          "model": "0.5B",
+          "calls": 1,
+          "tokens": {
+            "input": 901,
+            "output": 17,
+            "cached_read": 552
+          },
+          "hashes": {
+            "scene.ply": "4a344ec0c47832746f402622d551b1924f7f8a0659809cd44146f55739d50cce",
+            "camera.json": "2708cc4f1030c088f547cb7a6b4e8c295e6d3c6e747d200f6051368de0368eb8",
+            "rig.npz": "701457dc991e6f5c7692c8f809e9dd18c803d957636f5ee3cd143766b40a0eb7",
+            "layers.npz": "622f9dae67dfb9154e4869361fb5ce9d990bcded9df5592fb678b105f47968d1",
+            "motion.json": "2aa8ab08353c9361d5febd6c07fc592388493986174d8612ffa72e9e7407187e",
+            "video": "55496ba0e721455c31052b1e5d91d1b6ed12366c0795e877611f409abfb84b30"
+          }
+        },
+        {
+          "model": "1.5B",
+          "calls": 1,
+          "tokens": {
+            "input": 896,
+            "output": 26,
+            "cached_read": 553
+          },
+          "hashes": {
+            "scene.ply": "4a344ec0c47832746f402622d551b1924f7f8a0659809cd44146f55739d50cce",
+            "camera.json": "2708cc4f1030c088f547cb7a6b4e8c295e6d3c6e747d200f6051368de0368eb8",
+            "rig.npz": "701457dc991e6f5c7692c8f809e9dd18c803d957636f5ee3cd143766b40a0eb7",
+            "layers.npz": "622f9dae67dfb9154e4869361fb5ce9d990bcded9df5592fb678b105f47968d1",
+            "motion.json": "2aa8ab08353c9361d5febd6c07fc592388493986174d8612ffa72e9e7407187e",
+            "video": "55496ba0e721455c31052b1e5d91d1b6ed12366c0795e877611f409abfb84b30"
+          }
+        },
+        {
+          "model": "direct",
+          "hashes": {
+            "scene.ply": "4a344ec0c47832746f402622d551b1924f7f8a0659809cd44146f55739d50cce",
+            "motion.json": "2aa8ab08353c9361d5febd6c07fc592388493986174d8612ffa72e9e7407187e",
+            "camera.json": "2708cc4f1030c088f547cb7a6b4e8c295e6d3c6e747d200f6051368de0368eb8",
+            "rig.npz": "701457dc991e6f5c7692c8f809e9dd18c803d957636f5ee3cd143766b40a0eb7",
+            "layers.npz": "622f9dae67dfb9154e4869361fb5ce9d990bcded9df5592fb678b105f47968d1",
+            "video": "55496ba0e721455c31052b1e5d91d1b6ed12366c0795e877611f409abfb84b30"
+          }
+        }
+      ],
+      "points": 266325
+    },
+    {
+      "id": 10,
+      "input_sha256": "02c66743bb1d207203ba5bac76f6a1bdc74c0532c1daf0f16c486d44c90d4f87",
+      "request": "Make the waterfall flow. Keep the camera still.",
+      "visual_pass": true,
+      "note": "Cliff stays fixed.",
+      "runs": [
+        {
+          "model": "0.5B",
+          "calls": 1,
+          "tokens": {
+            "input": 889,
+            "output": 17,
+            "cached_read": 554
+          },
+          "hashes": {
+            "scene.ply": "56668e1050f68c3d6691b52090080e04739743cbeca3603b5a3deea3faa6cfc4",
+            "camera.json": "4a18b3df6df9771f746129228fce1634649f8d0b9836c6193d4e0836bc2d9109",
+            "rig.npz": "81e610a56a06fae8d7ec8eaecc37403829ad65f5be5ed67274cba14be9504932",
+            "layers.npz": "032192d1dda1a41371d76cf6d5f5ac82fef4eef14f1ced79d1d027d4694b8a69",
+            "motion.json": "b4f1cbd7775c7e024ee3a6e4f39f7fd8c6fbbdcad628d512a452c2c5745ac738",
+            "video": "9b3cdf65b76c859c3626fd995c5faa6bde240d2731e2ae34ebe09b7b1dd789b8"
+          }
+        },
+        {
+          "model": "1.5B",
+          "calls": 1,
+          "tokens": {
+            "input": 888,
+            "output": 26,
+            "cached_read": 559
+          },
+          "hashes": {
+            "scene.ply": "56668e1050f68c3d6691b52090080e04739743cbeca3603b5a3deea3faa6cfc4",
+            "camera.json": "4a18b3df6df9771f746129228fce1634649f8d0b9836c6193d4e0836bc2d9109",
+            "rig.npz": "81e610a56a06fae8d7ec8eaecc37403829ad65f5be5ed67274cba14be9504932",
+            "layers.npz": "032192d1dda1a41371d76cf6d5f5ac82fef4eef14f1ced79d1d027d4694b8a69",
+            "motion.json": "b4f1cbd7775c7e024ee3a6e4f39f7fd8c6fbbdcad628d512a452c2c5745ac738",
+            "video": "9b3cdf65b76c859c3626fd995c5faa6bde240d2731e2ae34ebe09b7b1dd789b8"
+          }
+        },
+        {
+          "model": "direct",
+          "hashes": {
+            "scene.ply": "56668e1050f68c3d6691b52090080e04739743cbeca3603b5a3deea3faa6cfc4",
+            "motion.json": "b4f1cbd7775c7e024ee3a6e4f39f7fd8c6fbbdcad628d512a452c2c5745ac738",
+            "camera.json": "4a18b3df6df9771f746129228fce1634649f8d0b9836c6193d4e0836bc2d9109",
+            "rig.npz": "81e610a56a06fae8d7ec8eaecc37403829ad65f5be5ed67274cba14be9504932",
+            "layers.npz": "032192d1dda1a41371d76cf6d5f5ac82fef4eef14f1ced79d1d027d4694b8a69",
+            "video": "9b3cdf65b76c859c3626fd995c5faa6bde240d2731e2ae34ebe09b7b1dd789b8"
+          }
+        }
+      ],
+      "points": 266005
+    },
+    {
+      "id": 11,
+      "input_sha256": "420348034d24a9af41bb6c925cea61f630a330beb960824827700c475041e420",
+      "request": "Make the waterfall flow. Keep the camera still.",
+      "visual_pass": true,
+      "note": "Water moves visibly next to the house.",
+      "runs": [
+        {
+          "model": "0.5B",
+          "calls": 1,
+          "tokens": {
+            "input": 887,
+            "output": 17,
+            "cached_read": 554
+          },
+          "hashes": {
+            "scene.ply": "373b6aedb18f9b5b93b1d97ae22440884200468c70266451770ea1c00d2d8de5",
+            "camera.json": "2afa2a5e348b7664f048e68222bd3ae559f4f8e772a319d7dc6db4a978ae4afb",
+            "rig.npz": "5e9b535a3e0c97c286fe98858a172b4be1900b864a954fdb97992b111f9b28f8",
+            "layers.npz": "9998649ecd3421faf0afde9e116fbd964d9504217367e107cf6b807ac1461454",
+            "motion.json": "2056da3246c173a0a62d051db352ee6dcc4d9d2774d4e19a33904383ea77db00",
+            "video": "b1f61cc2168a853bfa907590ff985b18d8759c521c4782aeea3adea82dc57fc8"
+          }
+        },
+        {
+          "model": "1.5B",
+          "calls": 1,
+          "tokens": {
+            "input": 906,
+            "output": 26,
+            "cached_read": 555
+          },
+          "hashes": {
+            "scene.ply": "373b6aedb18f9b5b93b1d97ae22440884200468c70266451770ea1c00d2d8de5",
+            "camera.json": "2afa2a5e348b7664f048e68222bd3ae559f4f8e772a319d7dc6db4a978ae4afb",
+            "rig.npz": "5e9b535a3e0c97c286fe98858a172b4be1900b864a954fdb97992b111f9b28f8",
+            "layers.npz": "9998649ecd3421faf0afde9e116fbd964d9504217367e107cf6b807ac1461454",
+            "motion.json": "2056da3246c173a0a62d051db352ee6dcc4d9d2774d4e19a33904383ea77db00",
+            "video": "b1f61cc2168a853bfa907590ff985b18d8759c521c4782aeea3adea82dc57fc8"
+          }
+        },
+        {
+          "model": "direct",
+          "hashes": {
+            "scene.ply": "373b6aedb18f9b5b93b1d97ae22440884200468c70266451770ea1c00d2d8de5",
+            "motion.json": "2056da3246c173a0a62d051db352ee6dcc4d9d2774d4e19a33904383ea77db00",
+            "camera.json": "2afa2a5e348b7664f048e68222bd3ae559f4f8e772a319d7dc6db4a978ae4afb",
+            "rig.npz": "5e9b535a3e0c97c286fe98858a172b4be1900b864a954fdb97992b111f9b28f8",
+            "layers.npz": "9998649ecd3421faf0afde9e116fbd964d9504217367e107cf6b807ac1461454",
+            "video": "b1f61cc2168a853bfa907590ff985b18d8759c521c4782aeea3adea82dc57fc8"
+          }
+        }
+      ],
+      "points": 270705
+    },
+    {
+      "id": 12,
+      "input_sha256": "0792babda642432337c369a250459cf2c2dd3525aec734db1c924e0196ae458f",
+      "request": "Make the waterfall flow. Keep the camera still.",
+      "visual_pass": true,
+      "note": "Subtle ripples on the upper fall.",
+      "runs": [
+        {
+          "model": "0.5B",
+          "calls": 1,
+          "tokens": {
+            "input": 895,
+            "output": 17,
+            "cached_read": 556
+          },
+          "hashes": {
+            "scene.ply": "3122897b02b9ffe4a08805e83a7f1d7195a047a506571f3c82c09a12945da0f9",
+            "camera.json": "6f400e1bd5e7147538058454baade122d74d567202dbfaa5891310cd1d94b19a",
+            "rig.npz": "1780b70d8904cc8aa5ee5158729f89f53f593676b157219b29504b29a3b484ed",
+            "layers.npz": "63126783539d9a82091c5e70d64af71b9fdffcb160346bd644d6690097fc145c",
+            "motion.json": "b6315aa5fe0250f5f58447058828e55df0999fa4e83ee06e5b663f90bd58db45",
+            "video": "283d600565aac46354ab4d9c5db2f94030c856ca79949eb2d6c70b889c3e4784"
+          }
+        },
+        {
+          "model": "1.5B",
+          "calls": 1,
+          "tokens": {
+            "input": 900,
+            "output": 26,
+            "cached_read": 555
+          },
+          "hashes": {
+            "scene.ply": "3122897b02b9ffe4a08805e83a7f1d7195a047a506571f3c82c09a12945da0f9",
+            "camera.json": "6f400e1bd5e7147538058454baade122d74d567202dbfaa5891310cd1d94b19a",
+            "rig.npz": "1780b70d8904cc8aa5ee5158729f89f53f593676b157219b29504b29a3b484ed",
+            "layers.npz": "63126783539d9a82091c5e70d64af71b9fdffcb160346bd644d6690097fc145c",
+            "motion.json": "b6315aa5fe0250f5f58447058828e55df0999fa4e83ee06e5b663f90bd58db45",
+            "video": "283d600565aac46354ab4d9c5db2f94030c856ca79949eb2d6c70b889c3e4784"
+          }
+        },
+        {
+          "model": "direct",
+          "hashes": {
+            "scene.ply": "3122897b02b9ffe4a08805e83a7f1d7195a047a506571f3c82c09a12945da0f9",
+            "motion.json": "b6315aa5fe0250f5f58447058828e55df0999fa4e83ee06e5b663f90bd58db45",
+            "camera.json": "6f400e1bd5e7147538058454baade122d74d567202dbfaa5891310cd1d94b19a",
+            "rig.npz": "1780b70d8904cc8aa5ee5158729f89f53f593676b157219b29504b29a3b484ed",
+            "layers.npz": "63126783539d9a82091c5e70d64af71b9fdffcb160346bd644d6690097fc145c",
+            "video": "283d600565aac46354ab4d9c5db2f94030c856ca79949eb2d6c70b889c3e4784"
+          }
+        }
+      ],
+      "points": 266051
+    }
+  ]
+}

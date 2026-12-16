@@ -3,6 +3,7 @@
 from dataclasses import asdict, replace
 import json
 import math
+import os
 from pathlib import Path
 import subprocess
 import tempfile
@@ -81,12 +82,14 @@ def pose_at(cloud, rig, phase):
     return skin(cloud, transforms(joints, phase), ids, weights)
 
 
-def encode(path, frame, seconds=4.0, fps=24, crf=16, check=True):
+def encode(path, frame, seconds=4.0, fps=24, crf=16, check=True, *, qp=None):
     """frame(t) yields RGB bytes for 0 <= t <= 1. Test the analytical seam first."""
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     if path.suffix.lower() != ".mp4" or not 0 <= crf <= 51 or not 1 <= fps <= 120:
         raise ValueError("Expected MP4, CRF 0–51, fps 1–120")
+    if qp is not None and (type(qp) is not int or not 1 <= qp <= 51):
+        raise ValueError("Use an integer H.264 quantizer from 1 to 51")
     count = round(seconds * fps)
     if count < 2 or abs(count - seconds * fps) > 1.0e-6:
         raise ValueError("Duration must give a whole number of frames (at least two)")
@@ -144,6 +147,19 @@ def encode(path, frame, seconds=4.0, fps=24, crf=16, check=True):
         "out.mp4",
     ]
 
+    if qp is not None:
+        # Keep I, B and P frames on the same quantizer. A constant level can avoid a
+        # visible change at frame zero without switching to the lossless 4:4:4 profile.
+        pos = cmd.index("-crf")
+        cmd[pos : pos + 2] = [
+            "-qp",
+            str(qp),
+            "-profile:v",
+            "high",
+            "-x264-params",
+            "ipratio=1:pbratio=1:aq-mode=0:mbtree=0",
+        ]
+
     def difference(a, b):
         return float(np.abs(a.astype("i2") - b).mean())
 
@@ -152,7 +168,21 @@ def encode(path, frame, seconds=4.0, fps=24, crf=16, check=True):
 
     # One directory per encode, on the destination filesystem. No open temp
     # file is shared with FFmpeg. Replacing a completed movie works on Windows too.
-    with tempfile.TemporaryDirectory(dir=path.parent, prefix=".gs-") as work:
+    stage = path.parent.resolve()
+    if os.name == "nt" and len(str(stage)) > 220:
+        # CreateProcess and older Windows native tools have shorter path limits than Python.
+        # Keep atomic replacement by staging on the destination drive.
+        for short in (Path(os.environ.get("GS_WORKDIR", ".")).resolve(), Path.cwd()):
+            if (
+                short.drive.casefold() == stage.drive.casefold()
+                and len(str(short)) <= 220
+                and short.is_dir()
+            ):
+                stage = short
+                break
+        else:
+            raise ValueError("Set GS_WORKDIR to a short writable directory on the output drive")
+    with tempfile.TemporaryDirectory(dir=stage, prefix=".gs-") as work:
         with subprocess.Popen(cmd, cwd=work, stdin=subprocess.PIPE) as proc:
             try:
                 for i in range(count):
@@ -164,7 +194,9 @@ def encode(path, frame, seconds=4.0, fps=24, crf=16, check=True):
                         diffs.append(difference(img, prev))
                     prev = img
                     if (i + 1) % fps == 0 or i + 1 == count:
-                        print("frame", i + 1, "/", count, flush=True)
+                        import sys
+
+                        print("frame", i + 1, "/", count, file=sys.stderr, flush=True)
                 proc.stdin.close()
                 if proc.wait():
                     raise RuntimeError("FFmpeg could not encode the video")
@@ -180,9 +212,12 @@ def encode(path, frame, seconds=4.0, fps=24, crf=16, check=True):
         seconds=count / fps,
         fps=fps,
         phase_check=check,
+        same_adjacent=int(np.count_nonzero(np.asarray(diffs) == 0)),
         adjacent_median=float(np.median(diffs)),
         adjacent_peak=max(diffs),
         wrap=difference(prev, start),
+        first_steps=diffs[:3],
+        last_steps=diffs[-3:],
         bytes=path.stat().st_size,
     )
     path.with_suffix(".video.json").write_text(json.dumps(stats, indent=2) + "\n", encoding="utf8")
